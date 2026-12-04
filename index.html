@@ -1,0 +1,1989 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Түүх бол бидний одоо, өнгөрсөн, ирээдүй | Б.Энхзаяа багш</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f4f8fd;
+      color: #1e293b;
+    }
+    .sidebar-gradient {
+      background: linear-gradient(180deg, #ebf3fe 0%, #f5f9ff 55%, #eef4fc 100%);
+    }
+    .card-soft {
+      background: #ffffff;
+      border: 1px solid rgba(219, 234, 254, 0.9);
+      border-radius: 1.25rem;
+      box-shadow: 0 4px 20px -4px rgba(30, 64, 175, 0.05);
+    }
+    .card-hover {
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px -6px rgba(37, 99, 235, 0.1);
+    }
+    .modal-backdrop {
+      background: rgba(15, 23, 42, 0.42);
+      backdrop-filter: blur(4px);
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-blue-100 selection:text-blue-900">
+
+  <!-- Toast Notification -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ===================================================================== -->
+  <!-- 1. MANDATORY LOGIN & DAILY MOOD CHECK-IN GATE                         -->
+  <!-- ===================================================================== -->
+  <div id="login-screen" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-sky-100/80 via-blue-50 to-indigo-100/70">
+    <div class="w-full max-w-xl bg-white/95 backdrop-blur rounded-3xl shadow-xl border border-blue-100 p-6 sm:p-8">
+      <!-- Header -->
+      <div class="flex items-center gap-3.5 mb-5">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-600 to-sky-500 text-white flex items-center justify-center shadow-md shrink-0">
+          <i data-lucide="landmark" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 text-[11px] font-bold mb-0.5">
+            11-р ангийн Түүхийн цахим систем
+          </span>
+          <h1 class="text-lg sm:text-xl font-extrabold text-slate-800 leading-tight">
+            Түүх бол бидний одоо, өнгөрсөн, ирээдүй
+          </h1>
+          <p class="text-xs text-slate-500">Багш: Б.Энхзаяа • 11А, 11Б, 11В, 11Г ангиуд</p>
+        </div>
+      </div>
+
+      <!-- Role Selector -->
+      <div class="mb-4">
+        <label class="block text-xs font-bold text-slate-600 mb-1.5">Хэрэглэгчийн эрх сонгох</label>
+        <div class="grid grid-cols-3 gap-2 p-1.5 rounded-2xl bg-slate-100/90">
+          <button type="button" id="role-btn-teacher" onclick="selectLoginRole('teacher')"
+            class="py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-blue-700 shadow-sm flex items-center justify-center gap-1.5 transition-all">
+            <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+            <span>Багш</span>
+          </button>
+          <button type="button" id="role-btn-student" onclick="selectLoginRole('student')"
+            class="py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1.5 transition-all">
+            <i data-lucide="user" class="w-4 h-4"></i>
+            <span>Сурагч</span>
+          </button>
+          <button type="button" id="role-btn-parent" onclick="selectLoginRole('parent')"
+            class="py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1.5 transition-all">
+            <i data-lucide="users" class="w-4 h-4"></i>
+            <span>Эцэг эх</span>
+          </button>
+        </div>
+      </div>
+
+      <form onsubmit="handleLoginSubmit(event)" class="space-y-4">
+        <!-- Student / Parent Class & Student Picker -->
+        <div id="student-picker-box" class="hidden grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 rounded-2xl bg-blue-50/70 border border-blue-100">
+          <div>
+            <label class="block text-[11px] font-bold text-blue-900 mb-1">Анги сонгох</label>
+            <select id="login-class-select" onchange="updateLoginStudentList()"
+              class="w-full px-3 py-2 rounded-xl bg-white border border-blue-200 text-xs font-semibold text-slate-800 focus:outline-none">
+              <option value="11А">11А анги</option>
+              <option value="11Б">11Б анги</option>
+              <option value="11В">11В анги</option>
+              <option value="11Г">11Г анги</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-blue-900 mb-1">Сурагч (Овог Нэр)</label>
+            <select id="login-student-select"
+              class="w-full px-3 py-2 rounded-xl bg-white border border-blue-200 text-xs font-semibold text-slate-800 focus:outline-none"></select>
+          </div>
+        </div>
+
+        <!-- Credentials -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Нэвтрэх нэр / И-мэйл</label>
+            <input type="text" id="login-email" value="enkhzaya.history@school.edu.mn"
+              class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm focus:outline-none focus:border-blue-500" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Нууц үг</label>
+            <input type="password" id="login-password" value="123456"
+              class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm focus:outline-none focus:border-blue-500" />
+          </div>
+        </div>
+
+        <!-- Daily Mood Check-in -->
+        <div class="p-4 rounded-2xl bg-gradient-to-r from-sky-50 via-blue-50/80 to-indigo-50/70 border border-blue-100">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold text-slate-800">✨ Өнөөдрийн сэтгэл санаа ямар байна вэ?</span>
+            <span id="login-mood-caption" class="text-xs font-bold text-blue-700">😊 Эрч хүчтэй</span>
+          </div>
+          <div id="login-mood-grid" class="grid grid-cols-5 gap-1.5 mb-2.5"></div>
+          <input type="text" id="login-mood-note" placeholder="Өнөөдрийн сэтгэгдэл, тэмдэглэл (заавал биш)..."
+            class="w-full px-3 py-2 rounded-xl bg-white border border-blue-100 text-xs focus:outline-none focus:border-blue-400" />
+        </div>
+
+        <button type="submit"
+          class="w-full py-3 px-5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-md shadow-blue-500/20 flex items-center justify-center gap-2 transition-all">
+          <span>Системд нэвтрэх</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 2. MAIN LMS SHELL (LEFT SIDEBAR + TOP HEADER + WORKSPACE)             -->
+  <!-- ===================================================================== -->
+  <div id="app-shell" class="hidden min-h-screen flex flex-col lg:flex-row">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="mobile-sidebar-backdrop" onclick="toggleMobileSidebar(false)" class="hidden fixed inset-0 z-30 bg-slate-900/30 lg:hidden"></div>
+
+    <!-- Left Sidebar -->
+    <aside id="left-sidebar"
+      class="fixed lg:static inset-y-0 left-0 z-40 w-72 sidebar-gradient border-r border-blue-100 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200">
+      <div class="p-5 border-b border-blue-100/80 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-sm shrink-0">
+            <i data-lucide="landmark" class="w-5 h-5"></i>
+          </div>
+          <div class="min-w-0">
+            <p class="text-xs font-extrabold text-slate-800 leading-tight truncate">Түүх бол бидний</p>
+            <p class="text-[11px] font-semibold text-blue-600 truncate">одоо, өнгөрсөн, ирээдүй</p>
+          </div>
+        </div>
+        <button type="button" onclick="toggleMobileSidebar(false)" class="lg:hidden p-1.5 rounded-lg text-slate-500 hover:bg-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <nav id="sidebar-nav" class="flex-1 overflow-y-auto p-3.5 space-y-1"></nav>
+
+      <div class="p-4 border-t border-blue-100/80">
+        <div class="p-3 rounded-2xl bg-white/80 border border-blue-100 flex items-center gap-2.5">
+          <img id="sidebar-avatar" src="https://placehold.co/80x80/DBEAFE/1E40AF?text=Б.Э" alt="Багш"
+            class="w-9 h-9 rounded-full object-cover border border-blue-200 shrink-0" />
+          <div class="min-w-0 flex-1">
+            <p class="text-xs font-bold text-slate-800 truncate">Б.Энхзаяа багш</p>
+            <p class="text-[11px] text-slate-500 truncate">11-р ангийн Түүх</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Right Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Header -->
+      <header class="sticky top-0 z-20 bg-white/90 backdrop-blur border-b border-blue-100 px-4 sm:px-7 py-3 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <button type="button" onclick="toggleMobileSidebar(true)" class="lg:hidden p-2 rounded-xl bg-blue-50 text-blue-700">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+          <div class="min-w-0">
+            <h2 id="topbar-title" class="text-sm sm:text-base font-extrabold text-slate-800 truncate">Нүүр хуудас</h2>
+            <p class="text-[11px] text-slate-500 hidden sm:block truncate">Түүх бол бидний одоо, өнгөрсөн, ирээдүй • 11-р анги</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <!-- Mood Button -->
+          <button type="button" onclick="openMoodModal()"
+            class="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-xs font-bold text-slate-800 flex items-center gap-1.5 transition-colors">
+            <span id="header-mood-emoji">😊</span>
+            <span id="header-mood-label" class="hidden md:inline">Эрч хүчтэй</span>
+          </button>
+
+          <!-- Role Badge -->
+          <div id="header-role-pill" class="px-3 py-1.5 rounded-xl bg-blue-50 text-blue-700 text-xs font-bold flex items-center gap-1.5">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+            <span id="header-role-text">Багш: Б.Энхзаяа</span>
+          </div>
+
+          <!-- Logout Button -->
+          <button type="button" onclick="logoutToGate()"
+            class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-rose-50 hover:text-rose-700 text-slate-700 text-xs font-bold flex items-center gap-1.5 transition-colors">
+            <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+            <span>Гарах</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Workspace Content -->
+      <main id="workspace-content" class="flex-1 p-4 sm:p-7 max-w-7xl w-full mx-auto"></main>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 3. MODALS (Mood, Parent Notify, PDF Preview, Media Manager)           -->
+  <!-- ===================================================================== -->
+
+  <!-- Daily Mood Update Modal -->
+  <div id="mood-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-blue-100">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <h3 class="text-base font-extrabold text-slate-800">✨ Өнөөдрийн сэтгэл санаа</h3>
+          <p class="text-xs text-slate-500">Таны мэдрэмж ангийн уур амьсгалд тусгагдана</p>
+        </div>
+        <button type="button" onclick="closeModal('mood-modal')" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-400">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="modal-mood-list" class="space-y-2 mb-4"></div>
+      <input type="text" id="modal-mood-note" placeholder="Богино тэмдэглэл (заавал биш)..."
+        class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs mb-4 focus:outline-none focus:border-blue-500" />
+      <div class="flex justify-end gap-2">
+        <button type="button" onclick="closeModal('mood-modal')" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100">Болих</button>
+        <button type="button" onclick="saveUpdatedMood()" class="px-5 py-2 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white">Хадгалах</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Parent Notification Modal -->
+  <div id="notify-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-blue-100">
+      <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center">
+            <i data-lucide="bell-ring" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-extrabold text-slate-800">Эцэг эхэд мэдэгдэл илгээх</h3>
+            <p id="notify-student-meta" class="text-xs text-slate-500"></p>
+          </div>
+        </div>
+        <button type="button" onclick="closeModal('notify-modal')" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-400">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="mb-4">
+        <label class="block text-xs font-bold text-slate-700 mb-1">SMS / Мэдэгдлийн текст</label>
+        <textarea id="notify-message-text" rows="4"
+          class="w-full p-3 rounded-2xl border border-slate-200 text-xs leading-relaxed focus:outline-none focus:border-blue-500"></textarea>
+      </div>
+      <div class="flex justify-end gap-2">
+        <button type="button" onclick="closeModal('notify-modal')" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100">Болих</button>
+        <button type="button" onclick="confirmParentNotification()" class="px-5 py-2 rounded-xl text-xs font-bold bg-rose-600 hover:bg-rose-700 text-white flex items-center gap-1.5">
+          <i data-lucide="send" class="w-3.5 h-3.5"></i>
+          <span>Мэдэгдэл илгээх</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PDF Viewer Modal -->
+  <div id="pdf-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-4xl w-full h-[85vh] flex flex-col overflow-hidden shadow-2xl border border-blue-100">
+      <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between">
+        <div class="min-w-0">
+          <h3 id="pdf-modal-title" class="text-sm font-extrabold text-slate-800 truncate">PDF материал</h3>
+          <p id="pdf-modal-sub" class="text-xs text-slate-500 truncate"></p>
+        </div>
+        <button type="button" onclick="closeModal('pdf-modal')" class="p-2 rounded-xl hover:bg-slate-100 text-slate-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="pdf-modal-body" class="flex-1 bg-slate-50 overflow-auto p-4 flex items-center justify-center"></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. CONSTANTS & STORAGE KEY
+    // =========================================================================
+    const STORAGE_KEY = "enkhzaya_history_11_lms_v5";
+
+    const MOOD_LIST = [
+      { id: "energetic", emoji: "😊", label: "Эрч хүчтэй", badge: "bg-emerald-50 text-emerald-700 border-emerald-200", bar: "bg-emerald-500" },
+      { id: "curious", emoji: "🧐", label: "Сониуч", badge: "bg-blue-50 text-blue-700 border-blue-200", bar: "bg-blue-500" },
+      { id: "calm", emoji: "😌", label: "Тайван", badge: "bg-sky-50 text-sky-700 border-sky-200", bar: "bg-sky-400" },
+      { id: "tired", emoji: "😴", label: "Ядарсан", badge: "bg-amber-50 text-amber-700 border-amber-200", bar: "bg-amber-400" },
+      { id: "support", emoji: "😟", label: "Дэмжлэг хэрэгтэй", badge: "bg-rose-50 text-rose-700 border-rose-200", bar: "bg-rose-500" }
+    ];
+
+    const NAV_ITEMS = [
+      { id: "home", label: "Нүүр хуудас", icon: "layout-dashboard" },
+      { id: "cv", label: "Багшийн CV", icon: "award" },
+      { id: "syllabus", label: "Хичээлийн хөтөлбөр", icon: "book-open" },
+      { id: "classes", label: "Ангиуд (4 анги)", icon: "users" },
+      { id: "attendance", label: "Ирц бүртгэл", icon: "calendar-check" },
+      { id: "materials", label: "Сургалтын материал (PDF)", icon: "file-text" },
+      { id: "assignments", label: "Даалгаврын сан", icon: "folder-kanban" },
+      { id: "grades", label: "Дүнгийн мэдээлэл", icon: "bar-chart-3" },
+      { id: "rubrics", label: "Үнэлгээний шалгуур", icon: "check-circle-2" },
+      { id: "chat", label: "Багштай чатлах", icon: "message-circle" },
+      { id: "backup", label: "Зураг & Нөөцлөлт", icon: "image" }
+    ];
+
+    // =========================================================================
+    // 2. DEFAULT DATA GENERATOR (35 STUDENTS PER CLASS IN 'Овог Нэр' FORMAT)
+    // =========================================================================
+    function generateRoster(classCode, offset) {
+      const lastNames = [
+        "Бат", "Дорж", "Сүх", "Ганболд", "Эрдэнэ", "Төмөр", "Болд", "Очир", "Цэцэг", "Алтан",
+        "Баяр", "Мөнх", "Наран", "Саран", "Төгөлдөр", "Энх", "Даваа", "Лхагва", "Пүрэв", "Баасан",
+        "Бямба", "Ням", "Чинбат", "Зориг", "Отгон", "Цолмон", "Хүрэл", "Жаргал", "Амар", "Сайн",
+        "Гантулга", "Билгүүн", "Ууган", "Тэмүүжин", "Хулан"
+      ];
+      const firstNames = [
+        "Тэмүүлэн", "Номин-Эрдэнэ", "Энхжин", "Билгүүн", "Анужин", "Төгөлдөр", "Мишээл", "Хүслэн",
+        "Сондор", "Амин-Эрдэнэ", "Тэмүүжин", "Эгшиглэн", "Мөнх-Эрдэнэ", "Сувд-Эрдэнэ", "Эрхэмбаяр",
+        "Нандин-Эрдэнэ", "Тэлмүүн", "Урангоо", "Ган-Эрдэнэ", "Саруул", "Оюун-Эрдэнэ", "Түвшин",
+        "Маргад", "Цэлмэг", "Дөлгөөн", "Азжаргал", "Энх-Учрал", "Бат-Оргил", "Солонго", "Чингүүн",
+        "Хулан", "Ирмүүн", "Золзаяа", "Төгс-Эрдэнэ", "Намуун"
+      ];
+      const moodCycle = ["energetic", "curious", "calm", "energetic", "tired", "curious", "support"];
+      const list = [];
+
+      for (let i = 0; i < 35; i++) {
+        const last = lastNames[(i + offset) % lastNames.length];
+        const first = firstNames[(i * 2 + offset) % firstNames.length];
+        const fullName = `${last} ${first}`; // Strictly 'Овог Нэр' format
+        const phone = `99${String(110000 + offset * 13000 + i * 317).slice(0, 6)}`;
+        let status = "present";
+        if (i === 3 || i === 18) status = "absent";
+        else if (i === 10) status = "excused";
+
+        list.push({
+          id: `${classCode}-${i + 1}`,
+          rollNo: i + 1,
+          name: fullName,
+          parentPhone: phone,
+          status,
+          notified: false,
+          mood: moodCycle[(i + offset) % moodCycle.length],
+          moodNote: "",
+          progressScore: 22 + ((i + offset) % 9),
+          examScore: 21 + ((i * 2 + offset) % 10)
+        });
+      }
+      return list;
+    }
+
+    function createInitialState() {
+      return {
+        images: {
+          teacherAvatar: "https://placehold.co/120x120/DBEAFE/1E40AF?text=Б.Э",
+          homeBanner: "https://placehold.co/1200x300/DBEAFE/1E3A8A?text=Түүх+бол+бидний+одоо,+өнгөрсөн,+ирээдүй"
+        },
+        teacherMood: { id: "energetic", note: "11-р ангийн Түүхийн хичээлдээ бэлэн байна!" },
+        moodFeed: [
+          { who: "Б.Энхзаяа (Багш)", group: "Багш", moodId: "energetic", note: "Өнөөдөр түүхэн сурвалж бичиг дээр сонирхолтой хэлэлцүүлэг хийнэ.", time: "08:15" },
+          { who: "Бат Тэмүүлэн", group: "11А", moodId: "curious", note: "Их Монгол Улсын газрын зургийг судлах хүсэлтэй байна.", time: "08:25" },
+          { who: "Дорж Номин-Эрдэнэ", group: "11Б", moodId: "support", note: "Сурвалж бичгийн даалгавар дээр зөвлөгөө авмаар байна.", time: "08:35" }
+        ],
+        milestones: [
+          {
+            date: "1206 он • Их Монгол Улс",
+            title: "Чингис хаан Их Монгол Улсыг байгуулав",
+            summary: "Онон мөрний хөвөөнөө их хуралдай хуралдуулж, Монгол овог аймгуудыг нэгтгэн Их Монгол Улсыг тунхагласан нь Евразийн түүхэнд эргэлтийн цэг болсон.",
+            question: "Нэгдсэн төрт улс байгуулагдсанаар Их Засаг хууль болон бичиг үсгийн хөгжилд ямар өөрчлөлт гарсан бэ?"
+          },
+          {
+            date: "1911 оны 12-р сарын 29",
+            title: "Үндэсний эрх чөлөө, тусгаар тогтнолоо сэргээн мандуулав",
+            summary: "Монголчууд Манжийн ноёрхлыг эцэс болгож, Богд хаант Монгол Улсыг байгуулан тусгаар тогтнолоо сэргээн тунхаглав.",
+            question: "1911 оны үндэсний эрх чөлөөний хувьсгалын түүхэн сургамж өнөөдрийн бидэнд ямар үнэ цэнтэй вэ?"
+          },
+          {
+            date: "1453 он • Дэлхийн түүх",
+            title: "Сэргэн мандалт ба Газарзүйн их нээлтийн эрин",
+            summary: "Константинополь хот унасны дараа Европт шинжлэх ухаан, урлаг сэргэн мандаж, далайн шинэ зам хайх аяллууд эхэлсэн.",
+            question: "Газарзүйн их нээлтүүд дэлхийн худалдаа, соёлын солилцоонд хэрхэн нөлөөлсөн бэ?"
+          }
+        ],
+        quizzes: [
+          {
+            q: "Их Монгол Улсын төрийн албан ёсны бичгээр ямар бичгийг сонгон хэрэглэсэн бэ?",
+            opts: ["Уйгаржин монгол бичиг", "Дөрвөлжин бичиг", "Соёмбо бичиг", "Тод бичиг"],
+            ans: 0,
+            tip: "1204 онд Тататунга багшийг урьж, уйгаржин монгол бичгийг төрийн бичиг болгон хэрэглэсэн."
+          },
+          {
+            q: "Түүхэн сурвалж бичигт шүүмжлэлтэй хандахдаа хамгийн түрүүнд юуг нягталдаг вэ?",
+            opts: ["Зохиогдсон цаг үе, зохиогчийн байр суурь ба бодит баримт", "Номын хавтасны өнгө", "Орчин үеийн кино зохиол", "Хуудасны хэмжээ"],
+            ans: 0,
+            tip: "Сурвалжийг хэзээ, хэн, ямар зорилгоор бичсэнийг бусад баримттай харьцуулан нягталдаг."
+          }
+        ],
+        cv: {
+          fullName: "Б.Энхзаяа",
+          title: "Түүхийн багш (11-р анги)",
+          school: "Ерөнхий боловсролын сургууль • Нийгэм, хүмүүнлэгийн ухааны тэнхим",
+          email: "enkhzaya.history@school.edu.mn",
+          phone: "9911-8844",
+          bio: "Түүх бол зөвхөн өнгөрсөн цаг үеийн баримт биш, харин өнөөдрийг ойлгох түлхүүр, ирээдүйг бүтээх луужин юм. Сурагчдыг эх сурвалжид тулгуурлан шүүмжлэлт сэтгэлгээгээр дүгнэлт хийх чадварт сургахыг эрхэмлэдэг.",
+          education: "МУБИС — Түүх, нийгмийн ухааны багш (Бакалавр, Магистр)",
+          experience: "Боловсролын салбарт 9 жил ажилласан туршлагатай, 11-р ангийн Түүхийн хөтөлбөр хариуцагч",
+          achievements: "Дүүргийн болон Нийслэлийн Түүхийн олимпиадын бэлтгэгч багш, Шилдэг цахим хичээл бүтээгч"
+        },
+        syllabus: {
+          courseTitle: "Түүх бол бидний одоо, өнгөрсөн, ирээдүй",
+          grade: "11-р анги (Заавал судлах)",
+          goal: "Монголын болон Дэлхийн түүхийн гол үйл явдлуудыг учир шалтгаан, он цагийн хэлхээс, эх сурвалжийн шинжилгээнд тулгуурлан тайлбарлах, өнгөрсөн ба өнөөдрийн уялдаа холбоог ухаарах.",
+          content: "I бүлэг: Эртний болон Дундад зууны Монгол ба Дэлхий • II бүлэг: Шинэ үеийн түүх ба Үндэсний сэргэн мандалт • III бүлэг: Орчин үеийн Монгол Улс ба Дэлхий дахин.",
+          plan: [
+            { week: "1-4 долоо хоног", topic: "Түүхийн судалгааны арга зүй ба Эх сурвалж судлал", hours: "8 цаг" },
+            { week: "5-9 долоо хоног", topic: "Их Монгол Улс ба Монголын Эзэнт Гүрний дэлхийн түүхэнд гүйцэтгэсэн үүрэг", hours: "10 цаг" },
+            { week: "10-14 долоо хоног", topic: "XVII-XX зууны эхэн үеийн Монгол ба 1911, 1921 оны хувьсгал", hours: "10 цаг" },
+            { week: "15-18 долоо хоног", topic: "Орчин үеийн ардчилсан Монгол Улс ба Дэлхийн хөгжлийн чиг хандлага", hours: "8 цаг" }
+          ]
+        },
+        classes: {
+          "11А": { room: "301 тоот", schedule: "Даваа 08:30, Лхагва 10:20", students: generateRoster("11А", 1) },
+          "11Б": { room: "302 тоот", schedule: "Мягмар 09:20, Пүрэв 11:15", students: generateRoster("11Б", 4) },
+          "11В": { room: "304 тоот", schedule: "Лхагва 08:30, Баасан 10:20", students: generateRoster("11В", 7) },
+          "11Г": { room: "305 тоот", schedule: "Мягмар 11:15, Баасан 08:30", students: generateRoster("11Г", 10) }
+        },
+        materials: [
+          {
+            id: "mat-1",
+            title: "Лекц 01: Түүхийн эх сурвалж ба он цагийн хэлхээс",
+            topic: "11-р анги • I бүлэг",
+            fileName: "11_Tuukh_Ekh_Survalj.pdf",
+            summary: "Бичгийн болон эд өлгийн сурвалжийг хэрхэн шинжлэх, түүхэн баримтыг харьцуулах аргачлал.",
+            pdfData: ""
+          },
+          {
+            id: "mat-2",
+            title: "Лекц 02: Их Монгол Улс ба Их Засаг хууль",
+            topic: "11-р анги • II бүлэг",
+            fileName: "11_Ikh_Mongol_Uls.pdf",
+            summary: "1206 оны Их хуралдай, төрийн байгуулал, өртөө улаа ба дипломат харилцааны тухай хэрэглэгдэхүүн.",
+            pdfData: ""
+          },
+          {
+            id: "mat-3",
+            title: "Лекц 03: 1911 оны Үндэсний эрх чөлөөний хувьсгал",
+            topic: "11-р анги • III бүлэг",
+            fileName: "11_Undesnii_Erkh_Chuloo_1911.pdf",
+            summary: "Богд хаант Монгол Улс байгуулагдсан түүхэн нөхцөл, ач холбогдол ба архивын баримтууд.",
+            pdfData: ""
+          }
+        ],
+        assignments: [
+          {
+            id: "task-1",
+            lesson: "Ээлжит хичээл №1 • Түүхийн эх сурвалж",
+            title: "Монголын Нууц Товчооны эх сурвалжийн шинжилгээ",
+            dueDate: "2026-12-08",
+            points: 20,
+            desc: "Монголын Нууц Товчооны 202-р зүйлийг уншиж, тухайн үеийн нийгмийн харилцааг 5 баримтаар тайлбарлана уу."
+          },
+          {
+            id: "task-2",
+            lesson: "Ээлжит хичээл №2 • Монголын Эзэнт Гүрэн",
+            title: "Пакс Монголика (Pax Mongolica) ба Торгоны зам",
+            dueDate: "2026-12-12",
+            points: 25,
+            desc: "Евразийн худалдаа, соёлын солилцоонд Монголын эзэнт гүрний үзүүлсэн нөлөөг газрын зураг дээр тэмдэглэх."
+          },
+          {
+            id: "task-3",
+            lesson: "Ээлжит хичээл №3 • Шинэ үеийн Монгол",
+            title: "1911 оны тусгаар тогтнолын тунхаг бичгийн агуулга",
+            dueDate: "2026-12-16",
+            points: 20,
+            desc: "Өнгөрсөн ба өнөөдрийн тусгаар тогтнолын үнэ цэнийг харьцуулсан 250 үгтэй эргэцүүлэл бичих."
+          }
+        ],
+        rubrics: [
+          { id: "rub-1", criteria: "Ирц ба хичээлийн оролцоо", weight: "15%", desc: "Хичээлд цагтаа ирэх, хэлэлцүүлэгт идэвхтэй оролцох" },
+          { id: "rub-2", criteria: "Эх сурвалжийн шинжилгээ ба даалгавар", weight: "35%", desc: "11-р ангийн түүхийн ээлжит даалгавруудыг баримтад тулгуурлан гүйцэтгэх" },
+          { id: "rub-3", criteria: "Явцын сорил ба бүтээлч ажил", weight: "20%", desc: "Бүлэг сэдвийн сорил, он цагийн хэлхээс ба танилцуулга" },
+          { id: "rub-4", criteria: "Улирлын шалгалт", weight: "30%", desc: "Улирлын нэгдсэн шалгалтын оноо" }
+        ],
+        chatMessages: [
+          { sender: "Бат Тэмүүлэн (11А)", role: "student", text: "Сайн байна уу багшаа, Лекц 02 дээрх Их Засаг хуулийн даалгаврыг дэвтэр дээрээ бичих үү?", time: "09:10" },
+          { sender: "Б.Энхзаяа (Багш)", role: "teacher", text: "Сайн байна уу Тэмүүлэн. Тийм ээ, гол 4 заалтыг дэвтэр дээрээ харьцуулан бичээд хичээл дээр ярилцана шүү.", time: "09:14" }
+        ],
+        notificationLogs: []
+      };
+    }
+
+    function loadAppState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createInitialState();
+        const parsed = JSON.parse(raw);
+        const base = createInitialState();
+        return {
+          ...base,
+          ...parsed,
+          images: { ...base.images, ...(parsed.images || {}) },
+          cv: { ...base.cv, ...(parsed.cv || {}) },
+          syllabus: { ...base.syllabus, ...(parsed.syllabus || {}) },
+          classes: parsed.classes || base.classes
+        };
+      } catch (e) {
+        return createInitialState();
+      }
+    }
+
+    function saveAppState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        showToast("Санах ой дүүрсэн тул жижиг хэмжээтэй файл оруулна уу.", "error");
+      }
+    }
+
+    // =========================================================================
+    // 3. RUNTIME STATE
+    // =========================================================================
+    let appState = loadAppState();
+    let currentRole = "teacher"; // 'teacher' | 'student' | 'parent'
+    let currentClassCode = "11А";
+    let currentStudentId = "11А-1";
+    let loginDraftMood = "energetic";
+    let modalDraftMood = "energetic";
+    let activeTab = "home";
+    let selectedClassTab = "11А";
+    let attendanceDate = new Date().toISOString().slice(0, 10);
+    let milestoneIdx = 0;
+    let quizIdx = 0;
+    let quizPicked = null;
+    let quizScore = 0;
+    let notifyTarget = null;
+
+    // Teacher edit mode flags
+    let isEditingCv = false;
+    let isEditingSyllabus = false;
+
+    function isTeacher() {
+      return currentRole === "teacher";
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function showToast(msg, type = "success") {
+      const box = document.getElementById("toast-box");
+      if (!box) return;
+      const el = document.createElement("div");
+      const colors = type === "error"
+        ? "bg-rose-600 text-white"
+        : type === "info"
+        ? "bg-slate-800 text-white"
+        : "bg-blue-600 text-white";
+      el.className = `px-4 py-3 rounded-2xl shadow-lg text-xs font-bold ${colors} transition-all`;
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => {
+        el.remove();
+      }, 3200);
+    }
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === "function") {
+        window.lucide.createIcons();
+      }
+    }
+
+    // =========================================================================
+    // 4. LOGIN GATE & MOOD CHECK-IN LOGIC
+    // =========================================================================
+    function renderLoginMoodGrid() {
+      const grid = document.getElementById("login-mood-grid");
+      const caption = document.getElementById("login-mood-caption");
+      const activeMood = MOOD_LIST.find((m) => m.id === loginDraftMood) || MOOD_LIST[0];
+      if (caption) caption.textContent = `${activeMood.emoji} ${activeMood.label}`;
+      if (!grid) return;
+
+      grid.innerHTML = MOOD_LIST.map((m) => {
+        const selected = m.id === loginDraftMood;
+        return `
+          <button type="button" onclick="loginDraftMood='${m.id}'; renderLoginMoodGrid()"
+            class="py-2 px-1 rounded-xl border text-center transition-all flex flex-col items-center ${
+              selected ? "bg-white border-blue-500 shadow-sm scale-[1.03]" : "bg-white/60 border-transparent hover:bg-white"
+            }">
+            <span class="text-lg leading-none mb-1">${m.emoji}</span>
+            <span class="text-[10px] font-bold truncate w-full px-0.5 ${selected ? "text-blue-700" : "text-slate-600"}">${m.label}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function updateLoginStudentList() {
+      const clsSel = document.getElementById("login-class-select");
+      const stuSel = document.getElementById("login-student-select");
+      if (!clsSel || !stuSel) return;
+      const cls = clsSel.value || "11А";
+      currentClassCode = cls;
+      const students = appState.classes[cls]?.students || [];
+      stuSel.innerHTML = students.map((s) => `<option value="${s.id}">${s.rollNo}. ${escapeHtml(s.name)}</option>`).join("");
+      if (students[0]) currentStudentId = students[0].id;
+    }
+
+    function selectLoginRole(role) {
+      currentRole = role;
+      ["teacher", "student", "parent"].forEach((r) => {
+        const btn = document.getElementById(`role-btn-${r}`);
+        if (!btn) return;
+        btn.className = r === role
+          ? "py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-blue-700 shadow-sm flex items-center justify-center gap-1.5 transition-all"
+          : "py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1.5 transition-all";
+      });
+
+      const picker = document.getElementById("student-picker-box");
+      const emailInput = document.getElementById("login-email");
+      if (role === "student" || role === "parent") {
+        picker.classList.remove("hidden");
+        picker.classList.add("grid");
+        updateLoginStudentList();
+        emailInput.value = role === "student" ? "suragch.11@school.edu.mn" : "etseg.ekh@school.edu.mn";
+      } else {
+        picker.classList.add("hidden");
+        picker.classList.remove("grid");
+        emailInput.value = "enkhzaya.history@school.edu.mn";
+      }
+    }
+
+    function findActiveStudent() {
+      const list = appState.classes[currentClassCode]?.students || [];
+      return list.find((s) => s.id === currentStudentId) || list[0];
+    }
+
+    function recordUserMood(moodId, note) {
+      const moodObj = MOOD_LIST.find((m) => m.id === moodId) || MOOD_LIST[0];
+      const now = new Date();
+      const timeStr = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+
+      if (currentRole === "teacher") {
+        appState.teacherMood = { id: moodObj.id, note };
+        appState.moodFeed.unshift({
+          who: `${appState.cv.fullName} (Багш)`,
+          group: "Багш",
+          moodId: moodObj.id,
+          note,
+          time: timeStr
+        });
+      } else {
+        const stu = findActiveStudent();
+        if (stu) {
+          stu.mood = moodObj.id;
+          stu.moodNote = note;
+          const label = currentRole === "parent" ? `${stu.name}-ийн эцэг эх` : stu.name;
+          appState.moodFeed.unshift({
+            who: label,
+            group: currentClassCode,
+            moodId: moodObj.id,
+            note,
+            time: timeStr
+          });
+        }
+      }
+      if (appState.moodFeed.length > 20) appState.moodFeed.length = 20;
+      saveAppState();
+    }
+
+    function handleLoginSubmit(e) {
+      e.preventDefault();
+      if (currentRole === "student" || currentRole === "parent") {
+        const clsSel = document.getElementById("login-class-select");
+        const stuSel = document.getElementById("login-student-select");
+        if (clsSel) currentClassCode = clsSel.value;
+        if (stuSel) currentStudentId = stuSel.value;
+        selectedClassTab = currentClassCode;
+      }
+      const note = (document.getElementById("login-mood-note")?.value || "").trim();
+      recordUserMood(loginDraftMood, note);
+
+      isEditingCv = false;
+      isEditingSyllabus = false;
+      document.getElementById("login-screen").classList.add("hidden");
+      document.getElementById("app-shell").classList.remove("hidden");
+      syncHeaderState();
+      renderSidebar();
+      renderActiveSection();
+
+      const m = MOOD_LIST.find((x) => x.id === loginDraftMood) || MOOD_LIST[0];
+      showToast(`Тавтай морил! Өнөөдрийн сэтгэл санаа: ${m.emoji} ${m.label}`);
+    }
+
+    function logoutToGate() {
+      isEditingCv = false;
+      isEditingSyllabus = false;
+      document.getElementById("app-shell").classList.add("hidden");
+      document.getElementById("login-screen").classList.remove("hidden");
+      renderLoginMoodGrid();
+      refreshIcons();
+    }
+
+    function getCurrentMoodObj() {
+      if (currentRole === "teacher") {
+        return MOOD_LIST.find((m) => m.id === appState.teacherMood?.id) || MOOD_LIST[0];
+      }
+      const stu = findActiveStudent();
+      return MOOD_LIST.find((m) => m.id === stu?.mood) || MOOD_LIST[0];
+    }
+
+    function syncHeaderState() {
+      const m = getCurrentMoodObj();
+      document.getElementById("header-mood-emoji").textContent = m.emoji;
+      document.getElementById("header-mood-label").textContent = m.label;
+
+      const sidebarAvatar = document.getElementById("sidebar-avatar");
+      if (sidebarAvatar) sidebarAvatar.src = appState.images.teacherAvatar;
+
+      const roleText = document.getElementById("header-role-text");
+      if (currentRole === "teacher") {
+        roleText.textContent = `Багш: ${appState.cv.fullName}`;
+      } else if (currentRole === "student") {
+        const stu = findActiveStudent();
+        roleText.textContent = `Сурагч: ${stu ? stu.name : ""} (${currentClassCode})`;
+      } else {
+        const stu = findActiveStudent();
+        roleText.textContent = `Эцэг эх: ${stu ? stu.name : ""} (${currentClassCode})`;
+      }
+    }
+
+    function openMoodModal() {
+      const cur = getCurrentMoodObj();
+      modalDraftMood = cur.id;
+      const existingNote = currentRole === "teacher"
+        ? (appState.teacherMood?.note || "")
+        : (findActiveStudent()?.moodNote || "");
+      document.getElementById("modal-mood-note").value = existingNote;
+      renderModalMoodList();
+      document.getElementById("mood-modal").classList.remove("hidden");
+      refreshIcons();
+    }
+
+    function renderModalMoodList() {
+      const list = document.getElementById("modal-mood-list");
+      list.innerHTML = MOOD_LIST.map((m) => {
+        const active = m.id === modalDraftMood;
+        return `
+          <button type="button" onclick="modalDraftMood='${m.id}'; renderModalMoodList()"
+            class="w-full p-3 rounded-2xl border flex items-center justify-between text-left transition-all ${
+              active ? "bg-blue-50 border-blue-500" : "bg-slate-50 border-slate-200/70 hover:bg-white"
+            }">
+            <div class="flex items-center gap-2.5">
+              <span class="text-xl">${m.emoji}</span>
+              <span class="text-xs font-bold text-slate-800">${m.label}</span>
+            </div>
+            ${active ? `<span class="text-[11px] font-bold text-blue-600">Сонгосон ✓</span>` : ""}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function saveUpdatedMood() {
+      const note = document.getElementById("modal-mood-note").value.trim();
+      loginDraftMood = modalDraftMood;
+      recordUserMood(modalDraftMood, note);
+      syncHeaderState();
+      closeModal("mood-modal");
+      renderActiveSection();
+      showToast("Өнөөдрийн сэтгэл санаа шинэчлэгдлээ!");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add("hidden");
+    }
+
+    function toggleMobileSidebar(show) {
+      const sb = document.getElementById("left-sidebar");
+      const bd = document.getElementById("mobile-sidebar-backdrop");
+      if (show) {
+        sb.classList.remove("-translate-x-full");
+        bd.classList.remove("hidden");
+      } else {
+        sb.classList.add("-translate-x-full");
+        bd.classList.add("hidden");
+      }
+    }
+
+    // =========================================================================
+    // 5. NAVIGATION & SECTION RENDERER
+    // =========================================================================
+    function renderSidebar() {
+      const nav = document.getElementById("sidebar-nav");
+      nav.innerHTML = NAV_ITEMS.map((item) => {
+        const active = item.id === activeTab;
+        return `
+          <button type="button" onclick="switchTab('${item.id}')"
+            class="w-full px-3.5 py-2.5 rounded-xl text-xs font-bold flex items-center gap-3 transition-all ${
+              active
+                ? "bg-blue-600 text-white shadow-sm shadow-blue-500/20"
+                : "text-slate-600 hover:bg-white/80 hover:text-blue-700"
+            }">
+            <i data-lucide="${item.icon}" class="w-4 h-4 shrink-0"></i>
+            <span class="truncate">${item.label}</span>
+          </button>
+        `;
+      }).join("");
+      refreshIcons();
+    }
+
+    function switchTab(tabId) {
+      activeTab = tabId;
+      const found = NAV_ITEMS.find((i) => i.id === tabId);
+      if (found) document.getElementById("topbar-title").textContent = found.label;
+      toggleMobileSidebar(false);
+      renderSidebar();
+      renderActiveSection();
+    }
+
+    function renderActiveSection() {
+      const container = document.getElementById("workspace-content");
+      if (!container) return;
+
+      switch (activeTab) {
+        case "home": container.innerHTML = renderHomeView(); break;
+        case "cv": container.innerHTML = renderCvView(); break;
+        case "syllabus": container.innerHTML = renderSyllabusView(); break;
+        case "classes": container.innerHTML = renderClassesView(); break;
+        case "attendance": container.innerHTML = renderAttendanceView(); break;
+        case "materials": container.innerHTML = renderMaterialsView(); break;
+        case "assignments": container.innerHTML = renderAssignmentsView(); break;
+        case "grades": container.innerHTML = renderGradesView(); break;
+        case "rubrics": container.innerHTML = renderRubricsView(); break;
+        case "chat": container.innerHTML = renderChatView(); break;
+        case "backup": container.innerHTML = renderBackupView(); break;
+      }
+      refreshIcons();
+    }
+
+    // =========================================================================
+    // 6. VIEW BUILDERS
+    // =========================================================================
+    function renderHomeView() {
+      let totalStudents = 0;
+      let absentCount = 0;
+      const moodCounts = { energetic: 0, curious: 0, calm: 0, tired: 0, support: 0 };
+      const needSupport = [];
+
+      Object.entries(appState.classes).forEach(([cls, info]) => {
+        info.students.forEach((s) => {
+          totalStudents++;
+          if (s.status === "absent") absentCount++;
+          const mKey = moodCounts[s.mood] !== undefined ? s.mood : "energetic";
+          moodCounts[mKey]++;
+          if (mKey === "support") needSupport.push(`${s.name} (${cls})`);
+        });
+      });
+
+      const ms = appState.milestones[milestoneIdx % appState.milestones.length];
+      const qz = appState.quizzes[quizIdx % appState.quizzes.length];
+      const curMood = getCurrentMoodObj();
+
+      return `
+        <!-- Hero Banner -->
+        <div class="card-soft overflow-hidden mb-6">
+          <div class="relative h-44 sm:h-52 bg-blue-100">
+            <img src="${escapeHtml(appState.images.homeBanner)}"
+              onerror="this.src='https://placehold.co/1200x300/DBEAFE/1E3A8A?text=Түүх+бол+бидний+одоо,+өнгөрсөн,+ирээдүй'"
+              alt="Түүх баннер" class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-r from-slate-900/75 via-slate-900/45 to-transparent p-5 sm:p-7 flex flex-col justify-end text-white">
+              <span class="inline-block w-fit px-2.5 py-0.5 rounded-full bg-white/20 text-[11px] font-bold mb-1.5">
+                11-р ангийн Түүх • Багш ${escapeHtml(appState.cv.fullName)}
+              </span>
+              <h1 class="text-lg sm:text-2xl font-extrabold leading-snug">
+                ${escapeHtml(appState.syllabus.courseTitle)}
+              </h1>
+              <div class="mt-3 flex flex-wrap gap-2">
+                <button type="button" onclick="openMoodModal()"
+                  class="px-3.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 text-xs font-extrabold flex items-center gap-1.5">
+                  <span>${curMood.emoji}</span>
+                  <span>Сэтгэл санаа: ${curMood.label}</span>
+                </button>
+                <button type="button" onclick="switchTab('attendance')"
+                  class="px-3.5 py-1.5 rounded-xl bg-white/95 hover:bg-white text-blue-700 text-xs font-bold">
+                  Ирц бүртгэл рүү орох
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 KPI Cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+          <div onclick="switchTab('classes')" class="card-soft card-hover p-4 cursor-pointer">
+            <p class="text-xs font-semibold text-slate-500">Нийт сурагч (4 анги)</p>
+            <p class="text-2xl font-extrabold text-slate-800 mt-1">${totalStudents}</p>
+            <p class="text-[11px] text-blue-600 font-semibold mt-1">11А, 11Б, 11В, 11Г</p>
+          </div>
+          <div onclick="switchTab('attendance')" class="card-soft card-hover p-4 cursor-pointer">
+            <p class="text-xs font-semibold text-slate-500">Хичээл тасалсан</p>
+            <p class="text-2xl font-extrabold text-rose-600 mt-1">${absentCount}</p>
+            <p class="text-[11px] text-slate-400 mt-1">Эцэг эхэд мэдэгдэх боломжтой</p>
+          </div>
+          <div onclick="switchTab('materials')" class="card-soft card-hover p-4 cursor-pointer">
+            <p class="text-xs font-semibold text-slate-500">PDF сургалтын сан</p>
+            <p class="text-2xl font-extrabold text-slate-800 mt-1">${appState.materials.length}</p>
+            <p class="text-[11px] text-slate-400 mt-1">11-р ангийн Түүхийн материал</p>
+          </div>
+          <div onclick="switchTab('assignments')" class="card-soft card-hover p-4 cursor-pointer">
+            <p class="text-xs font-semibold text-slate-500">Ээлжит даалгавар</p>
+            <p class="text-2xl font-extrabold text-emerald-600 mt-1">${appState.assignments.length}</p>
+            <p class="text-[11px] text-slate-400 mt-1">11-р ангийн сэдвүүд</p>
+          </div>
+        </div>
+
+        <!-- Mood Radar + On This Day in History & Mini Quiz -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Mood Radar -->
+          <div class="lg:col-span-6 card-soft p-5 sm:p-6">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <h3 class="text-base font-extrabold text-slate-800">Ангийн сэтгэл санааны уур амьсгал</h3>
+                <p class="text-xs text-slate-500">Сурагчдын өнөөдрийн сэтгэл санааны төлөв</p>
+              </div>
+              <button type="button" onclick="openMoodModal()" class="px-3 py-1.5 rounded-xl bg-blue-50 text-blue-700 text-xs font-bold">
+                + Тэмдэглэх
+              </button>
+            </div>
+            <div class="space-y-2.5 mb-4">
+              ${MOOD_LIST.map((m) => {
+                const cnt = moodCounts[m.id] || 0;
+                const pct = totalStudents ? Math.round((cnt / totalStudents) * 100) : 0;
+                return `
+                  <div>
+                    <div class="flex justify-between text-xs mb-1">
+                      <span class="font-bold text-slate-700">${m.emoji} ${m.label}</span>
+                      <span class="text-slate-500">${cnt} сурагч (${pct}%)</span>
+                    </div>
+                    <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                      <div class="h-full ${m.bar} rounded-full" style="width:${pct}%"></div>
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+            ${isTeacher() && needSupport.length ? `
+              <div class="p-3 rounded-2xl bg-rose-50 border border-rose-100 text-xs mb-3">
+                <p class="font-bold text-rose-700">😟 Дэмжлэг хэрэгтэй сурагчид (${needSupport.length}):</p>
+                <p class="text-slate-600 mt-0.5">${escapeHtml(needSupport.slice(0, 5).join(", "))}</p>
+              </div>
+            ` : ""}
+            <div class="border-t border-slate-100 pt-3 space-y-1.5">
+              <p class="text-[11px] font-bold text-slate-400 uppercase">Сүүлийн сэтгэгдлүүд</p>
+              ${appState.moodFeed.slice(0, 2).map((f) => {
+                const mo = MOOD_LIST.find((x) => x.id === f.moodId) || MOOD_LIST[0];
+                return `
+                  <div class="p-2.5 rounded-xl bg-slate-50 flex items-center justify-between gap-2 text-xs">
+                    <div class="min-w-0">
+                      <span class="font-bold text-slate-800">${mo.emoji} ${escapeHtml(f.who)}</span>
+                      <span class="text-slate-400 text-[11px]">(${escapeHtml(f.group)})</span>
+                      ${f.note ? `<p class="text-[11px] text-slate-500 truncate">${escapeHtml(f.note)}</p>` : ""}
+                    </div>
+                    <span class="text-[10px] text-slate-400 shrink-0">${escapeHtml(f.time)}</span>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+
+          <!-- Historical Milestone + Daily Quiz -->
+          <div class="lg:col-span-6 space-y-5">
+            <div class="card-soft p-5 sm:p-6 bg-gradient-to-br from-white to-blue-50/60">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="px-2.5 py-1 rounded-full bg-blue-100/80 text-blue-800 text-[11px] font-bold">
+                  🏛️ Өнөөдрийн түүхэн үйл явдал • ${escapeHtml(ms.date)}
+                </span>
+                <button type="button" onclick="milestoneIdx++; renderActiveSection()"
+                  class="px-2.5 py-1 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700 hover:bg-blue-50">
+                  Дараагийнх →
+                </button>
+              </div>
+              <h3 class="text-base font-extrabold text-slate-800 mb-1.5">${escapeHtml(ms.title)}</h3>
+              <p class="text-xs text-slate-600 leading-relaxed mb-3">${escapeHtml(ms.summary)}</p>
+              <div class="p-3 rounded-xl bg-blue-50 border border-blue-100 text-xs text-blue-950">
+                <strong>💭 Хэлэлцэх асуулт:</strong> ${escapeHtml(ms.question)}
+              </div>
+            </div>
+
+            <div class="card-soft p-5 sm:p-6">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-extrabold text-slate-800">🧠 Хурдан түүхэн сорил (11-р анги)</span>
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-bold">Зөв: ${quizScore}</span>
+                  <button type="button" onclick="quizIdx++; quizPicked=null; renderActiveSection()"
+                    class="text-xs font-bold text-blue-600 hover:underline">Өөр асуулт</button>
+                </div>
+              </div>
+              <p class="text-xs sm:text-sm font-bold text-slate-700 mb-3">${escapeHtml(qz.q)}</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                ${qz.opts.map((opt, idx) => {
+                  let cls = "bg-slate-50 hover:bg-blue-50 border-slate-200 text-slate-700";
+                  if (quizPicked !== null) {
+                    if (idx === qz.ans) cls = "bg-emerald-50 border-emerald-400 text-emerald-800 font-bold";
+                    else if (idx === quizPicked) cls = "bg-rose-50 border-rose-300 text-rose-700";
+                  }
+                  return `
+                    <button type="button" onclick="pickQuizOption(${idx})"
+                      class="p-2.5 rounded-xl border text-left text-xs transition-all ${cls}">
+                      ${escapeHtml(opt)}
+                    </button>
+                  `;
+                }).join("")}
+              </div>
+              ${quizPicked !== null ? `
+                <p class="mt-2.5 p-2.5 rounded-xl bg-slate-50 text-[11px] text-slate-600 border border-slate-100">
+                  <strong>Тайлбар:</strong> ${escapeHtml(qz.tip)}
+                </p>
+              ` : ""}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function pickQuizOption(idx) {
+      const qz = appState.quizzes[quizIdx % appState.quizzes.length];
+      if (quizPicked === null && idx === qz.ans) {
+        quizScore++;
+        showToast("Зөв хариуллаа! +1 оноо");
+      }
+      quizPicked = idx;
+      renderActiveSection();
+    }
+
+    // --- CV VIEW ---
+    function renderCvView() {
+      const cv = appState.cv;
+      return `
+        <div class="card-soft p-6 max-w-4xl">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-slate-100">
+            <div class="flex items-center gap-4">
+              <img src="${escapeHtml(appState.images.teacherAvatar)}"
+                onerror="this.src='https://placehold.co/120x120/DBEAFE/1E40AF?text=Б.Э'"
+                alt="Багш" class="w-16 h-16 rounded-2xl object-cover border border-blue-200" />
+              <div>
+                <span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 text-[11px] font-bold">Багшийн танилцуулга (CV)</span>
+                <h2 class="text-xl font-extrabold text-slate-800 mt-1">${escapeHtml(cv.fullName)}</h2>
+                <p class="text-xs text-slate-500">${escapeHtml(cv.title)} • ${escapeHtml(cv.school)}</p>
+              </div>
+            </div>
+            ${isTeacher() ? `
+              <button type="button" onclick="isEditingCv=!isEditingCv; renderActiveSection()"
+                class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold">
+                ${isEditingCv ? "Болих" : "CV засварлах"}
+              </button>
+            ` : `<span class="text-xs font-semibold text-slate-400">Зөвхөн харах горим</span>`}
+          </div>
+
+          ${isEditingCv && isTeacher() ? `
+            <form onsubmit="saveCvForm(event)" class="mt-5 space-y-3">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-bold text-slate-600 mb-1">Багшийн нэр</label>
+                  <input id="cv-name" value="${escapeHtml(cv.fullName)}" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-600 mb-1">Албан тушаал</label>
+                  <input id="cv-title" value="${escapeHtml(cv.title)}" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-600 mb-1">И-мэйл</label>
+                  <input id="cv-email" value="${escapeHtml(cv.email)}" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-600 mb-1">Утас</label>
+                  <input id="cv-phone" value="${escapeHtml(cv.phone)}" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">Боловсрол</label>
+                <input id="cv-edu" value="${escapeHtml(cv.education)}" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">Ажлын туршлага</label>
+                <input id="cv-exp" value="${escapeHtml(cv.experience)}" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">Амжилт, бүтээл</label>
+                <input id="cv-ach" value="${escapeHtml(cv.achievements)}" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">Багшийн уриа / Танилцуулга</label>
+                <textarea id="cv-bio" rows="3" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs">${escapeHtml(cv.bio)}</textarea>
+              </div>
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold">Өөрчлөлтийг хадгалах</button>
+            </form>
+          ` : `
+            <div class="mt-5 space-y-4 text-xs sm:text-sm">
+              <div class="p-4 rounded-2xl bg-blue-50/60 border border-blue-100 text-slate-700 leading-relaxed">
+                ${escapeHtml(cv.bio)}
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="p-4 rounded-2xl bg-slate-50">
+                  <p class="text-[11px] font-bold text-blue-700 uppercase mb-1">Боловсролын зэрэг</p>
+                  <p class="font-semibold text-slate-800">${escapeHtml(cv.education)}</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-50">
+                  <p class="text-[11px] font-bold text-blue-700 uppercase mb-1">Багшлах туршлага</p>
+                  <p class="font-semibold text-slate-800">${escapeHtml(cv.experience)}</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-50">
+                  <p class="text-[11px] font-bold text-blue-700 uppercase mb-1">Амжилт, ололт</p>
+                  <p class="font-semibold text-slate-800">${escapeHtml(cv.achievements)}</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-50">
+                  <p class="text-[11px] font-bold text-blue-700 uppercase mb-1">Холбоо барих</p>
+                  <p class="font-semibold text-slate-800">${escapeHtml(cv.email)} • ${escapeHtml(cv.phone)}</p>
+                </div>
+              </div>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function saveCvForm(e) {
+      e.preventDefault();
+      if (!isTeacher()) return;
+      appState.cv.fullName = document.getElementById("cv-name").value.trim();
+      appState.cv.title = document.getElementById("cv-title").value.trim();
+      appState.cv.email = document.getElementById("cv-email").value.trim();
+      appState.cv.phone = document.getElementById("cv-phone").value.trim();
+      appState.cv.education = document.getElementById("cv-edu").value.trim();
+      appState.cv.experience = document.getElementById("cv-exp").value.trim();
+      appState.cv.achievements = document.getElementById("cv-ach").value.trim();
+      appState.cv.bio = document.getElementById("cv-bio").value.trim();
+      isEditingCv = false;
+      saveAppState();
+      syncHeaderState();
+      renderActiveSection();
+      showToast("Багшийн CV амжилттай хадгалагдлаа!");
+    }
+
+    // --- SYLLABUS VIEW ---
+    function renderSyllabusView() {
+      const syl = appState.syllabus;
+      return `
+        <div class="card-soft p-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 text-[11px] font-bold">${escapeHtml(syl.grade)}</span>
+              <h2 class="text-lg font-extrabold text-slate-800 mt-1">${escapeHtml(syl.courseTitle)}</h2>
+            </div>
+            ${isTeacher() ? `
+              <button type="button" onclick="isEditingSyllabus=!isEditingSyllabus; renderActiveSection()"
+                class="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold">
+                ${isEditingSyllabus ? "Болих" : "Хөтөлбөр засах"}
+              </button>
+            ` : ""}
+          </div>
+
+          ${isEditingSyllabus && isTeacher() ? `
+            <form onsubmit="saveSyllabusForm(event)" class="mt-4 space-y-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">Хичээлийн нэр</label>
+                <input id="syl-title" value="${escapeHtml(syl.courseTitle)}" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">Хичээлийн зорилго</label>
+                <textarea id="syl-goal" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs">${escapeHtml(syl.goal)}</textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">Агуулгын бүтэц</label>
+                <textarea id="syl-content" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs">${escapeHtml(syl.content)}</textarea>
+              </div>
+              <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">Хадгалах</button>
+            </form>
+          ` : `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4 mb-6">
+              <div class="p-4 rounded-2xl bg-blue-50/60 border border-blue-100">
+                <h3 class="text-xs font-extrabold text-blue-800 uppercase mb-1.5">🎯 Хичээлийн зорилго</h3>
+                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${escapeHtml(syl.goal)}</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-sky-50/60 border border-sky-100">
+                <h3 class="text-xs font-extrabold text-sky-800 uppercase mb-1.5">📚 Хичээлийн агуулга</h3>
+                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${escapeHtml(syl.content)}</p>
+              </div>
+            </div>
+          `}
+
+          <h3 class="text-sm font-extrabold text-slate-800 mb-3">🗓️ Улирлын сэдэвчилсэн төлөвлөгөө</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50 text-[11px] font-bold text-slate-500 uppercase">
+                  <th class="py-2.5 px-4 rounded-l-xl">Хугацаа</th>
+                  <th class="py-2.5 px-4">Бүлэг, сэдвийн нэр</th>
+                  <th class="py-2.5 px-4 rounded-r-xl">Цаг</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 text-xs sm:text-sm">
+                ${syl.plan.map((p) => `
+                  <tr>
+                    <td class="py-3 px-4 font-bold text-blue-700 whitespace-nowrap">${escapeHtml(p.week)}</td>
+                    <td class="py-3 px-4 font-medium text-slate-800">${escapeHtml(p.topic)}</td>
+                    <td class="py-3 px-4 text-slate-500 whitespace-nowrap">${escapeHtml(p.hours)}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function saveSyllabusForm(e) {
+      e.preventDefault();
+      if (!isTeacher()) return;
+      appState.syllabus.courseTitle = document.getElementById("syl-title").value.trim();
+      appState.syllabus.goal = document.getElementById("syl-goal").value.trim();
+      appState.syllabus.content = document.getElementById("syl-content").value.trim();
+      isEditingSyllabus = false;
+      saveAppState();
+      renderActiveSection();
+      showToast("Хичээлийн хөтөлбөр хадгалагдлаа!");
+    }
+
+    // --- CLASSES VIEW (4 CLASSES, 35 STUDENTS EACH, 'Овог Нэр') ---
+    function renderClassTabsBar() {
+      return `
+        <div class="flex flex-wrap items-center gap-2 mb-4">
+          ${Object.keys(appState.classes).map((cls) => `
+            <button type="button" onclick="selectedClassTab='${cls}'; renderActiveSection()"
+              class="px-4 py-2 rounded-xl text-xs font-extrabold transition-all ${
+                selectedClassTab === cls
+                  ? "bg-blue-600 text-white shadow-sm"
+                  : "bg-white text-slate-600 border border-blue-100 hover:bg-blue-50"
+              }">
+              ${cls} анги (${appState.classes[cls].students.length} сурагч)
+            </button>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function renderClassesView() {
+      const clsObj = appState.classes[selectedClassTab];
+      return `
+        ${renderClassTabsBar()}
+        <div class="card-soft p-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100 mb-4">
+            <div>
+              <h3 class="text-base font-extrabold text-slate-800">${selectedClassTab} ангийн мэдээлэл</h3>
+              <p class="text-xs text-slate-500">Танхим: ${escapeHtml(clsObj.room)} • Хуваарь: ${escapeHtml(clsObj.schedule)}</p>
+            </div>
+            ${isTeacher() ? `
+              <form onsubmit="addStudentToClass(event)" class="flex flex-wrap gap-2">
+                <input id="new-stu-name" required placeholder="Овог Нэр (жнь: Бат Ану)"
+                  class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs" />
+                <input id="new-stu-phone" required placeholder="Эцэг эхийн утас"
+                  class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs w-36" />
+                <button type="submit" class="px-3.5 py-1.5 rounded-xl bg-blue-600 text-white text-xs font-bold">
+                  + Сурагч нэмэх
+                </button>
+              </form>
+            ` : ""}
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50 text-[11px] font-bold text-slate-500 uppercase">
+                  <th class="py-2.5 px-3 w-12">№</th>
+                  <th class="py-2.5 px-3">Овог Нэр</th>
+                  <th class="py-2.5 px-3">Өнөөдрийн сэтгэл санаа</th>
+                  <th class="py-2.5 px-3">Эцэг эхийн утас</th>
+                  ${isTeacher() ? `<th class="py-2.5 px-3 text-right">Үйлдэл</th>` : ""}
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 text-xs sm:text-sm">
+                ${clsObj.students.map((s) => {
+                  const mo = MOOD_LIST.find((x) => x.id === s.mood) || MOOD_LIST[0];
+                  return `
+                    <tr class="hover:bg-blue-50/30">
+                      <td class="py-2.5 px-3 font-bold text-slate-400">${s.rollNo}</td>
+                      <td class="py-2.5 px-3 font-bold text-slate-800">${escapeHtml(s.name)}</td>
+                      <td class="py-2.5 px-3">
+                        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border text-[11px] font-bold ${mo.badge}">
+                          <span>${mo.emoji}</span>
+                          <span>${mo.label}</span>
+                        </span>
+                      </td>
+                      <td class="py-2.5 px-3 text-slate-600 font-medium">${escapeHtml(s.parentPhone)}</td>
+                      ${isTeacher() ? `
+                        <td class="py-2.5 px-3 text-right">
+                          <button type="button" onclick="removeStudent('${s.id}')"
+                            class="text-xs font-bold text-rose-600 hover:underline">Хасах</button>
+                        </td>
+                      ` : ""}
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function addStudentToClass(e) {
+      e.preventDefault();
+      if (!isTeacher()) return;
+      const name = document.getElementById("new-stu-name").value.trim();
+      const phone = document.getElementById("new-stu-phone").value.trim();
+      const list = appState.classes[selectedClassTab].students;
+      list.push({
+        id: `${selectedClassTab}-${Date.now()}`,
+        rollNo: list.length + 1,
+        name,
+        parentPhone: phone,
+        status: "present",
+        notified: false,
+        mood: "energetic",
+        moodNote: "",
+        progressScore: 25,
+        examScore: 25
+      });
+      saveAppState();
+      renderActiveSection();
+      showToast(`${name} сурагч ${selectedClassTab} ангид нэмэгдлээ.`);
+    }
+
+    function removeStudent(stuId) {
+      if (!isTeacher()) return;
+      const list = appState.classes[selectedClassTab].students;
+      const idx = list.findIndex((s) => s.id === stuId);
+      if (idx !== -1) {
+        list.splice(idx, 1);
+        list.forEach((s, i) => { s.rollNo = i + 1; });
+        saveAppState();
+        renderActiveSection();
+        showToast("Сурагчийн бүртгэл хасагдлаа.", "info");
+      }
+    }
+
+    // --- ATTENDANCE & PARENT NOTIFICATION VIEW ---
+    function renderAttendanceView() {
+      const clsObj = appState.classes[selectedClassTab];
+      const students = clsObj.students;
+      const presentCnt = students.filter((s) => s.status === "present").length;
+      const absentCnt = students.filter((s) => s.status === "absent").length;
+
+      return `
+        ${renderClassTabsBar()}
+        <div class="card-soft p-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100 mb-4">
+            <div>
+              <h3 class="text-base font-extrabold text-slate-800">${selectedClassTab} ангийн ирц бүртгэл (${attendanceDate})</h3>
+              <p class="text-xs text-slate-500">
+                Ирсэн: <strong class="text-emerald-600">${presentCnt}</strong> •
+                Тасалсан: <strong class="text-rose-600">${absentCnt}</strong>
+                ${!isTeacher() ? " • (Зөвхөн багш ирц засна)" : ""}
+              </p>
+            </div>
+            <input type="date" value="${attendanceDate}" onchange="attendanceDate=this.value; renderActiveSection()"
+              class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-700" />
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50 text-[11px] font-bold text-slate-500 uppercase">
+                  <th class="py-2.5 px-3 w-12">№</th>
+                  <th class="py-2.5 px-3">Овог Нэр</th>
+                  <th class="py-2.5 px-3">Сэтгэл санаа</th>
+                  <th class="py-2.5 px-3">Эцэг эхийн утас</th>
+                  <th class="py-2.5 px-3">Ирцийн төлөв</th>
+                  <th class="py-2.5 px-3 text-right">Эцэг эхэд мэдэгдэх</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 text-xs sm:text-sm">
+                ${students.map((s) => {
+                  const isAbsent = s.status === "absent";
+                  const mo = MOOD_LIST.find((x) => x.id === s.mood) || MOOD_LIST[0];
+                  const statusBadge = {
+                    present: "bg-emerald-50 text-emerald-700 border-emerald-200",
+                    late: "bg-amber-50 text-amber-700 border-amber-200",
+                    absent: "bg-rose-50 text-rose-700 border-rose-200",
+                    excused: "bg-sky-50 text-sky-700 border-sky-200"
+                  }[s.status] || "bg-slate-50 text-slate-700";
+
+                  const statusLabel = {
+                    present: "Ирсэн",
+                    late: "Хоцорсон",
+                    absent: "Тасалсан",
+                    excused: "Чөлөөтэй"
+                  }[s.status] || "Ирсэн";
+
+                  return `
+                    <tr class="${isAbsent ? "bg-rose-50/40" : "hover:bg-blue-50/20"}">
+                      <td class="py-2.5 px-3 font-bold text-slate-400">${s.rollNo}</td>
+                      <td class="py-2.5 px-3 font-bold text-slate-800">${escapeHtml(s.name)}</td>
+                      <td class="py-2.5 px-3">
+                        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[11px] font-bold ${mo.badge}">
+                          <span>${mo.emoji}</span>
+                          <span>${mo.label}</span>
+                        </span>
+                      </td>
+                      <td class="py-2.5 px-3 text-slate-600 font-medium">${escapeHtml(s.parentPhone)}</td>
+                      <td class="py-2.5 px-3">
+                        ${isTeacher() ? `
+                          <select onchange="changeAttendanceStatus('${s.id}', this.value)"
+                            class="px-2.5 py-1.5 rounded-xl border text-xs font-bold ${statusBadge}">
+                            <option value="present" ${s.status === "present" ? "selected" : ""}>Ирсэн</option>
+                            <option value="late" ${s.status === "late" ? "selected" : ""}>Хоцорсон</option>
+                            <option value="absent" ${s.status === "absent" ? "selected" : ""}>Тасалсан</option>
+                            <option value="excused" ${s.status === "excused" ? "selected" : ""}>Чөлөөтэй</option>
+                          </select>
+                        ` : `
+                          <span class="inline-block px-2.5 py-1 rounded-xl border text-xs font-bold ${statusBadge}">${statusLabel}</span>
+                        `}
+                      </td>
+                      <td class="py-2.5 px-3 text-right">
+                        ${isAbsent ? (
+                          isTeacher() ? `
+                            <button type="button" onclick="openNotifyModal('${s.id}')"
+                              class="px-3 py-1.5 rounded-xl ${s.notified ? "bg-emerald-600" : "bg-rose-600 hover:bg-rose-700"} text-white text-xs font-bold inline-flex items-center gap-1">
+                              <i data-lucide="bell" class="w-3.5 h-3.5"></i>
+                              <span>${s.notified ? "Мэдэгдсэн ✓" : "Эцэг эхэд мэдэгдэх"}</span>
+                            </button>
+                          ` : `<span class="text-xs font-bold text-rose-600">${s.notified ? "Мэдэгдэл илгээсэн" : "Тасалсан"}</span>`
+                        ) : `<span class="text-xs text-slate-400">—</span>`}
+                      </td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function changeAttendanceStatus(stuId, newStatus) {
+      if (!isTeacher()) return;
+      const stu = appState.classes[selectedClassTab].students.find((s) => s.id === stuId);
+      if (stu) {
+        stu.status = newStatus;
+        if (newStatus !== "absent") stu.notified = false;
+        saveAppState();
+        renderActiveSection();
+      }
+    }
+
+    function openNotifyModal(stuId) {
+      if (!isTeacher()) return;
+      const stu = appState.classes[selectedClassTab].students.find((s) => s.id === stuId);
+      if (!stu) return;
+      notifyTarget = stu;
+      document.getElementById("notify-student-meta").textContent =
+        `${selectedClassTab} анги • ${stu.name} • Утас: ${stu.parentPhone}`;
+      document.getElementById("notify-message-text").value =
+        `Сайн байна уу. Таны хүүхэд ${stu.name} (${selectedClassTab} анги) ${attendanceDate}-ны өдрийн 11-р ангийн Түүхийн хичээлд ирээгүй байна. Түүхийн багш Б.Энхзаяа.`;
+      document.getElementById("notify-modal").classList.remove("hidden");
+      refreshIcons();
+    }
+
+    function confirmParentNotification() {
+      if (!notifyTarget || !isTeacher()) return;
+      notifyTarget.notified = true;
+      appState.notificationLogs.unshift({
+        student: notifyTarget.name,
+        phone: notifyTarget.parentPhone,
+        date: attendanceDate
+      });
+      saveAppState();
+      closeModal("notify-modal");
+      renderActiveSection();
+      showToast(`${notifyTarget.name}-ийн эцэг эхэд (${notifyTarget.parentPhone}) мэдэгдэл илгээлээ!`);
+    }
+
+    // --- MATERIALS (PDF UPLOAD & VIEWER) ---
+    function renderMaterialsView() {
+      return `
+        ${isTeacher() ? `
+          <div class="card-soft p-5 mb-6">
+            <h3 class="text-sm font-extrabold text-slate-800 mb-3">📄 Шинэ PDF сургалтын материал нэмэх</h3>
+            <form onsubmit="addPdfMaterial(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <input id="mat-title" required placeholder="Материалын гарчиг"
+                class="px-3.5 py-2 rounded-xl border border-slate-200 text-xs" />
+              <input id="mat-topic" required placeholder="Бүлэг сэдэв (жнь: 11-р анги • IV бүлэг)"
+                class="px-3.5 py-2 rounded-xl border border-slate-200 text-xs" />
+              <input id="mat-file" type="file" accept=".pdf,application/pdf"
+                class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs bg-slate-50" />
+              <button type="submit" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold">
+                + PDF материал оруулах
+              </button>
+              <input id="mat-summary" placeholder="Товч тайлбар..."
+                class="sm:col-span-2 lg:col-span-4 px-3.5 py-2 rounded-xl border border-slate-200 text-xs" />
+            </form>
+          </div>
+        ` : ""}
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          ${appState.materials.map((m) => `
+            <div class="card-soft card-hover p-5 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 text-[11px] font-bold">${escapeHtml(m.topic)}</span>
+                  <span class="text-[11px] font-bold text-rose-600">PDF</span>
+                </div>
+                <h4 class="text-sm font-extrabold text-slate-800 mb-1.5">${escapeHtml(m.title)}</h4>
+                <p class="text-xs text-slate-500 leading-relaxed mb-3">${escapeHtml(m.summary)}</p>
+              </div>
+              <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                <button type="button" onclick="openPdfPreview('${m.id}')"
+                  class="px-3.5 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold flex items-center gap-1.5">
+                  <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+                  <span>PDF унших</span>
+                </button>
+                ${isTeacher() ? `
+                  <button type="button" onclick="deleteMaterial('${m.id}')"
+                    class="text-xs font-bold text-rose-600 hover:underline">Устгах</button>
+                ` : ""}
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function addPdfMaterial(e) {
+      e.preventDefault();
+      if (!isTeacher()) return;
+      const title = document.getElementById("mat-title").value.trim();
+      const topic = document.getElementById("mat-topic").value.trim();
+      const summary = document.getElementById("mat-summary").value.trim() || "11-р ангийн Түүхийн хичээлийн PDF хэрэглэгдэхүүн.";
+      const fileInput = document.getElementById("mat-file");
+      const file = fileInput.files && fileInput.files[0];
+
+      const pushMaterial = (fileName, pdfData) => {
+        appState.materials.unshift({
+          id: `mat-${Date.now()}`,
+          title,
+          topic,
+          fileName,
+          summary,
+          pdfData
+        });
+        saveAppState();
+        renderActiveSection();
+        showToast("Шинэ PDF сургалтын материал нэмэгдлээ!");
+      };
+
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = () => pushMaterial(file.name, reader.result);
+        reader.readAsDataURL(file);
+      } else {
+        pushMaterial(`${title.slice(0, 20)}.pdf`, "");
+      }
+    }
+
+    function openPdfPreview(matId) {
+      const m = appState.materials.find((x) => x.id === matId);
+      if (!m) return;
+      document.getElementById("pdf-modal-title").textContent = m.title;
+      document.getElementById("pdf-modal-sub").textContent = `${m.topic} • ${m.fileName}`;
+      const body = document.getElementById("pdf-modal-body");
+
+      if (m.pdfData) {
+        body.innerHTML = `<iframe src="${m.pdfData}" class="w-full h-full rounded-2xl border border-slate-200"></iframe>`;
+      } else {
+        body.innerHTML = `
+          <div class="max-w-lg bg-white p-6 rounded-2xl border border-blue-100 shadow-sm text-left">
+            <span class="px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold">${escapeHtml(m.topic)}</span>
+            <h4 class="text-base font-extrabold text-slate-800 mt-3 mb-2">${escapeHtml(m.title)}</h4>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">${escapeHtml(m.summary)}</p>
+            <p class="text-xs text-slate-400">Файл: ${escapeHtml(m.fileName)} (Өөрийн PDF файлыг оруулснаар энд шууд хуудсаар нь харагдана)</p>
+          </div>
+        `;
+      }
+      document.getElementById("pdf-modal").classList.remove("hidden");
+      refreshIcons();
+    }
+
+    function deleteMaterial(matId) {
+      if (!isTeacher()) return;
+      appState.materials = appState.materials.filter((m) => m.id !== matId);
+      saveAppState();
+      renderActiveSection();
+      showToast("Материал устгагдлаа.", "info");
+    }
+
+    // --- ASSIGNMENTS (11TH GRADE HISTORY ONLY) ---
+    function renderAssignmentsView() {
+      return `
+        ${isTeacher() ? `
+          <div class="card-soft p-5 mb-6">
+            <h3 class="text-sm font-extrabold text-slate-800 mb-3">📝 11-р ангийн Түүхийн ээлжит даалгавар нэмэх</h3>
+            <form onsubmit="addHistoryAssignment(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <input id="task-lesson" required placeholder="Ээлжит хичээл (жнь: Ээлжит хичээл №4)"
+                class="px-3.5 py-2 rounded-xl border border-slate-200 text-xs" />
+              <input id="task-title" required placeholder="Даалгаврын гарчиг"
+                class="px-3.5 py-2 rounded-xl border border-slate-200 text-xs" />
+              <input id="task-due" type="date" value="2026-12-20"
+                class="px-3.5 py-2 rounded-xl border border-slate-200 text-xs" />
+              <button type="submit" class="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold">
+                + Даалгавар нэмэх
+              </button>
+              <input id="task-desc" required placeholder="11-р ангийн Түүхийн хичээлийн даалгаврын дэлгэрэнгүй заавар..."
+                class="sm:col-span-2 lg:col-span-4 px-3.5 py-2 rounded-xl border border-slate-200 text-xs" />
+            </form>
+          </div>
+        ` : ""}
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          ${appState.assignments.map((t) => `
+            <div class="card-soft card-hover p-5 flex flex-col justify-between">
+              <div>
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[11px] font-bold mb-2">
+                  ${escapeHtml(t.lesson)}
+                </span>
+                <h4 class="text-sm font-extrabold text-slate-800 mb-1.5">${escapeHtml(t.title)}</h4>
+                <p class="text-xs text-slate-600 leading-relaxed mb-4">${escapeHtml(t.desc)}</p>
+              </div>
+              <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                <span class="font-bold text-slate-500">Хугацаа: ${escapeHtml(t.dueDate)} • ${t.points} оноо</span>
+                ${isTeacher() ? `
+                  <button type="button" onclick="deleteAssignment('${t.id}')" class="font-bold text-rose-600 hover:underline">Устгах</button>
+                ` : ""}
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function addHistoryAssignment(e) {
+      e.preventDefault();
+      if (!isTeacher()) return;
+      appState.assignments.unshift({
+        id: `task-${Date.now()}`,
+        lesson: document.getElementById("task-lesson").value.trim(),
+        title: document.getElementById("task-title").value.trim(),
+        dueDate: document.getElementById("task-due").value,
+        points: 20,
+        desc: document.getElementById("task-desc").value.trim()
+      });
+      saveAppState();
+      renderActiveSection();
+      showToast("11-р ангийн Түүхийн даалгавар нэмэгдлээ!");
+    }
+
+    function deleteAssignment(id) {
+      if (!isTeacher()) return;
+      appState.assignments = appState.assignments.filter((t) => t.id !== id);
+      saveAppState();
+      renderActiveSection();
+      showToast("Даалгавар устгагдлаа.", "info");
+    }
+
+    // --- GRADES VIEW (STRICTLY TEACHER EDITABLE ONLY) ---
+    function renderGradesView() {
+      const students = appState.classes[selectedClassTab].students;
+      return `
+        ${renderClassTabsBar()}
+        <div class="card-soft p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100 mb-4">
+            <div>
+              <h3 class="text-base font-extrabold text-slate-800">${selectedClassTab} ангийн явцын ба шалгалтын дүн</h3>
+              <p class="text-xs text-slate-500">
+                ${isTeacher() ? "Багш эрх: Явцын болон шалгалтын оноог шууд засаж оруулна уу." : "Зөвхөн харах горим (Дүнг зөвхөн багш оруулна)"}
+              </p>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50 text-[11px] font-bold text-slate-500 uppercase">
+                  <th class="py-2.5 px-3 w-12">№</th>
+                  <th class="py-2.5 px-3">Овог Нэр</th>
+                  <th class="py-2.5 px-3">Явцын дүн (50)</th>
+                  <th class="py-2.5 px-3">Шалгалтын дүн (50)</th>
+                  <th class="py-2.5 px-3">Нийт оноо (100)</th>
+                  <th class="py-2.5 px-3">Үнэлгээ</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 text-xs sm:text-sm">
+                ${students.map((s) => {
+                  const total = Number(s.progressScore || 0) + Number(s.examScore || 0);
+                  const letter = total >= 90 ? "A" : total >= 80 ? "B" : total >= 70 ? "C" : total >= 60 ? "D" : "F";
+                  return `
+                    <tr class="hover:bg-blue-50/20">
+                      <td class="py-2.5 px-3 font-bold text-slate-400">${s.rollNo}</td>
+                      <td class="py-2.5 px-3 font-bold text-slate-800">${escapeHtml(s.name)}</td>
+                      <td class="py-2.5 px-3">
+                        ${isTeacher() ? `
+                          <input type="number" min="0" max="50" value="${s.progressScore}"
+                            onchange="updateStudentScore('${s.id}', 'progressScore', this.value)"
+                            class="w-20 px-2.5 py-1 rounded-xl border border-slate-200 font-bold text-xs" />
+                        ` : `<span class="font-semibold">${s.progressScore}</span>`}
+                      </td>
+                      <td class="py-2.5 px-3">
+                        ${isTeacher() ? `
+                          <input type="number" min="0" max="50" value="${s.examScore}"
+                            onchange="updateStudentScore('${s.id}', 'examScore', this.value)"
+                            class="w-20 px-2.5 py-1 rounded-xl border border-slate-200 font-bold text-xs" />
+                        ` : `<span class="font-semibold">${s.examScore}</span>`}
+                      </td>
+                      <td class="py-2.5 px-3 font-extrabold text-blue-700">${total}%</td>
+                      <td class="py-2.5 px-3">
+                        <span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 font-extrabold text-xs">${letter}</span>
+                      </td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateStudentScore(stuId, field, rawVal) {
+      if (!isTeacher()) return;
+      const val = Math.max(0, Math.min(50, Number(rawVal) || 0));
+      const stu = appState.classes[selectedClassTab].students.find((s) => s.id === stuId);
+      if (stu) {
+        stu[field] = val;
+        saveAppState();
+        renderActiveSection();
+        showToast("Дүн хадгалагдлаа!");
+      }
+    }
+
+    // --- RUBRICS VIEW (STRICTLY TEACHER EDITABLE ONLY) ---
+    function renderRubricsView() {
+      return `
+        <div class="card-soft p-6 max-w-4xl">
+          <div class="flex items-center justify-between pb-4 border-b border-slate-100 mb-4">
+            <div>
+              <h3 class="text-base font-extrabold text-slate-800">11-р ангийн Түүхийн хичээлийн үнэлгээний шалгуур</h3>
+              <p class="text-xs text-slate-500">${isTeacher() ? "Багш шалгуур нэмэх болон устгах эрхтэй" : "Зөвхөн харах горим"}</p>
+            </div>
+          </div>
+
+          ${isTeacher() ? `
+            <form onsubmit="addRubricItem(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 mb-5">
+              <input id="rub-crit" required placeholder="Үнэлгээний шалгуур"
+                class="px-3 py-2 rounded-xl border border-slate-200 text-xs" />
+              <input id="rub-weight" required placeholder="Эзлэх хувь (жнь: 20%)"
+                class="px-3 py-2 rounded-xl border border-slate-200 text-xs" />
+              <input id="rub-desc" required placeholder="Тайлбар"
+                class="px-3 py-2 rounded-xl border border-slate-200 text-xs" />
+              <button type="submit" class="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold">+ Шалгуур нэмэх</button>
+            </form>
+          ` : ""}
+
+          <div class="space-y-3">
+            ${appState.rubrics.map((r) => `
+              <div class="p-4 rounded-2xl bg-slate-50/90 border border-slate-100 flex items-center justify-between gap-3">
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="text-sm font-extrabold text-slate-800">${escapeHtml(r.criteria)}</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800 text-xs font-extrabold">${escapeHtml(r.weight)}</span>
+                  </div>
+                  <p class="text-xs text-slate-600 mt-1">${escapeHtml(r.desc)}</p>
+                </div>
+                ${isTeacher() ? `
+                  <button type="button" onclick="deleteRubric('${r.id}')" class="text-xs font-bold text-rose-600 hover:underline shrink-0">Устгах</button>
+                ` : ""}
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function addRubricItem(e) {
+      e.preventDefault();
+      if (!isTeacher()) return;
+      appState.rubrics.push({
+        id: `rub-${Date.now()}`,
+        criteria: document.getElementById("rub-crit").value.trim(),
+        weight: document.getElementById("rub-weight").value.trim(),
+        desc: document.getElementById("rub-desc").value.trim()
+      });
+      saveAppState();
+      renderActiveSection();
+      showToast("Үнэлгээний шалгуур нэмэгдлээ!");
+    }
+
+    function deleteRubric(id) {
+      if (!isTeacher()) return;
+      appState.rubrics = appState.rubrics.filter((r) => r.id !== id);
+      saveAppState();
+      renderActiveSection();
+    }
+
+    // --- CHAT VIEW ---
+    function renderChatView() {
+      return `
+        <div class="card-soft p-5 max-w-3xl flex flex-col h-[70vh]">
+          <div class="pb-3 border-b border-slate-100 mb-3">
+            <h3 class="text-base font-extrabold text-slate-800">💬 Багшаас асуух зүйл / Зөвлөгөөний чат</h3>
+            <p class="text-xs text-slate-500">Сурагч, эцэг эх болон Түүхийн багш Б.Энхзаяа нарын шууд харилцах хэсэг</p>
+          </div>
+
+          <div class="flex-1 overflow-y-auto space-y-3 pr-1 mb-3">
+            ${appState.chatMessages.map((m) => {
+              const isT = m.role === "teacher";
+              return `
+                <div class="flex flex-col ${isT ? "items-end" : "items-start"}">
+                  <span class="text-[11px] font-bold text-slate-400 mb-1">${escapeHtml(m.sender)} • ${escapeHtml(m.time)}</span>
+                  <div class="max-w-md px-4 py-2.5 rounded-2xl text-xs sm:text-sm ${
+                    isT ? "bg-blue-600 text-white" : "bg-slate-100 text-slate-800"
+                  }">
+                    ${escapeHtml(m.text)}
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+
+          <form onsubmit="sendChatMessage(event)" class="flex gap-2 pt-2 border-t border-slate-100">
+            <input id="chat-input" required placeholder="Асуулт эсвэл зурвасаа бичнэ үү..."
+              class="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm focus:outline-none focus:border-blue-500" />
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold">
+              Илгээх
+            </button>
+          </form>
+        </div>
+      `;
+    }
+
+    function sendChatMessage(e) {
+      e.preventDefault();
+      const inp = document.getElementById("chat-input");
+      const text = inp.value.trim();
+      if (!text) return;
+
+      const now = new Date();
+      const time = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+      let sender = `${appState.cv.fullName} (Багш)`;
+      if (currentRole === "student") {
+        const s = findActiveStudent();
+        sender = `${s ? s.name : "Сурагч"} (${currentClassCode})`;
+      } else if (currentRole === "parent") {
+        const s = findActiveStudent();
+        sender = `${s ? s.name : ""}-ийн эцэг эх (${currentClassCode})`;
+      }
+
+      appState.chatMessages.push({ sender, role: currentRole, text, time });
+      saveAppState();
+      renderActiveSection();
+    }
+
+    // --- MEDIA & JSON BACKUP VIEW ---
+    function renderBackupView() {
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="card-soft p-6">
+            <h3 class="text-base font-extrabold text-slate-800 mb-1">🖼️ Сайтын зураг солих</h3>
+            <p class="text-xs text-slate-500 mb-4">${isTeacher() ? "Багшийн зураг болон нүүр баннер зургийг солих боломжтой." : "Зөвхөн багш зургийг солино."}</p>
+
+            ${isTeacher() ? `
+              <div class="space-y-4">
+                <div class="p-4 rounded-2xl bg-slate-50">
+                  <label class="block text-xs font-bold text-slate-700 mb-2">1. Багш Б.Энхзаяагийн профайл зураг</label>
+                  <input type="file" accept="image/*" onchange="uploadImageSlot(event, 'teacherAvatar')" class="text-xs" />
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-50">
+                  <label class="block text-xs font-bold text-slate-700 mb-2">2. Нүүр хуудасны баннер зураг</label>
+                  <input type="file" accept="image/*" onchange="uploadImageSlot(event, 'homeBanner')" class="text-xs" />
+                </div>
+              </div>
+            ` : ""}
+          </div>
+
+          <div class="card-soft p-6">
+            <h3 class="text-base font-extrabold text-slate-800 mb-1">💾 Өгөгдөл нөөцлөх & сэргээх</h3>
+            <p class="text-xs text-slate-500 mb-4">Цаашдаа тасралтгүй ашиглахын тулд бүх дүн, ирц, материалаа файлаар татаж хадгалаарай.</p>
+            <div class="flex flex-wrap gap-3">
+              <button type="button" onclick="exportBackupJson()"
+                class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold flex items-center gap-2">
+                <i data-lucide="download" class="w-4 h-4"></i>
+                <span>Нөөц файл татах (.json)</span>
+              </button>
+              ${isTeacher() ? `
+                <label class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold cursor-pointer flex items-center gap-2">
+                  <i data-lucide="upload" class="w-4 h-4"></i>
+                  <span>Нөөц файл сэргээх</span>
+                  <input type="file" accept=".json" onchange="importBackupJson(event)" class="hidden" />
+                </label>
+              ` : ""}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function uploadImageSlot(e, slotKey) {
+      if (!isTeacher()) return;
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        appState.images[slotKey] = reader.result;
+        saveAppState();
+        syncHeaderState();
+        renderActiveSection();
+        showToast("Зураг амжилттай солигдлоо!");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function exportBackupJson() {
+      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Tuukh_11_Enkhzaya_Backup.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Нөөц файл татагдлаа!");
+    }
+
+    function importBackupJson(e) {
+      if (!isTeacher()) return;
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          appState = { ...createInitialState(), ...parsed };
+          saveAppState();
+          syncHeaderState();
+          renderActiveSection();
+          showToast("Өгөгдөл амжилттай сэргээгдлээ!");
+        } catch (err) {
+          showToast("Файлын бүтэц буруу байна.", "error");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // =========================================================================
+    // 7. INITIALIZE ON LOAD
+    // =========================================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      renderLoginMoodGrid();
+      updateLoginStudentList();
+      refreshIcons();
+    });
+  </script>
+</body>
+</html>
