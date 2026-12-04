@@ -48,7 +48,7 @@
 <body class="min-h-screen antialiased selection:bg-blue-100 selection:text-blue-900">
 
   <!-- Toast Notification -->
-  <div id="toast-box" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+  <div id="toast-box" class="fixed bottom-24 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
   <!-- ===================================================================== -->
   <!-- 1. MANDATORY LOGIN & DAILY MOOD CHECK-IN GATE                         -->
@@ -301,6 +301,63 @@
       <div id="pdf-modal-body" class="flex-1 bg-slate-50 overflow-auto p-4 flex items-center justify-center"></div>
     </div>
   </div>
+
+
+  <!-- ===================================================================== -->
+  <!-- 4. CLASS ASSISTANT (rule-based chat widget — not AI, no backend)      -->
+  <!-- ===================================================================== -->
+  <button id="ca-fab" type="button" aria-label="Ангийн туслах нээх" aria-controls="ca-panel" aria-expanded="false"
+    class="fixed bottom-5 right-5 z-[45] w-14 h-14 rounded-full bg-gradient-to-br from-blue-600 to-sky-500 text-white text-2xl leading-none shadow-lg shadow-blue-500/30 flex items-center justify-center hover:scale-105 active:scale-95 transition-transform">✦</button>
+
+  <section id="ca-panel" role="dialog" aria-label="Ангийн туслах"
+    class="hidden fixed z-[45] bottom-24 left-3 right-3 sm:left-auto sm:right-5 sm:w-96 h-[min(34rem,calc(100dvh-7.5rem))] bg-white rounded-3xl shadow-2xl border border-blue-100 flex flex-col overflow-hidden">
+    <header class="px-4 py-3 bg-gradient-to-r from-blue-600 to-sky-500 text-white flex items-start justify-between gap-2">
+      <div class="min-w-0">
+        <h2 class="text-sm font-extrabold leading-tight">✦ Ангийн туслах (Class Assistant)</h2>
+        <p class="text-[11px] text-blue-50/90 leading-snug">AI demo — зөвхөн энэ сайтын мэдээллээс хариулна</p>
+      </div>
+      <div class="flex items-center gap-1 shrink-0">
+        <button id="ca-manage-btn" type="button" aria-label="Тэмдэглэл удирдах (зөвхөн багш)" title="Тэмдэглэл удирдах (зөвхөн багш)"
+          class="hidden w-8 h-8 rounded-lg bg-white/15 hover:bg-white/25 text-base leading-none">⚙</button>
+        <button id="ca-close" type="button" aria-label="Хаах"
+          class="w-8 h-8 rounded-lg bg-white/15 hover:bg-white/25 text-base leading-none">✕</button>
+      </div>
+    </header>
+
+    <!-- Chat view -->
+    <div id="ca-chat" class="flex-1 min-h-0 flex flex-col">
+      <div id="ca-messages" role="log" aria-live="polite" class="flex-1 overflow-y-auto p-3 space-y-2 bg-slate-50/70"></div>
+      <div id="ca-chips" class="px-3 py-2 flex gap-1.5 overflow-x-auto border-t border-slate-100 bg-white"></div>
+      <form id="ca-form" autocomplete="off" class="p-2.5 border-t border-slate-100 bg-white flex gap-2">
+        <input id="ca-input" type="text" maxlength="300" placeholder="Асуултаа бичнэ үү..." aria-label="Асуулт"
+          class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl border border-slate-200 text-base sm:text-sm focus:outline-none focus:border-blue-500" />
+        <button type="submit" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shrink-0">Илгээх</button>
+      </form>
+    </div>
+
+    <!-- Teacher-only notes manager -->
+    <div id="ca-manage" class="hidden flex-1 min-h-0 overflow-y-auto p-3 space-y-3 bg-slate-50/70">
+      <div>
+        <h3 class="text-sm font-extrabold text-slate-800">Тэмдэглэл удирдах</h3>
+        <p class="text-[11px] text-slate-500">Зөвхөн багш. Тэмдэглэл энэ хөтөчид хадгалагдана.</p>
+      </div>
+      <form id="ca-note-form" class="space-y-2">
+        <input id="ca-note-topic" type="text" maxlength="120" placeholder="Сэдэв (жишээ нь: Чингис хааны цэрэг)"
+          class="w-full px-3 py-2 rounded-xl border border-slate-200 text-base sm:text-xs focus:outline-none focus:border-blue-500" />
+        <textarea id="ca-note-text" rows="4" maxlength="1500" placeholder="Тайлбар (сурагчдад ойлгомжтой байдлаар)..."
+          class="w-full px-3 py-2 rounded-xl border border-slate-200 text-base sm:text-xs focus:outline-none focus:border-blue-500"></textarea>
+        <input id="ca-note-keys" type="text" maxlength="200" placeholder="Түлхүүр үгс, таслалаар (заавал биш)"
+          class="w-full px-3 py-2 rounded-xl border border-slate-200 text-base sm:text-xs focus:outline-none focus:border-blue-500" />
+        <button type="submit" class="w-full py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold">+ Тэмдэглэл нэмэх</button>
+        <p id="ca-note-status" class="text-xs font-semibold" role="status"></p>
+      </form>
+      <div>
+        <p class="text-[11px] font-bold text-slate-400 uppercase mb-1.5">Бүх тэмдэглэл</p>
+        <div id="ca-note-list" class="space-y-1.5"></div>
+      </div>
+      <button id="ca-note-restore" type="button" class="w-full py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-600 text-xs font-bold">Эхний тэмдэглэлүүдийг сэргээх</button>
+    </div>
+  </section>
 
   <script>
     // =========================================================================
@@ -713,6 +770,7 @@
       isEditingSyllabus = false;
       document.getElementById("login-screen").classList.add("hidden");
       document.getElementById("app-shell").classList.remove("hidden");
+      if (window.ClassAssistant) window.ClassAssistant.reset();
       syncHeaderState();
       renderSidebar();
       renderActiveSection();
@@ -726,6 +784,7 @@
       isEditingSyllabus = false;
       document.getElementById("app-shell").classList.add("hidden");
       document.getElementById("login-screen").classList.remove("hidden");
+      if (window.ClassAssistant) window.ClassAssistant.reset();
       renderLoginMoodGrid();
       refreshIcons();
     }
@@ -1984,6 +2043,695 @@
       updateLoginStudentList();
       refreshIcons();
     });
+  </script>
+
+  <!-- Class Assistant logic (separate script so it cannot break the main app) -->
+  <script>
+(function () {
+  "use strict";
+
+  // ===================================================================
+  // CLASS ASSISTANT — rule-based, NOT real AI. No API, no backend.
+  // Answers only from (a) the notes below and (b) data already on this site.
+  // ===================================================================
+
+  const NOTES_KEY = "class_assistant_notes_v1";
+
+  // ---- 10 seed notes (Mongolian history, grade 11). Teacher: review & edit! ----
+  const SEED_NOTES = [
+    {
+      id: "seed-sources",
+      topic: "Түүхийн эх сурвалж ба түүнийг шинжлэх нь",
+      keys: ["эх сурвалж", "сурвалж", "бичгийн сурвалж", "эд өлгийн", "археологи", "аман сурвалж", "шүүмжлэл", "шинжилгээ", "баримт"],
+      text: "Түүхийн эх сурвалж гэдэг нь өнгөрсөн үйл явдлын тухай мэдээлэл өгдөг бүх зүйл юм. Үүнд бичгийн сурвалж (шастир, захидал, архивын баримт), эд өлгийн болон археологийн олдвор, аман сурвалж (домог, ардын яриа), зураг, гэрэл зураг, дуу, дүрс бичлэг орно. Сурвалжийг шинжлэхдээ: хэн, хэзээ, ямар зорилгоор бичсэн бэ? гэж асууж, өөр сурвалжтай харьцуулан шалгана. Зохиогч өөрийн байр суурьтай байж болох тул ганц сурвалжид бүрэн итгэж болохгүй."
+    },
+    {
+      id: "seed-secret-history",
+      topic: "Монголын Нууц Товчоо",
+      keys: ["нууц товчоо", "товчоо", "шастир", "чингис хаан", "өгэдэй", "хуа и и юй", "сурвалж", "202"],
+      text: "Монголын Нууц Товчоо бол 13-р зууны дунд үед монгол хэлээр бичигдсэн, Монголын хамгийн эртний чухал зохиол юм. Энэ нь Чингис хааны өвөг дээдэс, түүний амьдрал, нэгдсэн улс байгуулсан түүх, мөн Өгэдэй хааны үеийн зарим үйл явдлыг өгүүлдэг. Монгол бичгийн эх нь олдоогүй бөгөөд хятад үсгээр монгол дуудлагыг тэмдэглэсэн хувилбараар хадгалагдан үлдсэн. Ихэвчлэн 282 зүйлд хуваан судалдаг. Хэзээ бичигдсэнийг судлаачид маргадаг."
+    },
+    {
+      id: "seed-1206",
+      topic: "Чингис хаан ба Их Монгол Улс байгуулагдсан нь (1206 он)",
+      keys: ["1206", "их монгол улс", "чингис хаан", "тэмүүжин", "их хуралдай", "хуралдай", "онон", "нэгдсэн улс", "мянгат", "овог аймаг"],
+      text: "1206 онд Онон мөрний эх орчим болсон Их хуралдайд Тэмүүжинг \"Чингис хаан\" хэмээн өргөмжилж, Их Монгол Улс байгуулагдсан. Үүнээс өмнө монгол, татар, хэрэйд, найман, мэргэд зэрэг овог аймгууд хоорондоо байнга тэмцэлддэг байсан бөгөөд Тэмүүжин тэднийг олон жилийн тэмцлээр нэгтгэсэн. Тэрээр арав, зуу, мянга, түмэнд хуваасан цэрэг-захиргааны тогтолцоо бий болгосон нь овог аймгийн хуучин хуваагдлыг сулруулж, нэгдсэн төр бэхжихэд тусалсан."
+    },
+    {
+      id: "seed-yassa",
+      topic: "Их Засаг хууль",
+      keys: ["их засаг", "засаг хууль", "хууль", "цааз", "чингис хаан", "элч", "шашин", "сахилга"],
+      text: "Их Засаг бол Чингис хааны үед гарсан хууль цааз, зарлигуудын цогцолбор юм. Судлаачид үүнд цэргийн сахилга батыг чанга байлгах, хулгай дээрмийг хориглох, элч төлөөлөгчийг хүндэтгэх, өөр өөр шашныг хүлцэх зэрэг зарчим байсан гэж үздэг. Бүрэн эх нь хадгалагдаагүй бөгөөд дараа үеийн янз бүрийн зохиолчдын (Перс, Араб зэрэг) тэмдэглэлээс хэсэг хэсгээр нь мэднэ. Тиймээс Их Засгийн тухай мэдээллийг хэд хэдэн сурвалжтай харьцуулж шалгах хэрэгтэй."
+    },
+    {
+      id: "seed-scripts",
+      topic: "Монгол бичгийн хөгжил",
+      keys: ["монгол бичиг", "уйгаржин", "тататунга", "дөрвөлжин", "пагва", "хубилай", "соёмбо", "занабазар", "тод бичиг", "зая бандида", "үсэг", "бичиг"],
+      text: "Монголчууд түүхийн явцад хэд хэдэн бичиг хэрэглэсэн. Чингис хаан Найманыг ялсны дараа (1204 он) тэдний тамгатан Тататунгагаар уйгаржин бичиг заалгаж, уг бичгийг төрийн хэрэгт хэрэглэсэн гэж үздэг. 1269 онд Хубилай хааны тушаалаар Пагва лам дөрвөлжин бичгийг зохиосон. 1648 онд Зая бандида тод бичгийг, 1686 онд Занабазар соёмбо бичгийг зохиосон. Уйгаржин монгол бичгийг өнөөдөр ч сургуульд заадаг."
+    },
+    {
+      id: "seed-yam",
+      topic: "Өртөө улаа (шуудангийн тогтолцоо)",
+      keys: ["өртөө", "улаа", "шуудан", "пайз", "элч", "өгэдэй", "холбоо", "зам"],
+      text: "Өртөө бол зам дагуу тогтмол зайд байгуулсан буудал, улаа бол албан элчид морь, хөсөг, хоол өгөх албан үүрэг юм. Өртөө улааны тогтолцоо Өгэдэй хааны үед нэгдсэн тогтолцоо болж өргөжсөн. Төрийн элч, албан захидал, мэдээг хурдан дамжуулж, эзэнт гүрний алс холын нутгийг удирдахад тусалсан. Элч нар пайз гэдэг тусгай тэмдэг барьж, түүгээр өртөөнөөс морь авах эрхтэй байв."
+    },
+    {
+      id: "seed-pax",
+      topic: "Пакс Монголика ба Торгоны зам",
+      keys: ["пакс монголика", "торгоны зам", "худалдаа", "эзэнт гүрэн", "евраз", "соёлын солилцоо", "тахал", "хар тахал"],
+      text: "Пакс Монголика (Монголын энх тайван) гэдэг нь 13–14-р зууны үед Монголын эзэнт гүрний хяналтад байсан өргөн нутагт харьцангуй тайван байдал тогтсон үеийг хожмын судлаачдын нэрлэсэн нэр юм. Энэ үед Торгоны замаар худалдаачид, элч, шашны хүмүүс аюулгүй явж чаддаг болсон. Худалдаа, шинэ санаа, технологи, соёл Евразийн нутгаар солилцогдсон. Үүний зэрэгцээ хүн, бараа хол зайд явдаг болсон нь өвчин (жишээ нь хар тахал) тархах нөхцөл болсон гэж судлаачид үздэг."
+    },
+    {
+      id: "seed-1911",
+      topic: "1911 оны Үндэсний эрх чөлөөний хувьсгал",
+      keys: ["1911", "богд хаан", "богд хаант", "жавзандамба", "манж", "чин улс", "тусгаар тогтнол", "эрх чөлөө", "1915", "хиагтын гэрээ", "долоннуур", "1691", "автономит"],
+      text: "XVII зууны сүүлчээс (1691 оны Долоннуурын чуулганаар Халх Манжийн Чин улсад захирагдсан) Монгол нутаг Манжийн засаглалд байв. XX зууны эхээр Манжийн бодлого хүндэрч, Монголын ноёд, лам нар тусгаар тогтнолыг хүсэх болсон. 1911 онд Хятадад хувьсгал дэгдэхэд монголчууд Манжийн албан тушаалтныг нутгаасаа гаргаж, тусгаар тогтнолоо тунхаглав. 1911 оны 12-р сарын 29-нд Жавзандамба хутагтыг Богд хаанаар өргөмжилсөн. Гэвч 1915 оны Хиагтын гэрээгээр Монгол Хятадын дээд эрхтэй автономит улс болж, тусгаар тогтнолоо бүрэн хүлээн зөвшөөрүүлж чадаагүй."
+    },
+    {
+      id: "seed-1921",
+      topic: "1921 оны Ардын хувьсгал",
+      keys: ["1921", "ардын хувьсгал", "сүхбаатар", "чойбалсан", "ардын нам", "хиагт", "унгерн", "богдын засаг", "хязгаарлагдмал", "1924", "ардын засгийн газар"],
+      text: "1919 онд Хятадын цэргүүд Монголын автономыг устгасан бөгөөд 1921 оны эхээр Барон Унгерн Хүрээг эзэлсэн. 1920 онд байгуулагдсан Монгол Ардын нам 1921 оны 3-р сард Хиагтад хуралдаж, Сүхбаатарын удирдсан Ардын цэрэг байгуулсан. Зөвлөлтийн Улаан армийн тусламжтайгаар 1921 оны 7-р сард Хүрээг чөлөөлж, 7-р сарын 11-нд Богд хааныг хязгаарлагдмал эрхтэй хаан болгож үлдээсэн Ардын засгийн газар байгуулагдсан. Богд хаан 1924 онд нас барсны дараа 1924 оны 11-р сарын 26-нд Бүгд Найрамдах Монгол Ард Улс тунхаглагдсан. Энэ хувьсгалыг тусгаар тогтнолыг хамгаалсан гэж үнэлэх хүн ч, Зөвлөлтөөс хараат болгосон гэж үнэлэх хүн ч бий."
+    },
+    {
+      id: "seed-1990",
+      topic: "1990 оны ардчилсан хувьсгал ба 1992 оны Үндсэн хууль",
+      keys: ["1990", "1989", "1992", "ардчилсан хувьсгал", "ардчилал", "үндсэн хууль", "сүхбаатарын талбай", "өлсгөлөн", "олон намын", "сонгууль", "зах зээл"],
+      text: "1989 оны 12-р сарын 10-нд Хүний эрхийн өдрөөр Улаанбаатарт анхны ардчилсан жагсаал болж, ардчилсан хөдөлгөөн эхэлсэн. 1990 оны 3-р сард Сүхбаатарын талбайд өлсгөлөн зарлаж, шаардлага тавьсны дүнд Монгол Ардын Хувьсгалт Намын Улс төрийн товчоо огцорсон (3-р сарын 9). Олон намын тогтолцоо бий болж, 1990 оны 7-р сард анхны олон намын сонгууль болсон. 1992 оны 1-р сарын 13-нд шинэ Үндсэн хууль батлагдаж, 2-р сарын 12-нд хэрэгжиж эхэлснээр улсын нэр Монгол Улс болж, хүний эрх, өмчийн олон хэлбэр, зах зээлийн эдийн засгийн эрх зүйн үндэс тавигдсан."
+    }
+  ];
+
+  // ---- Stop-words (Mongolian + English) ----
+  const STOP = new Set((
+    "юу вэ бэ уу үү байна байсан байдаг байх бол болон нь ч мөн ба бас энэ тэр хэн хэзээ яагаад яаж хэрхэн ямар хэд хэдэн хаана аль тухай талаар " +
+    "тайлбарла тайлбарлаач тайлбарлаж хэлж хэлээч надад би чи та бид минь чинь юм юмуу эсвэл гэж гэсэн гэдэг гэх болсон болох хийсэн өгөөч өг мэдэх түүх " +
+    "the a an is are was were what who when why how of in on to and or about tell me explain please do does did i you it this that with for can"
+  ).split(" "));
+
+  // Mongolian case endings / plural endings (longest first)
+  const MN_SUFFIXES = [
+    "чуудын", "чуудад", "ийнхээ", "ынхаа", "ууд", "үүд", "чууд", "ийнх", "ынх", "ийн", "ний", "ын", "ны",
+    "ийг", "ыг", "аас", "ээс", "оос", "өөс", "аар", "ээр", "оор", "өөр", "тай", "тэй", "той", "рүү", "руу", "ийх"
+  ].sort(function (a, b) { return b.length - a.length; });
+
+  const EN_SUFFIXES = ["ing", "ed", "es", "s"];
+
+  function tokenize(s) {
+    return String(s == null ? "" : s)
+      .toLowerCase()
+      .replace(/[^\p{L}\p{N}\s]/gu, " ")
+      .split(/\s+/)
+      .filter(Boolean);
+  }
+
+  function stem(w) {
+    if (/^[a-z]+$/.test(w)) {
+      for (let i = 0; i < EN_SUFFIXES.length; i++) {
+        const s = EN_SUFFIXES[i];
+        if (w.length - s.length >= 3 && w.endsWith(s)) return w.slice(0, -s.length);
+      }
+      return w;
+    }
+    for (let i = 0; i < MN_SUFFIXES.length; i++) {
+      const s = MN_SUFFIXES[i];
+      if (w.length - s.length >= 3 && w.endsWith(s)) return w.slice(0, -s.length);
+    }
+    return w;
+  }
+
+  function termsOf(text) {
+    const out = [];
+    tokenize(text).forEach(function (t) {
+      if (t.length < 2 || STOP.has(t)) return;
+      const st = stem(t);
+      if (st.length < 2 || STOP.has(st)) return;
+      if (out.indexOf(st) === -1) out.push(st);
+    });
+    return out;
+  }
+
+  // equal, or one is a prefix of the other ("agre" ~ "agree", "хуул" ~ "хууль")
+  function wordMatch(a, b) {
+    if (a === b) return true;
+    const m = Math.min(a.length, b.length);
+    if (m < 3) return false;
+    if (Math.abs(a.length - b.length) > 5) return false;
+    return a.startsWith(b) || b.startsWith(a);
+  }
+
+  // ---- Notes storage ----
+  function cloneSeed() {
+    return SEED_NOTES.map(function (n) { return { id: n.id, topic: n.topic, keys: n.keys.slice(), text: n.text }; });
+  }
+
+  function loadNotes() {
+    try {
+      const raw = localStorage.getItem(NOTES_KEY);
+      if (raw === null) return cloneSeed();
+      const arr = JSON.parse(raw);
+      if (Array.isArray(arr)) {
+        return arr
+          .filter(function (n) { return n && typeof n.topic === "string" && typeof n.text === "string"; })
+          .map(function (n, i) {
+            return {
+              id: typeof n.id === "string" && n.id ? n.id : "note-" + i,
+              topic: n.topic,
+              keys: Array.isArray(n.keys) ? n.keys.filter(function (k) { return typeof k === "string"; }) : [],
+              text: n.text
+            };
+          });
+      }
+    } catch (e) { /* fall through to seed */ }
+    return cloneSeed();
+  }
+
+  let NOTES = loadNotes();
+
+  function saveNotes() {
+    try {
+      localStorage.setItem(NOTES_KEY, JSON.stringify(NOTES));
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  // ---- Matching ----
+  function searchNotes(question) {
+    const q = termsOf(question);
+    if (!q.length) return null;
+    const scored = NOTES.map(function (note) {
+      const wt = termsOf(note.topic);
+      const wk = termsOf((note.keys || []).join(" "));
+      const wx = termsOf(note.text);
+      let score = 0, matched = 0, topicHit = false;
+      q.forEach(function (t) {
+        if (wt.some(function (x) { return wordMatch(t, x); })) { score += 3; matched++; topicHit = true; }
+        else if (wk.some(function (x) { return wordMatch(t, x); })) { score += 2; matched++; }
+        else if (wx.some(function (x) { return wordMatch(t, x); })) { score += 1; matched++; }
+      });
+      return { note: note, score: score, matched: matched, topicHit: topicHit, ok: topicHit || matched >= 2 };
+    }).filter(function (s) { return s.score > 0; });
+
+    scored.sort(function (a, b) {
+      if (b.score !== a.score) return b.score - a.score;
+      return (b.topicHit ? 1 : 0) - (a.topicHit ? 1 : 0);
+    });
+
+    const best = scored[0];
+    if (!best || !best.ok) return null;
+    const second = scored[1];
+    const related = second && second.ok && second.score >= 0.6 * best.score ? second : null;
+    return { best: best, related: related };
+  }
+
+  function formatNoteAnswer(r) {
+    let out = r.best.note.topic + "\n" + r.best.note.text;
+    if (r.related) out += "\n\nХолбоотой сэдэв: " + r.related.note.topic;
+    return out;
+  }
+
+  // ---- Site context (roles) ----
+  function getCtx() {
+    const shell = document.getElementById("app-shell");
+    const loggedIn = !!shell && !shell.classList.contains("hidden");
+    if (!loggedIn) return { loggedIn: false, role: "visitor", cls: null, stu: null };
+    const role = typeof currentRole !== "undefined" ? currentRole : "student";
+    let cls = typeof currentClassCode !== "undefined" ? currentClassCode : null;
+    let stu = null;
+    if (role === "student" || role === "parent") {
+      const list = (appState.classes && appState.classes[cls] && appState.classes[cls].students) || [];
+      const id = typeof currentStudentId !== "undefined" ? currentStudentId : null;
+      stu = list.find(function (s) { return s.id === id; }) || null;
+    }
+    return { loggedIn: true, role: role, cls: cls, stu: stu };
+  }
+
+  function isTeacherNow() {
+    const c = getCtx();
+    return c.loggedIn && c.role === "teacher";
+  }
+
+  const LOGIN_MSG = "Энэ мэдээллийг харахын тулд эхлээд системд нэвтэрнэ үү. Нэвтрээгүй үед би зөвхөн хичээлийн тэмдэглэлээс (түүхийн сэдвүүд) хариулна.";
+  const OTHERS_MSG = "Би зөвхөн өөрийн (эсвэл өөрийн хүүхдийн) дүн, ирцийг хэлж чадна. Бусад сурагчийн мэдээллийг харуулдаггүй.";
+  const PARENT_CONTACT_MSG = "Эцэг эхийн холбоо барих мэдээллийг би чат дээр харуулдаггүй. Багш та \"Ирц бүртгэл\" хэсгээс харна уу.";
+
+  function letterOf(total) {
+    return total >= 90 ? "A" : total >= 80 ? "B" : total >= 70 ? "C" : total >= 60 ? "D" : "F";
+  }
+
+  function numOf(v) { return Number(v) || 0; }
+
+  function statusLabel(st) {
+    return st === "absent" ? "Тасалсан" : st === "excused" ? "Чөлөөтэй" : "Ирсэн";
+  }
+
+  function todayStr() {
+    const d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+
+  // "11Б", "11 б", "11b" -> "11Б" (only if that class exists)
+  function parseClass(ql) {
+    const m = ql.match(/11\s*-?\s*([аaбbвvгg])(?![\p{L}\p{N}])/u);
+    if (!m) return null;
+    const map = { "а": "11А", "a": "11А", "б": "11Б", "b": "11Б", "в": "11В", "v": "11В", "г": "11Г", "g": "11Г" };
+    const code = map[m[1]];
+    return code && appState.classes && appState.classes[code] ? code : null;
+  }
+
+  function compact(s) { return String(s).toLowerCase().replace(/[^\p{L}\p{N}]/gu, ""); }
+
+  // Students whose "Овог Нэр" both appear in the question
+  function findStudents(ql, onlyClass) {
+    const q = compact(ql);
+    const found = [];
+    const codes = onlyClass ? [onlyClass] : Object.keys(appState.classes || {});
+    codes.forEach(function (code) {
+      ((appState.classes[code] && appState.classes[code].students) || []).forEach(function (s) {
+        const parts = String(s.name).trim().split(/\s+/);
+        if (parts.length < 2) return;
+        const last = compact(parts[0]);
+        const first = compact(parts.slice(1).join(""));
+        if (last && first && q.indexOf(last) !== -1 && q.indexOf(first) !== -1) found.push({ stu: s, cls: code });
+      });
+    });
+    return found;
+  }
+
+  function hasTok(tokens, re) {
+    return tokens.some(function (t) { return re.test(t); });
+  }
+
+  // ---- Data answers ----
+  function ownMarks(stu, cls, forParent) {
+    const p = numOf(stu.progressScore), e = numOf(stu.examScore), t = p + e;
+    return (forParent ? "Таны хүүхэд " : "") + stu.name + " (" + cls + ")\nЯвцын дүн: " + p + "/50\nШалгалтын дүн: " + e + "/50\nНийт: " + t + "/100 (" + letterOf(t) + ")";
+  }
+
+  function classMarksLine(code) {
+    const list = (appState.classes[code] && appState.classes[code].students) || [];
+    if (!list.length) return code + ": сурагчгүй байна";
+    let sp = 0, se = 0, low = 0;
+    list.forEach(function (s) {
+      sp += numOf(s.progressScore); se += numOf(s.examScore);
+      if (numOf(s.progressScore) + numOf(s.examScore) < 60) low++;
+    });
+    const n = list.length;
+    const ap = sp / n, ae = se / n;
+    return code + ": " + n + " сурагч, дундаж явцын " + ap.toFixed(1) + "/50, шалгалтын " + ae.toFixed(1) + "/50, нийт " + (ap + ae).toFixed(1) + "/100; 60-аас доош: " + low;
+  }
+
+  function answerMarks(ctx, ql) {
+    if (!ctx.loggedIn) return LOGIN_MSG;
+    if (ctx.role === "teacher") {
+      const code = parseClass(ql);
+      const matches = findStudents(ql, code);
+      if (matches.length === 1) return ownMarks(matches[0].stu, matches[0].cls, false);
+      if (matches.length > 1) {
+        return "Хэд хэдэн сурагч таарлаа: " + matches.map(function (m) { return m.stu.name + " (" + m.cls + ")"; }).join(", ") + ". Ангийг нь хамт бичнэ үү (жишээ нь: 11А).";
+      }
+      const codes = code ? [code] : Object.keys(appState.classes || {});
+      return codes.map(classMarksLine).join("\n") + (code ? "" : "\n\nТодорхой сурагчийн дүнг \"Овог Нэр\"-ээр нь асууна уу.");
+    }
+    // student / parent: own data only
+    if (!ctx.stu) return "Сурагчийн мэдээлэл олдсонгүй. Дахин нэвтэрч үзнэ үү.";
+    const others = findStudents(ql, null).filter(function (m) { return m.stu.id !== ctx.stu.id; });
+    const askedCls = parseClass(ql);
+    if (others.length || (askedCls && askedCls !== ctx.cls) || /бусад|бусдын|ангийнхан|дундаж|classmate|everyone|others/.test(ql)) return OTHERS_MSG;
+    return ownMarks(ctx.stu, ctx.cls, ctx.role === "parent");
+  }
+
+  function answerAttendance(ctx, ql) {
+    if (!ctx.loggedIn) return LOGIN_MSG;
+    if (ctx.role === "teacher") {
+      const code = parseClass(ql);
+      const matches = findStudents(ql, code);
+      if (matches.length === 1) return matches[0].stu.name + " (" + matches[0].cls + "): " + statusLabel(matches[0].stu.status) + " (ирцийн бүртгэлийн одоогийн төлөв)";
+      if (matches.length > 1) {
+        return "Хэд хэдэн сурагч таарлаа: " + matches.map(function (m) { return m.stu.name + " (" + m.cls + ")"; }).join(", ") + ". Ангийг нь хамт бичнэ үү (жишээ нь: 11А).";
+      }
+      const codes = code ? [code] : Object.keys(appState.classes || {});
+      const lines = codes.map(function (c) {
+        const list = (appState.classes[c] && appState.classes[c].students) || [];
+        const abs = list.filter(function (s) { return s.status === "absent"; });
+        const exc = list.filter(function (s) { return s.status === "excused"; });
+        let line = c + ": ирсэн " + (list.length - abs.length - exc.length) + ", тасалсан " + abs.length + ", чөлөөтэй " + exc.length;
+        if (code && abs.length) line += "\nТасалсан: " + abs.map(function (s) { return s.name; }).join(", ");
+        return line;
+      });
+      return lines.join("\n") + (code ? "" : "\n\nТасалсан сурагчдын нэрийг харахын тулд ангиа бичнэ үү (жишээ нь: 11А ангийн ирц).");
+    }
+    if (!ctx.stu) return "Сурагчийн мэдээлэл олдсонгүй. Дахин нэвтэрч үзнэ үү.";
+    const others = findStudents(ql, null).filter(function (m) { return m.stu.id !== ctx.stu.id; });
+    const askedCls = parseClass(ql);
+    if (others.length || (askedCls && askedCls !== ctx.cls) || /бусад|бусдын|ангийнхан|classmate|everyone|others/.test(ql)) return OTHERS_MSG;
+    return (ctx.role === "parent" ? "Таны хүүхэд " : "") + ctx.stu.name + " (" + ctx.cls + "): " + statusLabel(ctx.stu.status) + " (ирцийн бүртгэлийн одоогийн төлөв)";
+  }
+
+  function answerSchedule(ctx, ql) {
+    if (!ctx.loggedIn) return LOGIN_MSG;
+    const classes = appState.classes || {};
+    if (ctx.role === "teacher") {
+      const code = parseClass(ql);
+      const codes = code ? [code] : Object.keys(classes);
+      return codes.map(function (c) { return c + " анги: " + classes[c].room + ", " + classes[c].schedule; }).join("\n");
+    }
+    const c = classes[ctx.cls];
+    if (!c) return "Ангийн мэдээлэл олдсонгүй.";
+    return ctx.cls + " анги: " + c.room + ", " + c.schedule;
+  }
+
+  function answerAssignments(ctx) {
+    if (!ctx.loggedIn) return LOGIN_MSG;
+    const list = (appState.assignments || []).slice().sort(function (a, b) {
+      return String(a.dueDate || "").localeCompare(String(b.dueDate || ""));
+    });
+    if (!list.length) return "Одоогоор даалгавар нэмэгдээгүй байна.";
+    const today = todayStr();
+    return "Даалгаврууд:\n" + list.slice(0, 8).map(function (t) {
+      const due = t.dueDate ? "хугацаа: " + t.dueDate + (t.dueDate < today ? " (хугацаа дууссан)" : "") : "хугацаа заагаагүй";
+      return "• " + t.title + " — " + due + (t.points ? ", " + t.points + " оноо" : "");
+    }).join("\n") + "\n\nДэлгэрэнгүйг \"Даалгаврын сан\" хэсгээс үзнэ үү.";
+  }
+
+  function answerMaterials(ctx) {
+    if (!ctx.loggedIn) return LOGIN_MSG;
+    const list = appState.materials || [];
+    if (!list.length) return "Одоогоор материал нэмэгдээгүй байна.";
+    return "Сургалтын материал:\n" + list.map(function (m) { return "• " + m.title; }).join("\n") + "\n\n\"Сургалтын материал (PDF)\" хэсгээс нээнэ үү.";
+  }
+
+  function answerVideos() {
+    return "Энэ сайтад одоогоор видео хэсэг байхгүй байна. Багш видео нэмбэл би танд хэлнэ.";
+  }
+
+  function answerNews(ctx) {
+    if (!ctx.loggedIn) return LOGIN_MSG;
+    let extra = "";
+    const ms = appState.milestones;
+    if (Array.isArray(ms) && ms.length) {
+      const idx = typeof milestoneIdx !== "undefined" ? milestoneIdx : 0;
+      const m = ms[idx % ms.length];
+      if (m && m.title) extra = "\n\nНүүр хуудасны \"Өнөөдрийн түүхэн үйл явдал\": " + m.title + (m.date ? " (" + m.date + ")" : "");
+    }
+    return "Энэ сайтад тусдаа мэдээний хэсэг байхгүй байна." + extra;
+  }
+
+  function answerTeacherInfo(ctx) {
+    const cv = appState.cv || {};
+    const course = appState.syllabus && appState.syllabus.courseTitle ? "\nХичээл: " + appState.syllabus.courseTitle : "";
+    return "Багш: " + (cv.fullName || "—") + (cv.title ? " — " + cv.title : "") + course;
+  }
+
+  function answerContact(ctx) {
+    if (!ctx.loggedIn) return LOGIN_MSG;
+    const cv = appState.cv || {};
+    return "Багш " + (cv.fullName || "") + "-тай холбогдох:\nИ-мэйл: " + (cv.email || "—") + "\nУтас: " + (cv.phone || "—");
+  }
+
+  function topicList() {
+    return NOTES.map(function (n) { return "• " + n.topic; }).join("\n");
+  }
+
+  function answerHelp(ctx) {
+    let s = "Би энэ сайтын тэмдэглэл болон сайтад байгаа мэдээллээс хариулдаг энгийн туслах (жинхэнэ AI биш).\n\nМиний мэддэг сэдвүүд:\n" + (NOTES.length ? topicList() : "• (тэмдэглэл алга байна)");
+    if (ctx.loggedIn) {
+      s += "\n\nМөн асууж болно: даалгавар ба хугацаа, хичээлийн хуваарь/өрөө, материал, багшийн холбоо барих мэдээлэл";
+      s += ctx.role === "teacher" ? ", ангийн дүн болон ирц." : ", өөрийн дүн болон ирц.";
+    } else {
+      s += "\n\nНэвтэрсний дараа даалгавар, хуваарь, дүн, ирцийг асууж болно.";
+    }
+    return s;
+  }
+
+  function fallback() {
+    const some = NOTES.slice(0, 4).map(function (n) { return "• " + n.topic; }).join("\n");
+    return "Уучлаарай, энэ асуултын хариуг би тэмдэглэлээсээ олсонгүй. Би зөвхөн өөрийн мэддэг сэдвээр хариулдаг." + (some ? "\n\nЖишээ нь:\n" + some : "") + "\n\nБүх сэдвийг харахын тулд \"Юу асууж болох вэ?\" гэж бичнэ үү.";
+  }
+
+  // ---- Main router ----
+  function answer(question) {
+    const ctx = getCtx();
+    const ql = String(question || "").toLowerCase();
+    const tokens = tokenize(ql);
+
+    // 1. Private / data intents come first: they are never answered from notes.
+    const parentWord = hasTok(tokens, /^(эцэг|эцгийн|эх|эхийн|ээж|ээжийн|аав|аавын|parents?)$/);
+    const contactWord = hasTok(tokens, /^(холбогдох|холбогдоё|утас.*|имэйл.*|мэйл.*|дугаар.*|phone|email|contact|mail)$/) ||
+      /холбоо бари/.test(ql);
+    if (contactWord && parentWord) return PARENT_CONTACT_MSG;
+    if (contactWord) return answerContact(ctx);
+
+    if (hasTok(tokens, /^(ирц.*|тасал.*|чөлөө.*|attendance|absent|absences)$/)) return answerAttendance(ctx, ql);
+
+    const marksStrong = hasTok(tokens, /^(оноо.*|дүнгээ|дүнгүүд|grades?|marks?|scores?)$/) ||
+      (hasTok(tokens, /^дүн/) && hasTok(tokens, /^(миний|минь|my|надын|над)$/));
+    if (marksStrong) return answerMarks(ctx, ql);
+
+    if (hasTok(tokens, /^(хуваарь.*|өрөө.*|танхим.*|timetable|schedule|room|тоот)$/)) return answerSchedule(ctx, ql);
+
+    if (hasTok(tokens, /^(даалгавар.*|assignments?|homework|deadlines?|due)$/)) return answerAssignments(ctx);
+
+    if (hasTok(tokens, /^(материал.*|pdf|лекц.*|lectures?|resources?|materials?)$/)) return answerMaterials(ctx);
+    if (hasTok(tokens, /^(видео.*|video.*|клип)$/)) return answerVideos();
+    if (hasTok(tokens, /^(news|мэдэгдэл|мэдээнүүд)$/) || /сүүлийн.{0,12}мэдээ|шинэ мэдээ/.test(ql) ||
+        (tokens.length <= 2 && /^мэдээ/.test(tokens[0] || ""))) return answerNews(ctx);
+
+    if (hasTok(tokens, /^(тусламж|help|сэдвүүд.*|жагсаалт.*|menu)$/) ||
+        /юу асуух|юу асууж|юу чадах|what can you|чи юу/.test(ql)) return answerHelp(ctx);
+
+    // 2. Ambiguous words ("дүн" can also mean "conclusion", "багш" appears in history):
+    //    a note whose TOPIC matches wins; otherwise treat as a data question.
+    const weakMarks = hasTok(tokens, /^(дүн|дүнг|дүнгийн)$/);
+    const weakTeacher = hasTok(tokens, /^(багш.*|teacher)$/);
+    const noteResult = searchNotes(question);
+    if (weakMarks && !(noteResult && noteResult.best.topicHit)) return answerMarks(ctx, ql);
+    if (weakTeacher && !(noteResult && noteResult.best.topicHit)) return answerTeacherInfo(ctx);
+    const noteTopicHit = !!(noteResult && noteResult.best.topicHit);
+    if (!noteTopicHit && /хэзээ хүртэл|хэзээ өгөх|өгөх хугацаа|due date/.test(ql)) return answerAssignments(ctx);
+    if (!noteTopicHit && /хэдэн цагт|хэдийд|хичээлийн цаг|what time|which room/.test(ql)) return answerSchedule(ctx, ql);
+
+    // 3. Greeting
+    if (tokens.length <= 4 && hasTok(tokens, /^(сайн|сайнуу|мэнд|hello|hi|hey)$/) && !noteResult) {
+      return "Сайн байна уу! Би Ангийн туслах. Түүхийн сэдвээр асуулт асууна уу, эсвэл \"Юу асууж болох вэ?\" гэж бичээрэй.";
+    }
+
+    // 4. Notes
+    if (noteResult) return formatNoteAnswer(noteResult);
+
+    return fallback();
+  }
+
+  // ===================================================================
+  // UI
+  // ===================================================================
+  const fab = document.getElementById("ca-fab");
+  const panel = document.getElementById("ca-panel");
+  if (!fab || !panel) return;
+
+  const msgs = document.getElementById("ca-messages");
+  const chips = document.getElementById("ca-chips");
+  const form = document.getElementById("ca-form");
+  const input = document.getElementById("ca-input");
+  const closeBtn = document.getElementById("ca-close");
+  const manageBtn = document.getElementById("ca-manage-btn");
+  const chatView = document.getElementById("ca-chat");
+  const manageView = document.getElementById("ca-manage");
+  const noteForm = document.getElementById("ca-note-form");
+  const noteTopic = document.getElementById("ca-note-topic");
+  const noteText = document.getElementById("ca-note-text");
+  const noteKeys = document.getElementById("ca-note-keys");
+  const noteStatus = document.getElementById("ca-note-status");
+  const noteList = document.getElementById("ca-note-list");
+  const noteRestore = document.getElementById("ca-note-restore");
+
+  let managing = false;
+
+  function scrollDown() { msgs.scrollTop = msgs.scrollHeight; }
+
+  function addMsg(text, who) {
+    const row = document.createElement("div");
+    row.className = "flex " + (who === "user" ? "justify-end" : "justify-start");
+    const bubble = document.createElement("div");
+    bubble.className = "max-w-[88%] px-3.5 py-2 rounded-2xl text-sm leading-relaxed whitespace-pre-line break-words " +
+      (who === "user" ? "bg-blue-600 text-white rounded-br-md" : "bg-white border border-blue-100 text-slate-800 rounded-bl-md");
+    bubble.textContent = text;
+    row.appendChild(bubble);
+    msgs.appendChild(row);
+    scrollDown();
+    return bubble;
+  }
+
+  function chipsForRole() {
+    const c = getCtx();
+    if (!c.loggedIn) return ["Их Монгол Улс 1206 онд", "Их Засаг хууль гэж юу вэ?", "Монгол бичгийн түүх", "Юу асууж болох вэ?"];
+    if (c.role === "teacher") return ["11А ангийн ирц", "Ангиудын дундаж дүн", "Даалгавар хэзээ хүртэл?", "Юу асууж болох вэ?"];
+    return ["Миний дүн", "Даалгавар хэзээ хүртэл?", "Хичээлийн хуваарь", "1911 оны хувьсгал"];
+  }
+
+  function renderChips() {
+    chips.textContent = "";
+    chipsForRole().forEach(function (label) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold border border-blue-100";
+      b.textContent = label;
+      b.addEventListener("click", function () { send(label); });
+      chips.appendChild(b);
+    });
+  }
+
+  function greeting() {
+    const c = getCtx();
+    if (!c.loggedIn) return "Сайн байна уу! Би Ангийн туслах. Би зөвхөн энэ сайтын тэмдэглэлээс хариулдаг энгийн туслах, жинхэнэ AI биш. Одоогоор нэвтрээгүй тул зөвхөн түүхийн сэдвээр хариулна.";
+    if (c.role === "teacher") return "Сайн байна уу, багш аа! Тэмдэглэлээс асууж болно, мөн ангийн дүн, ирц, даалгаврыг асууж болно. ⚙ товчоор тэмдэглэл нэмж, устгана.";
+    return "Сайн байна уу! Түүхийн сэдвээр асууна уу. Мөн өөрийн дүн, ирц, даалгавар, хичээлийн хуваарийг асууж болно.";
+  }
+
+  function send(text) {
+    const t = String(text || "").trim();
+    if (!t) return;
+    addMsg(t, "user");
+    const bubble = addMsg("...", "bot");
+    setTimeout(function () {
+      let reply;
+      try { reply = answer(t); } catch (e) { reply = "Уучлаарай, алдаа гарлаа. Өөрөөр асууж үзнэ үү."; }
+      bubble.textContent = reply;
+      scrollDown();
+    }, 500);
+  }
+
+  function showManage(on) {
+    managing = !!on && isTeacherNow();
+    chatView.classList.toggle("hidden", managing);
+    manageView.classList.toggle("hidden", !managing);
+    if (managing) renderNoteList();
+  }
+
+  function refreshRoleUi() {
+    manageBtn.classList.toggle("hidden", !isTeacherNow());
+    if (managing && !isTeacherNow()) showManage(false);
+    renderChips();
+  }
+
+  function renderNoteList() {
+    noteList.textContent = "";
+    if (!NOTES.length) {
+      const p = document.createElement("p");
+      p.className = "text-xs text-slate-500";
+      p.textContent = "Тэмдэглэл алга байна. Дээрх маягтаар нэмнэ үү.";
+      noteList.appendChild(p);
+      return;
+    }
+    NOTES.forEach(function (n) {
+      const row = document.createElement("div");
+      row.className = "flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white border border-slate-200";
+      const label = document.createElement("span");
+      label.className = "text-xs font-semibold text-slate-700 min-w-0 break-words";
+      label.textContent = n.topic;
+      const del = document.createElement("button");
+      del.type = "button";
+      del.className = "shrink-0 w-7 h-7 rounded-lg text-slate-400 hover:bg-rose-50 hover:text-rose-600 font-bold";
+      del.setAttribute("aria-label", "Устгах: " + n.topic);
+      del.textContent = "×";
+      del.addEventListener("click", function () { deleteNote(n.id); });
+      row.appendChild(label);
+      row.appendChild(del);
+      noteList.appendChild(row);
+    });
+  }
+
+  function setStatus(msg, ok) {
+    noteStatus.textContent = msg;
+    noteStatus.className = "text-xs font-semibold " + (ok ? "text-emerald-600" : "text-rose-600");
+  }
+
+  function addNote(topic, text, keysRaw) {
+    if (!isTeacherNow()) return false;
+    const keys = String(keysRaw || "").split(/[,;\n]/).map(function (k) { return k.trim(); }).filter(Boolean).slice(0, 30);
+    NOTES.push({
+      id: "note-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+      topic: topic,
+      keys: keys,
+      text: text
+    });
+    return saveNotes();
+  }
+
+  function deleteNote(id) {
+    if (!isTeacherNow()) return;
+    const n = NOTES.find(function (x) { return x.id === id; });
+    if (!n) return;
+    if (!window.confirm("\"" + n.topic + "\" тэмдэглэлийг устгах уу?")) return;
+    NOTES = NOTES.filter(function (x) { return x.id !== id; });
+    const ok = saveNotes();
+    renderNoteList();
+    setStatus(ok ? "Устгагдлаа." : "Устгасан ч хөтөч хадгалж чадсангүй.", ok);
+  }
+
+  noteForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    const topic = noteTopic.value.trim();
+    const text = noteText.value.trim();
+    if (!topic || !text) { setStatus("Сэдэв болон тайлбарыг хоёуланг нь бөглөнө үү.", false); return; }
+    const ok = addNote(topic, text, noteKeys.value);
+    renderNoteList();
+    if (ok) {
+      noteTopic.value = ""; noteText.value = ""; noteKeys.value = "";
+      setStatus("Нэмэгдлээ. Чат дээр шууд ашиглагдана.", true);
+    } else {
+      setStatus("Нэмсэн ч хөтөч хадгалж чадсангүй (хувийн горим эсвэл санах ой дүүрсэн байж болно).", false);
+    }
+  });
+
+  noteRestore.addEventListener("click", function () {
+    if (!isTeacherNow()) return;
+    if (!window.confirm("Бүх тэмдэглэлийг устгаж, эхний 10 тэмдэглэлийг сэргээх үү? Таны нэмсэн тэмдэглэл устна.")) return;
+    NOTES = cloneSeed();
+    const ok = saveNotes();
+    renderNoteList();
+    setStatus(ok ? "Эхний тэмдэглэлүүд сэргэлээ." : "Сэргээсэн ч хөтөч хадгалж чадсангүй.", ok);
+  });
+
+  function open() {
+    panel.classList.remove("hidden");
+    fab.setAttribute("aria-expanded", "true");
+    refreshRoleUi();
+    if (!msgs.childNodes.length) addMsg(greeting(), "bot");
+    if (window.matchMedia && window.matchMedia("(pointer: fine)").matches) input.focus();
+  }
+
+  function close() {
+    panel.classList.add("hidden");
+    fab.setAttribute("aria-expanded", "false");
+  }
+
+  function reset() {
+    msgs.textContent = "";
+    noteStatus.textContent = "";
+    showManage(false);
+    refreshRoleUi();
+    if (!panel.classList.contains("hidden")) addMsg(greeting(), "bot");
+  }
+
+  fab.addEventListener("click", function () {
+    if (panel.classList.contains("hidden")) open(); else close();
+  });
+  closeBtn.addEventListener("click", close);
+  manageBtn.addEventListener("click", function () { showManage(!managing); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !panel.classList.contains("hidden")) close();
+  });
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    const t = input.value;
+    input.value = "";
+    send(t);
+  });
+
+  window.ClassAssistant = { open: open, close: close, reset: reset, ask: answer };
+})();
   </script>
 </body>
 </html>
