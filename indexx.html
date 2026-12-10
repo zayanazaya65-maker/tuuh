@@ -1,0 +1,2724 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Б.Эрдэнэзаяа багш | 11-р ангийн Нийгэм судлал</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter (Cyrillic supported) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- QR Code Generator Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            cream: '#FAF9F6',
+            softBg: '#F4F7F6',
+            sage: {
+              50: '#F2F8F5',
+              100: '#E0EFE8',
+              200: '#C2DFD1',
+              300: '#98C7B2',
+              400: '#6CAB90',
+              500: '#4B8E72',
+              600: '#39725B',
+            },
+            skySoft: {
+              50: '#F0F7FF',
+              100: '#E0EFFE',
+              200: '#BAE0FD',
+              500: '#3B82F6',
+              600: '#2563EB',
+            },
+            peachSoft: {
+              50: '#FFF7F2',
+              100: '#FFECE0',
+              200: '#FFD6BD',
+              500: '#F97316',
+            },
+            lavenderSoft: {
+              50: '#F6F4FF',
+              100: '#ECE8FF',
+              200: '#D9D0FF',
+              500: '#7C3AED',
+            }
+          },
+          boxShadow: {
+            'soft': '0 10px 30px -5px rgba(75, 142, 114, 0.07), 0 4px 12px -2px rgba(0, 0, 0, 0.03)',
+            'card': '0 4px 20px rgba(148, 163, 184, 0.08)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #F4F7F6;
+      color: #334155;
+      font-family: 'Inter', sans-serif;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F4F7F6;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sage-200 selection:text-sage-600">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ========================================== -->
+  <!-- 1. LOGIN SCREEN (НЭВТРЭХ ХЭСЭГ)            -->
+  <!-- ========================================== -->
+  <div id="login-screen" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-sage-50 via-cream to-skySoft-50">
+    <div class="w-full max-w-4xl bg-white/90 backdrop-blur-xl rounded-[28px] shadow-soft border border-white overflow-hidden grid grid-cols-1 md:grid-cols-12">
+      
+      <!-- Left Visual / Welcome Banner -->
+      <div class="md:col-span-5 bg-gradient-to-br from-sage-500 to-sage-600 p-8 text-white flex flex-col justify-between relative overflow-hidden">
+        <div class="absolute -top-12 -right-12 w-40 h-40 bg-white/10 rounded-full blur-xl"></div>
+        <div class="absolute -bottom-16 -left-10 w-48 h-48 bg-sage-300/20 rounded-full blur-xl"></div>
+
+        <div>
+          <div class="inline-flex items-center gap-2 bg-white/15 px-3.5 py-1.5 rounded-full text-xs font-medium mb-6">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            <span>Цахим сургалтын платформ</span>
+          </div>
+          <h1 class="text-2xl lg:text-3xl font-bold leading-snug mb-3">
+            Нийгэм судлалын цахим танхим
+          </h1>
+          <p class="text-sage-100 text-sm leading-relaxed">
+            11-р ангийн Нийгэм судлалын хичээлийн хөтөлбөр, ээлжит хичээлийн материал, СИСИ QR ирц бүртгэл, даалгаврын сан болон үнэлгээний нэгдсэн систем.
+          </p>
+        </div>
+
+        <div class="mt-8 bg-white/10 rounded-2xl p-4 border border-white/15">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-full bg-white text-sage-600 font-bold flex items-center justify-center text-base shadow-sm">
+              Б.Э
+            </div>
+            <div>
+              <p class="font-semibold text-sm">Багш Б.Эрдэнэзаяа</p>
+              <p class="text-xs text-sage-100">11-р ангийн Нийгэм судлал</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Login Form -->
+      <div class="md:col-span-7 p-8 sm:p-10 flex flex-col justify-center">
+        <div class="mb-6">
+          <h2 class="text-2xl font-bold text-slate-800">Системд нэвтрэх</h2>
+          <p class="text-sm text-slate-500 mt-1">Өөрийн эрхээр нэвтэрч хичээл, дүн болон материалтай танилцана уу.</p>
+        </div>
+
+        <!-- Role Switch Tabs -->
+        <div class="grid grid-cols-2 gap-2 p-1.5 bg-slate-100/80 rounded-2xl mb-6">
+          <button type="button" id="role-teacher-btn" onclick="selectLoginRole('teacher')" class="py-2.5 px-4 rounded-xl text-sm font-semibold bg-white text-sage-600 shadow-sm transition-all flex items-center justify-center gap-2">
+            <i data-lucide="user-check" class="w-4 h-4"></i>
+            Багшийн эрх
+          </button>
+          <button type="button" id="role-student-btn" onclick="selectLoginRole('student')" class="py-2.5 px-4 rounded-xl text-sm font-medium text-slate-500 hover:text-slate-700 transition-all flex items-center justify-center gap-2">
+            <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+            Сурагч / Эцэг эх
+          </button>
+        </div>
+
+        <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1.5">Нэвтрэх нэр эсвэл И-мэйл</label>
+            <div class="relative">
+              <i data-lucide="mail" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input type="text" id="login-email" value="erdenzaya@school.edu.mn" required
+                class="w-full pl-10 pr-4 py-3 rounded-2xl bg-slate-50 border border-slate-200/80 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-sage-400 focus:bg-white transition-all" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1.5">Нууц үг</label>
+            <div class="relative">
+              <i data-lucide="lock" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input type="password" id="login-password" value="123456" required
+                class="w-full pl-10 pr-4 py-3 rounded-2xl bg-slate-50 border border-slate-200/80 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-sage-400 focus:bg-white transition-all" />
+            </div>
+          </div>
+
+          <div id="student-class-select-wrap" class="hidden">
+            <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1.5">Анги сонгох</label>
+            <select id="login-student-class" class="w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200/80 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-sage-400">
+              <option value="11А">11А анги</option>
+              <option value="11Б">11Б анги</option>
+              <option value="11В">11В анги</option>
+              <option value="11Г">11Г анги</option>
+            </select>
+          </div>
+
+          <div class="flex items-center justify-between text-xs text-slate-500 pt-1">
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" checked class="rounded text-sage-500 focus:ring-sage-400" />
+              <span>Намайг санах</span>
+            </label>
+            <span class="text-sage-600 font-medium">Туршилтын нууц үг: 123456</span>
+          </div>
+
+          <button type="submit" class="w-full py-3.5 px-6 rounded-2xl bg-sage-500 hover:bg-sage-600 text-white font-semibold text-sm shadow-md shadow-sage-500/20 transition-all flex items-center justify-center gap-2 mt-2">
+            <span>Нэвтрэх</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- 2. MAIN APPLICATION LAYOUT (ХАЖУУ ЦЭСТЭЙ)   -->
+  <!-- ========================================== -->
+  <div id="app-shell" class="hidden min-h-screen flex flex-col lg:flex-row">
+    
+    <!-- Mobile Top Header -->
+    <div class="lg:hidden bg-white border-b border-slate-100 px-4 py-3 flex items-center justify-between sticky top-0 z-30">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-sage-100 text-sage-600 font-bold flex items-center justify-center text-sm">Б.Э</div>
+        <div>
+          <p class="font-bold text-slate-800 text-sm">Б.Эрдэнэзаяа</p>
+          <p class="text-[11px] text-slate-500">11-р анги • Нийгэм судлал</p>
+        </div>
+      </div>
+      <button onclick="toggleMobileSidebar()" class="p-2.5 rounded-xl bg-slate-50 text-slate-600 hover:bg-sage-50">
+        <i data-lucide="menu" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Backdrop -->
+    <div id="sidebar-backdrop" onclick="toggleMobileSidebar()" class="fixed inset-0 bg-slate-900/20 backdrop-blur-xs z-30 hidden lg:hidden"></div>
+
+    <!-- LEFT SIDEBAR NAVIGATION (ХАЖУУ ТАЛЫН ЦЭС) -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-72 bg-white border-r border-slate-100/90 flex flex-col justify-between transition-transform duration-300 -translate-x-full lg:translate-x-0 shadow-soft lg:shadow-none">
+      
+      <div class="p-5 overflow-y-auto flex-1">
+        <!-- Teacher Profile Card -->
+        <div class="p-4 rounded-2xl bg-gradient-to-br from-sage-50 to-skySoft-50 border border-sage-100/70 mb-6">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-sage-500 text-white font-bold flex items-center justify-center text-base shadow-sm shrink-0">
+              Б.Э
+            </div>
+            <div class="min-w-0">
+              <span id="role-badge" class="inline-block px-2 py-0.5 rounded-full text-[10px] font-semibold bg-sage-100 text-sage-600 mb-0.5">
+                Багшийн эрх
+              </span>
+              <h2 class="font-bold text-slate-800 text-sm truncate">Б.Эрдэнэзаяа</h2>
+              <p class="text-xs text-slate-500 truncate">11-р анги • Нийгэм судлал</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigation Links -->
+        <p class="px-3 text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-2">Үндсэн цэс</p>
+        <nav id="sidebar-nav" class="space-y-1">
+          <button onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-item w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-medium transition-all bg-sage-50 text-sage-600">
+            <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+            <span>Нүүр хуудас</span>
+          </button>
+
+          <button onclick="switchTab('syllabus')" data-tab="syllabus" class="nav-item w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-medium text-slate-600 hover:bg-slate-50 transition-all">
+            <i data-lucide="book-open" class="w-4 h-4"></i>
+            <span>Хичээлийн хөтөлбөр</span>
+          </button>
+
+          <button onclick="switchTab('classes')" data-tab="classes" class="nav-item w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-medium text-slate-600 hover:bg-slate-50 transition-all">
+            <i data-lucide="users" class="w-4 h-4"></i>
+            <span>Хичээл ордог ангиуд</span>
+            <span class="ml-auto text-[11px] font-semibold bg-skySoft-100 text-skySoft-600 px-2 py-0.5 rounded-full">4</span>
+          </button>
+
+          <button onclick="switchTab('schedule')" data-tab="schedule" class="nav-item w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-medium text-slate-600 hover:bg-slate-50 transition-all">
+            <i data-lucide="calendar-days" class="w-4 h-4"></i>
+            <span>7 хоногийн хуваарь</span>
+          </button>
+
+          <button onclick="switchTab('attendance')" data-tab="attendance" class="nav-item w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-medium text-slate-600 hover:bg-slate-50 transition-all">
+            <i data-lucide="qr-code" class="w-4 h-4"></i>
+            <span>Ирц ба СИСИ QR</span>
+          </button>
+
+          <button onclick="switchTab('materials')" data-tab="materials" class="nav-item w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-medium text-slate-600 hover:bg-slate-50 transition-all">
+            <i data-lucide="file-text" class="w-4 h-4"></i>
+            <span>Сургалтын материал</span>
+          </button>
+
+          <button onclick="switchTab('assignments')" data-tab="assignments" class="nav-item w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-medium text-slate-600 hover:bg-slate-50 transition-all">
+            <i data-lucide="folder-kanban" class="w-4 h-4"></i>
+            <span>Даалгаврын сан</span>
+          </button>
+
+          <button onclick="switchTab('quiz')" data-tab="quiz" class="nav-item w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-medium text-slate-600 hover:bg-slate-50 transition-all">
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+            <span>Сорил ба Флаш карт</span>
+            <span class="ml-auto text-[10px] font-semibold bg-lavenderSoft-100 text-lavenderSoft-500 px-2 py-0.5 rounded-full">Шинэ</span>
+          </button>
+
+          <button onclick="switchTab('grades')" data-tab="grades" class="nav-item w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-medium text-slate-600 hover:bg-slate-50 transition-all">
+            <i data-lucide="award" class="w-4 h-4"></i>
+            <span>Дүн ба Үнэлгээ</span>
+          </button>
+
+          <button onclick="switchTab('chat')" data-tab="chat" class="nav-item w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-medium text-slate-600 hover:bg-slate-50 transition-all">
+            <i data-lucide="message-circle-question" class="w-4 h-4"></i>
+            <span>Багшаас асуух / Чаат</span>
+            <span id="chat-unread-badge" class="ml-auto text-[11px] font-semibold bg-peachSoft-100 text-peachSoft-500 px-2 py-0.5 rounded-full">1</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Bottom Sidebar Actions -->
+      <div class="p-4 border-t border-slate-100 space-y-2 bg-slate-50/50">
+        <button id="edit-mode-toggle" onclick="toggleEditMode()" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-white border border-slate-200/80 text-slate-700 hover:border-sage-300 transition-all shadow-2xs">
+          <span class="flex items-center gap-2">
+            <i data-lucide="edit-3" class="w-3.5 h-3.5 text-sage-500"></i>
+            <span id="edit-mode-label">Засварлах горим: Идэвхтэй</span>
+          </span>
+          <span id="edit-mode-dot" class="w-2.5 h-2.5 rounded-full bg-sage-500"></span>
+        </button>
+
+        <button onclick="logout()" class="w-full flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-50 transition-all">
+          <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+          <span>Системээс гарах</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT WORKSPACE -->
+    <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full">
+      
+      <!-- Top Contextual Bar -->
+      <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-7">
+        <div>
+          <h1 id="page-title" class="text-xl sm:text-2xl font-bold text-slate-800">Нүүр хуудас</h1>
+          <p id="page-subtitle" class="text-xs sm:text-sm text-slate-500 mt-0.5">11-р ангийн Нийгэм судлалын хичээлийн нэгдсэн удирдлагын самбар</p>
+        </div>
+        <div class="flex items-center gap-2.5 self-start sm:self-auto">
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-white border border-slate-100 text-xs font-medium text-slate-600 shadow-2xs">
+            <i data-lucide="calendar" class="w-3.5 h-3.5 text-sage-500"></i>
+            <span>2026-2027 оны хичээлийн жил</span>
+          </span>
+          <button onclick="resetDemoData()" title="Анхны өгөгдлийг сэргээх" class="p-2.5 rounded-2xl bg-white border border-slate-100 text-slate-500 hover:text-sage-600 hover:bg-sage-50 transition-all shadow-2xs">
+            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- Dynamic Tab Content Container -->
+      <div id="tab-content" class="fade-in"></div>
+
+    </main>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODALS (ЦОНХНУУД)                          -->
+  <!-- ========================================== -->
+  <!-- Parent Notification Modal -->
+  <div id="parent-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/30 backdrop-blur-xs">
+    <div class="bg-white rounded-[24px] max-w-md w-full p-6 shadow-xl border border-slate-100 fade-in">
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-2xl bg-peachSoft-100 text-peachSoft-500 flex items-center justify-center">
+            <i data-lucide="bell-ring" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-slate-800 text-base">Эцэг эхэд мэдэгдэл илгээх</h3>
+            <p class="text-xs text-slate-500">Хичээл тасалсан тухай шуурхай мэдэгдэл</p>
+          </div>
+        </div>
+        <button onclick="closeParentModal()" class="p-2 rounded-xl text-slate-400 hover:bg-slate-100">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="space-y-3 bg-slate-50/80 p-4 rounded-2xl text-xs mb-4">
+        <div class="flex justify-between">
+          <span class="text-slate-500">Сурагчийн нэр:</span>
+          <span id="modal-student-name" class="font-semibold text-slate-800"></span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-500">Анги:</span>
+          <span id="modal-student-class" class="font-semibold text-slate-800"></span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-500">Эцэг эхийн утас:</span>
+          <span id="modal-parent-phone" class="font-semibold text-sage-600"></span>
+        </div>
+      </div>
+
+      <div class="mb-4">
+        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Мэдэгдлийн агуулга (Засварлах боломжтой)</label>
+        <textarea id="modal-sms-text" rows="3" class="w-full p-3 rounded-2xl border border-slate-200 text-xs text-slate-700 focus:outline-none focus:ring-2 focus:ring-sage-400"></textarea>
+      </div>
+
+      <div class="flex items-center justify-end gap-2">
+        <button onclick="closeParentModal()" class="px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100">Болих</button>
+        <button onclick="sendParentNotification()" class="px-5 py-2.5 rounded-xl text-xs font-semibold bg-sage-500 hover:bg-sage-600 text-white shadow-sm flex items-center gap-1.5">
+          <i data-lucide="send" class="w-3.5 h-3.5"></i>
+          <span>Мессеж / Мэдэгдэл илгээх</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PDF Preview Modal -->
+  <div id="pdf-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs">
+    <div class="bg-white rounded-[24px] max-w-3xl w-full h-[82vh] flex flex-col overflow-hidden shadow-2xl border border-slate-100 fade-in">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-rose-50 text-rose-500 flex items-center justify-center">
+            <i data-lucide="file-text" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 id="pdf-modal-title" class="font-bold text-slate-800 text-sm">PDF Материал</h3>
+            <p id="pdf-modal-meta" class="text-xs text-slate-500"></p>
+          </div>
+        </div>
+        <button onclick="closePdfModal()" class="p-2 rounded-xl text-slate-400 hover:bg-slate-100">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="pdf-modal-body" class="flex-1 bg-slate-100 overflow-auto p-4 flex items-center justify-center"></div>
+    </div>
+  </div>
+
+  <!-- Video Player Modal -->
+  <div id="video-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+    <div class="bg-white rounded-[24px] max-w-3xl w-full overflow-hidden shadow-2xl border border-slate-100 fade-in">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-lavenderSoft-50 text-lavenderSoft-500 flex items-center justify-center">
+            <i data-lucide="play-circle" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 id="video-modal-title" class="font-bold text-slate-800 text-sm">Видео хичээл</h3>
+            <p id="video-modal-sub" class="text-xs text-slate-500">11-р ангийн Нийгэм судлал</p>
+          </div>
+        </div>
+        <button onclick="closeVideoModal()" class="p-2 rounded-xl text-slate-400 hover:bg-slate-100">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="video-modal-body" class="bg-slate-950 aspect-video w-full flex items-center justify-center"></div>
+    </div>
+  </div>
+
+  <!-- SISI-Style QR Attendance Modal (СИСИ СИСТЕМИЙН QR ИРЦ ЦОНХ) -->
+  <div id="qr-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
+    <div class="bg-white rounded-[28px] max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-slate-100 fade-in max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-100 mb-5">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-sage-500 text-white flex items-center justify-center shadow-sm">
+            <i data-lucide="qr-code" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h3 class="font-bold text-slate-800 text-base sm:text-lg">СИСИ Ирц — QR Код Бүртгэл</h3>
+              <span class="px-2.5 py-0.5 rounded-full bg-sage-50 text-sage-600 text-[11px] font-bold" id="qr-modal-class-badge">11А анги</span>
+            </div>
+            <p class="text-xs text-slate-500">Сурагчид утсаараа QR уншуулах эсвэл 6 оронтой PIN кодоор ирцээ бүртгүүлнэ</p>
+          </div>
+        </div>
+        <button onclick="closeQrModal()" class="p-2 rounded-xl text-slate-400 hover:bg-slate-100">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+        <!-- Left: Live Dynamic QR Code & Countdown -->
+        <div class="md:col-span-6 flex flex-col items-center justify-center p-5 rounded-[24px] bg-gradient-to-b from-sage-50/80 to-skySoft-50/70 border border-sage-100">
+          <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 mb-3">
+            <div id="sisi-qrcode-box" class="w-44 h-44 flex items-center justify-center"></div>
+          </div>
+
+          <div class="text-center space-y-1.5">
+            <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Нэг удаагийн ирцийн PIN код</p>
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-xl bg-white border border-sage-200 shadow-2xs">
+              <span id="qr-pin-code" class="text-xl font-extrabold tracking-[0.22em] text-sage-600">482910</span>
+              <button onclick="refreshQrSession()" title="Шинэ код үүсгэх" class="p-1 text-slate-400 hover:text-sage-600">
+                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+            <div class="flex items-center justify-center gap-1.5 text-xs text-slate-500 pt-1">
+              <i data-lucide="timer" class="w-3.5 h-3.5 text-peachSoft-500"></i>
+              <span>Хүчинтэй хугацаа: <strong id="qr-timer-text" class="text-peachSoft-500">02:00</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Student Scan / Check-in Simulator & Live Status -->
+        <div class="md:col-span-6 space-y-4">
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                <i data-lucide="smartphone" class="w-4 h-4 text-skySoft-500"></i>
+                <span>Сурагчийн утаснаас уншуулах (Турших)</span>
+              </span>
+              <span id="qr-checked-counter" class="text-xs font-bold text-sage-600">0 / 20</span>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 mb-1">Сурагч өөрийн нэрээ сонгох</label>
+              <select id="qr-student-selector" class="w-full px-3 py-2.5 rounded-xl bg-white border border-slate-200 text-xs font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-sage-400"></select>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 mb-1">Дэлгэц дээрх PIN код оруулах</label>
+              <input type="text" id="qr-student-pin-input" maxlength="6" placeholder="Жишээ: 482910"
+                class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold tracking-widest text-center text-slate-800 focus:outline-none focus:ring-2 focus:ring-sage-400" />
+            </div>
+
+            <button onclick="simulateStudentQrCheckIn()" class="w-full py-2.5 px-4 rounded-xl bg-sage-500 hover:bg-sage-600 text-white text-xs font-semibold shadow-xs flex items-center justify-center gap-1.5 transition-all">
+              <i data-lucide="scan-line" class="w-4 h-4"></i>
+              <span>QR уншуулж ирц бүртгүүлэх</span>
+            </button>
+          </div>
+
+          <!-- Recent QR Check-in Feed -->
+          <div>
+            <p class="text-[11px] font-semibold text-slate-400 uppercase mb-1.5">Сүүлд QR уншуулсан сурагчид</p>
+            <div id="qr-live-feed" class="space-y-1.5 max-h-32 overflow-y-auto text-xs">
+              <p class="text-slate-400 italic text-[11px]">Одоогоор QR уншуулсан бүртгэл алга байна...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- JAVASCRIPT APPLICATION LOGIC               -->
+  <!-- ========================================== -->
+  <script>
+    // ------------------------------------------------------------
+    // 1. INITIAL DATA (11-р ангийн Нийгэм судлал & 4 анги тус бүр 20 сурагч)
+    // ------------------------------------------------------------
+    const firstNames = [
+      "Нараа", "Билгүүн", "Номин", "Энхжин", "Тэмүүлэн",
+      "Мишээл", "Хүслэн", "Анужин", "Дөлгөөн", "Сарнай",
+      "Эрдэнэ", "Мөнхжин", "Цэлмэг", "Урангоо", "Ганзориг",
+      "Оюундарь", "Бат-Эрдэнэ", "Солонго", "Төгөлдөр", "Ариунзаяа"
+    ];
+    const lastNames = [
+      "Мөнхчулуун", "Дорж", "Ганбаатар", "Эрдэнэбат", "Сүхбаатар",
+      "Болд", "Төмөр", "Алтанхуяг", "Мөнхбат", "Цэцэгмаа",
+      "Пүрэв", "Оюунчимэг", "Баярсайхан", "Нямдорж", "Лхагва",
+      "Отгонбаяр", "Даваа", "Энхтайван", "Зоригт", "Наранцэцэг"
+    ];
+
+    function generate20Students(classCode, offsetSeed) {
+      const students = [];
+      for (let i = 0; i < 20; i++) {
+        const lName = lastNames[(i + offsetSeed) % lastNames.length];
+        const fName = firstNames[(i * 3 + offsetSeed) % firstNames.length];
+        const phoneSuffix = String(1000 + ((i + 1) * 37 + offsetSeed * 13) % 8999);
+        const progressScore = Math.min(100, Math.max(68, 75 + ((i * 7 + offsetSeed * 5) % 25)));
+        const examScore = Math.min(100, Math.max(65, 72 + ((i * 11 + offsetSeed * 3) % 27)));
+        students.push({
+          id: `${classCode}-${i + 1}`,
+          name: `${lName} ${fName}`,
+          fullName: `${lName} ${fName}`,
+          parentPhone: `99${(10 + offsetSeed)}-${phoneSuffix}`,
+          attendance: i === 4 && classCode === "11А" ? "absent" : (i === 11 && classCode === "11Б" ? "late" : "present"),
+          checkInMethod: i === 4 && classCode === "11А" ? "" : "Гараар",
+          notified: false,
+          progressScore: progressScore,
+          examScore: examScore
+        });
+      }
+      return students;
+    }
+
+    const defaultState = {
+      role: 'teacher',
+      selectedStudentClass: '11А',
+      editMode: true,
+      activeTab: 'dashboard',
+      selectedClassFilter: '11А',
+      teacherInfo: {
+        name: "Б.Эрдэнэзаяа",
+        subject: "11-р ангийн Нийгэм судлал",
+        school: "Ерөнхий боловсролын сургууль",
+        room: "304 тоот Нийгмийн ухааны танхим",
+        email: "erdenzaya@school.edu.mn"
+      },
+      syllabus: {
+        purpose: "11-р ангийн сурагчдад нийгмийн бүтэц, давхраажилт, соёлын олон янз байдал, зах зээлийн эдийн засгийн харилцаа, ардчилсан улс төрийн тогтолцоо болон олон улсын харилцааны үндсэн ойлголтыг шинжлэх ухааны үндэслэлтэй эзэмшүүлж, нийгмийн амьдралд бие даан, хариуцлагатай оролцох иргэний чадамж төлөвшүүлэхэд оршино.",
+        contentOverview: "Жилийн нийт 70 цагийн хөтөлбөр нь 5 үндсэн бүлэг сэдвээс бүрдэнэ: 1) Нийгэм ба нийгмийн харилцаа, 2) Соёл ба даяаршил, 3) Эдийн засгийн харилцаа, 4) Улс төр ба эрх зүй, 5) Олон улсын харилцаа.",
+        plans: [
+          { id: 1, unit: "I бүлэг: Нийгэм ба нийгмийн харилцаа", topic: "Нийгмийн давхраажилт ба нийгмийн шилжилт хөдөлгөөн", hours: "14 цаг", objective: "Нийгмийн тэгш бус байдал, давхраажилтын хэв маяг, босоо ба хэвтээ шилжилтийг жишээгээр тайлбарлах." },
+          { id: 2, unit: "II бүлэг: Соёл ба даяаршил", topic: "Соёлын олон янз байдал, соёлын цочрол ба даяаршил", hours: "12 цаг", objective: "Үндэсний соёлын дархлаа, соёлын солилцоо болон даяаршлын эерэг, сөрөг нөлөөллийг шинжлэх." },
+          { id: 3, unit: "III бүлэг: Эдийн засгийн харилцаа", topic: "Макро эдийн засгийн үзүүлэлтүүд, инфляци ба ажилгүйдэл", hours: "16 цаг", objective: "ДНБ, инфляци, ажилгүйдлийн шалтгаан үр дагаврыг тооцоолж, төрийн мөнгө-сангийн бодлогыг ойлгох." },
+          { id: 4, unit: "IV бүлэг: Улс төр ба эрх зүй", topic: "Ардчиллын үнэт зүйлс, хүний эрх ба иргэний оролцоо", hours: "16 цаг", objective: "Ардчилсан сонгуулийн зарчим, эрх зүйт төр, хүний эрхийн хамгаалалтын механизмыг судлах." },
+          { id: 5, unit: "V бүлэг: Олон улсын харилцаа", topic: "Олон улсын харилцааны оролцогчид ба Монгол Улсын гадаад бодлого", hours: "12 цаг", objective: "Олон улсын байгууллагуудын үүрэг, Монгол Улсын энхийг эрхэмлэсэн олон тулгуурт гадаад бодлогыг тайлбарлах." }
+        ]
+      },
+      classes: {
+        "11А": {
+          name: "11А анги",
+          schedule: "Даваа (08:50), Пүрэв (10:35)",
+          currentTopic: "Нийгмийн давхраажилт ба нийгмийн шилжилт",
+          room: "304 тоот",
+          description: "Нийгмийн ухааны гүнзгийрүүлсэн чиглэлтэй анги. Мэтгэлцээн, кейс шинжилгээний арга барил түлхүү ашигладаг.",
+          students: generate20Students("11А", 1)
+        },
+        "11Б": {
+          name: "11Б анги",
+          schedule: "Мягмар (09:40), Баасан (11:25)",
+          currentTopic: "Соёлын олон янз байдал ба даяаршил",
+          room: "304 тоот",
+          description: "Бүтээлч төсөлт ажил болон багаар хамтран суралцах идэвх сайтай анги.",
+          students: generate20Students("11Б", 4)
+        },
+        "11В": {
+          name: "11В анги",
+          schedule: "Лхагва (08:50), Баасан (09:40)",
+          currentTopic: "Макро эдийн засгийн үндсэн үзүүлэлтүүд",
+          room: "302 тоот",
+          description: "Эдийн засаг, статистик мэдээлэл дээр дүн шинжилгээ хийх чадвар өндөртэй анги.",
+          students: generate20Students("11В", 7)
+        },
+        "11Г": {
+          name: "11Г анги",
+          schedule: "Даваа (11:25), Пүрэв (08:50)",
+          currentTopic: "Ардчиллын үнэт зүйлс ба хүний эрх",
+          room: "304 тоот",
+          description: "Эрх зүй, иргэний оролцооны сэдвээр нээлттэй хэлэлцүүлэг өрнүүлэх дуртай анги.",
+          students: generate20Students("11Г", 10)
+        }
+      },
+      materials: [
+        {
+          id: "mat-1",
+          title: "11-р анги: Нийгмийн давхраажилтын онол ба Монголын нийгмийн бүтэц",
+          topic: "I бүлэг: Нийгэм ба нийгмийн харилцаа",
+          fileName: "11_angi_niigmiin_davhraajilt.pdf",
+          fileSize: "1.8 MB",
+          date: "2026-11-28",
+          summary: "Энэхүү гарын авлагад К.Маркс, М.Вебер нарын давхраажилтын онол, нийгмийн шилжилт хөдөлгөөний төрлүүд болон практик дасгал ажлууд багтсан болно.",
+          pdfUrl: null
+        },
+        {
+          id: "mat-2",
+          title: "Макро эдийн засаг: ДНБ ба Инфляци тооцоолох аргачлал (PDF)",
+          topic: "III бүлэг: Эдийн засгийн харилцаа",
+          fileName: "Makro_ediiin_zasag_garyn_avlaga.pdf",
+          fileSize: "2.4 MB",
+          date: "2026-12-01",
+          summary: "Нэрлэсэн болон бодит ДНБ-ий ялгаа, хэрэглээний үнийн индекс (ХҮИ), инфляцийн түвшинг тооцоолох жишээ бодлогууд.",
+          pdfUrl: null
+        },
+        {
+          id: "mat-3",
+          title: "Хүний эрхийн түгээмэл тунхаглал ба Үндсэн хуулийн харьцуулалт",
+          topic: "IV бүлэг: Улс төр ба эрх зүй",
+          fileName: "Hunii_erh_undsen_huuli_11.pdf",
+          fileSize: "1.2 MB",
+          date: "2026-12-02",
+          summary: "Монгол Улсын Үндсэн хуулийн 2-р бүлэгт заасан хүний эрх, эрх чөлөөний баталгааг олон улсын баримт бичигтэй харьцуулсан схем.",
+          pdfUrl: null
+        }
+      ],
+      assignments: [
+        {
+          id: "asg-1",
+          lessonTopic: "Ээлжит хичээл 1: Нийгмийн давхраажилт ба шилжилт хөдөлгөөн",
+          title: "Кейс шинжилгээ: Нийгмийн босоо болон хэвтээ шилжилтийг тодорхойлох",
+          dueDate: "2026-12-08",
+          points: 20,
+          targetClass: "Бүх 11-р анги",
+          videoUrl: "https://www.youtube.com/watch?v=DeiW_bE2IsY",
+          videoTitle: "Нийгмийн давхраажилт ба нийгмийн шилжилт — Тайлбар бичлэг",
+          videoType: "youtube",
+          description: "Өгөгдсөн 5 тохиолдол тус бүр дээр тухайн хувь хүний шилжилт хөдөлгөөний хэлбэр, нөлөөлсөн хүчин зүйлсийг 11-р ангийн Нийгэм судлалын сурах бичгийн 18-р талын аргачлалаар задлан шинжилнэ үү."
+        },
+        {
+          id: "asg-2",
+          lessonTopic: "Ээлжит хичээл 2: Соёлын даяаршил ба үндэсний дархлаа",
+          title: "Эсээ бичлэг: Даяаршлын эрин дэх Монгол залуучуудын соёлын хэрэглээ",
+          dueDate: "2026-12-11",
+          points: 25,
+          targetClass: "11А, 11Б",
+          videoUrl: "https://www.youtube.com/watch?v=5SnR-e0S6Ic",
+          videoTitle: "Даяаршил ба Соёлын олон янз байдал (Видео хичээл)",
+          videoType: "youtube",
+          description: "Соёлын ижилсэл, соёлын солилцоо, соёлын цочрол гэсэн 3 тулгуур ойлголтыг заавал ашиглан 300-350 үгтэй эргэцүүлэмж бичнэ үү."
+        },
+        {
+          id: "asg-3",
+          lessonTopic: "Ээлжит хичээл 3: Инфляци ба ажилгүйдлийн хамаарал",
+          title: "Тооцооллын дасгал: Хэрэглээний сагсны үнийн өсөлтийг тооцох",
+          dueDate: "2026-12-14",
+          points: 20,
+          targetClass: "11В, 11Г",
+          videoUrl: "",
+          videoTitle: "",
+          videoType: "",
+          description: "Өгөгдсөн статистик хүснэгтээс 2025 болон 2026 оны инфляцийн түвшинг олж, өрхийн бодит орлогод хэрхэн нөлөөлснийг тайлбарлана уу."
+        }
+      ],
+      weeklySchedule: [
+        {
+          period: "1-р цаг (08:00 - 08:40)",
+          mon: { class: "Бэлтгэл", room: "Багш нарын өрөө", topic: "Ээлжит хичээлийн бэлтгэл", type: "prep" },
+          tue: { class: "11А", room: "304 тоот", topic: "Нийгмийн давхраажилт", type: "class" },
+          wed: { class: "11В", room: "302 тоот", topic: "Макро эдийн засаг: ДНБ", type: "class" },
+          thu: { class: "11Г", room: "304 тоот", topic: "Ардчиллын үнэт зүйлс", type: "class" },
+          fri: { class: "Бэлтгэл", room: "304 тоот", topic: "Даалгавар, тест засах цаг", type: "prep" }
+        },
+        {
+          period: "2-р цаг (08:50 - 09:30)",
+          mon: { class: "11А", room: "304 тоот", topic: "Нийгмийн шилжилт хөдөлгөөн", type: "class" },
+          tue: { class: "Бэлтгэл", room: "Багш нарын өрөө", topic: "Тэнхимийн хэлэлцүүлэг", type: "prep" },
+          wed: { class: "11В", room: "302 тоот", topic: "Инфляци ба ажилгүйдэл", type: "class" },
+          thu: { class: "11Г", room: "304 тоот", topic: "Хүний эрхийн баталгаа", type: "class" },
+          fri: { class: "11В", room: "302 тоот", topic: "Мөнгө-сангийн бодлого", type: "class" }
+        },
+        {
+          period: "3-р цаг (09:40 - 10:20)",
+          mon: { class: "11А", room: "304 тоот", topic: "Кейс шинжилгээ (Семинар)", type: "class" },
+          tue: { class: "11Б", room: "304 тоот", topic: "Соёлын олон янз байдал", type: "class" },
+          wed: { class: "Чөлөөт", room: "Номын сан", topic: "Судалгааны материал боловсруулах", type: "prep" },
+          thu: { class: "11А", room: "304 тоот", topic: "Монголын нийгмийн бүтэц", type: "class" },
+          fri: { class: "11Б", room: "304 тоот", topic: "Даяаршил ба үндэсний соёл", type: "class" }
+        },
+        {
+          period: "4-р цаг (10:35 - 11:15)",
+          mon: { class: "11Г", room: "304 тоот", topic: "Эрх зүйт төр ба иргэн", type: "class" },
+          tue: { class: "11Б", room: "304 тоот", topic: "Соёлын цочрол ба ижилсэл", type: "class" },
+          wed: { class: "11Г", room: "304 тоот", topic: "Сонгуулийн тогтолцоо", type: "class" },
+          thu: { class: "11А", room: "304 тоот", topic: "Бүлэг сэдвийн сорил", type: "class" },
+          fri: { class: "11Б", room: "304 тоот", topic: "Мэтгэлцээний цаг", type: "class" }
+        },
+        {
+          period: "5-р цаг (11:25 - 12:05)",
+          mon: { class: "11Г", room: "304 тоот", topic: "Иргэний оролцоо (Төсөл)", type: "class" },
+          tue: { class: "Зөвлөгөө", room: "304 тоот", topic: "Сурагчдад ганцаарчилсан зөвлөгөө", type: "prep" },
+          wed: { class: "11В", room: "302 тоот", topic: "Эдийн засгийн бодлого тооцоолол", type: "class" },
+          thu: { class: "Зөвлөгөө", room: "304 тоот", topic: "ЭЕШ-д бэлтгэх дугуйлан (11-р анги)", type: "prep" },
+          fri: { class: "11Б", room: "304 тоот", topic: "Бүлэг сэдвийн дүгнэлт", type: "class" }
+        }
+      ],
+      flashcards: [
+        {
+          id: "fc-1",
+          category: "Нийгэм ба давхраажилт",
+          question: "Хувь хүн эсвэл бүлэг нийгмийн нэг давхраанаас нөгөө давхраа руу шилжих үйл явцыг юу гэж нэрлэдэг вэ?",
+          answer: "Нийгмийн шилжилт хөдөлгөөн (Social Mobility) — Босоо (дээшлэх, уруудах) болон хэвтээ шилжилт гэж ангилна.",
+          options: ["Нийгмийн хяналт", "Нийгмийн шилжилт хөдөлгөөн", "Нийгэмшил", "Соёлын цочрол"],
+          correctIndex: 1
+        },
+        {
+          id: "fc-2",
+          category: "Соёл ба даяаршил",
+          question: "Өөр соёлын орчинд орох үед хүнд үүсэх сэтгэл зүйн түгшүүр, гайхшрал, дасан зохицох бэрхшээлийг юу гэдэг вэ?",
+          answer: "Соёлын цочрол (Culture Shock) — Шинэ хэл, ёс заншил, үнэт зүйлстэй тулгарах үед илэрдэг.",
+          options: ["Соёлын цочрол", "Соёлын хожимдолт", "Угсаатны төв үзэл", "Соёлын ижилсэл"],
+          correctIndex: 0
+        },
+        {
+          id: "fc-3",
+          category: "Эдийн засаг",
+          question: "Тухайн улсын нутаг дэвсгэр дээр нэг жилийн хугацаанд үйлдвэрлэсэн эцсийн бараа, үйлчилгээний зах зээлийн нийт үнийн дүнг юу гэх вэ?",
+          answer: "Дотоодын нийт бүтээгдэхүүн (ДНБ / GDP) — Макро эдийн засгийн гол үзүүлэлт юм.",
+          options: ["Үндэсний нийт орлого", "Хэрэглээний үнийн индекс", "Дотоодын нийт бүтээгдэхүүн (ДНБ)", "Төсвийн тэнцэл"],
+          correctIndex: 2
+        },
+        {
+          id: "fc-4",
+          category: "Улс төр ба эрх зүй",
+          question: "Монгол Улсын Үндсэн хуульд зааснаар төрийн эрх мэдэл хэний гарт байдаг вэ?",
+          answer: "Монголын ард түмний мэдэлд байна. Ард түмэн төрийн үйл хэрэгт шууд болон төлөөллийн байгууллагаараа уламжлан оролцоно.",
+          options: ["Улсын Их Хурлын мэдэлд", "Монголын ард түмний мэдэлд", "Засгийн газрын мэдэлд", "Ерөнхийлөгчийн мэдэлд"],
+          correctIndex: 1
+        }
+      ],
+      stickyNotes: [
+        { id: "sn-1", text: "Пүрэв гарагт 11А ангийн нийгмийн давхраажилтын кейс дэвтрүүдийг шалгаж дүгнэх.", color: "bg-amber-50 border-amber-200/80" },
+        { id: "sn-2", text: "11В ангийн макро эдийн засгийн бодлогын хураамжийг PDF болгож оруулах.", color: "bg-skySoft-50 border-skySoft-200/80" }
+      ],
+      announcements: [
+        { id: "ann-1", title: "11-р ангийн ЭЕШ-ийн нэмэлт давтлага", date: "Өнөөдөр", target: "Бүх 11-р анги", body: "Пүрэв гарагийн 5-р цагт 304 тоот танхимд нийгмийн ухааны сорил ажиллах давтлагатай." }
+      ],
+      messages: [
+        {
+          id: "msg-1",
+          sender: "Мөнхчулуун Нараа (11А анги)",
+          role: "Сурагч",
+          time: "Өнөөдөр 10:15",
+          question: "Сайн байна уу багшаа? Маргаашийн ээлжит хичээл дээр шалгах 'Нийгмийн давхраажилт' кейс даалгаврыг дэвтэр дээрээ бичих үү эсвэл файлаар илгээх үү?",
+          reply: "Сайн уу Нараа. Дэвтэр дээрээ хүснэгтэлж бичээд хичээл дээр авчирч хэлэлцүүлнэ шүү. Амжилт!"
+        },
+        {
+          id: "msg-2",
+          sender: "Ганбаатар Номингийн ээж (11Б анги)",
+          role: "Эцэг эх",
+          time: "Өнөөдөр 11:02",
+          question: "Сайн байна уу Б.Эрдэнэзаяа багшаа. Номин маань өнөөдөр шүдний эмнэлэгт үзүүлэх цагтай тул 2-р цагийн Нийгэм судлалын хичээлээс чөлөө авч болох уу? Нөхөж хийх даалгаврыг нь аваад хийлгэе.",
+          reply: ""
+        },
+        {
+          id: "msg-3",
+          sender: "Сүхбаатар Тэмүүлэн (11В анги)",
+          role: "Сурагч",
+          time: "Өчигдөр 16:40",
+          question: "Багшаа, макро эдийн засгийн ДНБ бодох томьёоны PDF материалыг татаж авлаа. Баярлалаа!",
+          reply: "Зүйтэй Тэмүүлэн, бодлогуудаа сайн ажиллаарай."
+        }
+      ],
+      parentLogs: [
+        { time: "Өнөөдөр 09:05", student: "Сүхбаатар Тэмүүлэн (11А)", phone: "9911-1185", message: "Сайн байна уу. Таны хүүхэд Сүхбаатар Тэмүүлэн өнөөдрийн 11-р ангийн Нийгэм судлалын хичээлд ирээгүй тул мэдэгдэж байна. Багш Б.Эрдэнэзаяа." }
+      ]
+    };
+
+    // Load or Initialize State
+    let appState = JSON.parse(localStorage.getItem('erdenzaya_portal_v3')) || JSON.parse(JSON.stringify(defaultState));
+    let currentModalStudent = null;
+    let pickedStudentResult = null;
+    let currentFlashcardIdx = 0;
+    let flashcardFlipped = false;
+    let quizSelectedOption = null;
+    let qrTimerInterval = null;
+    let qrSecondsLeft = 120;
+    let currentQrPin = "482910";
+    let qrRecentLogs = [];
+
+    function saveState() {
+      const stateToSave = JSON.parse(JSON.stringify(appState));
+      localStorage.setItem('erdenzaya_portal_v3', JSON.stringify(stateToSave));
+    }
+
+    function resetDemoData() {
+      localStorage.removeItem('erdenzaya_portal_v3');
+      appState = JSON.parse(JSON.stringify(defaultState));
+      pickedStudentResult = null;
+      currentFlashcardIdx = 0;
+      flashcardFlipped = false;
+      quizSelectedOption = null;
+      qrRecentLogs = [];
+      renderApp();
+      showToast("Анхны жишиг өгөгдөл амжилттай сэргээгдлээ.", "success");
+    }
+
+    // ------------------------------------------------------------
+    // 2. TOAST NOTIFICATION HELPER
+    // ------------------------------------------------------------
+    function showToast(message, type = "success") {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors = type === "success"
+        ? "bg-white border-sage-200 text-slate-700"
+        : "bg-white border-peachSoft-200 text-slate-700";
+      const iconColor = type === "success" ? "text-sage-500" : "text-peachSoft-500";
+      const iconName = type === "success" ? "check-circle-2" : "info";
+
+      toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-2xl border shadow-soft text-xs font-medium fade-in ${colors}`;
+      toast.innerHTML = `
+        <i data-lucide="${iconName}" class="w-4 h-4 ${iconColor} shrink-0"></i>
+        <span>${message}</span>
+      `;
+      container.appendChild(toast);
+      if (window.lucide) lucide.createIcons();
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.3s';
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    // ------------------------------------------------------------
+    // 3. LOGIN & AUTHENTICATION
+    // ------------------------------------------------------------
+    let selectedLoginRoleType = 'teacher';
+
+    function selectLoginRole(role) {
+      selectedLoginRoleType = role;
+      const tBtn = document.getElementById('role-teacher-btn');
+      const sBtn = document.getElementById('role-student-btn');
+      const emailInput = document.getElementById('login-email');
+      const classWrap = document.getElementById('student-class-select-wrap');
+
+      if (role === 'teacher') {
+        tBtn.className = "py-2.5 px-4 rounded-xl text-sm font-semibold bg-white text-sage-600 shadow-sm transition-all flex items-center justify-center gap-2";
+        sBtn.className = "py-2.5 px-4 rounded-xl text-sm font-medium text-slate-500 hover:text-slate-700 transition-all flex items-center justify-center gap-2";
+        emailInput.value = "erdenzaya@school.edu.mn";
+        classWrap.classList.add('hidden');
+      } else {
+        sBtn.className = "py-2.5 px-4 rounded-xl text-sm font-semibold bg-white text-skySoft-600 shadow-sm transition-all flex items-center justify-center gap-2";
+        tBtn.className = "py-2.5 px-4 rounded-xl text-sm font-medium text-slate-500 hover:text-slate-700 transition-all flex items-center justify-center gap-2";
+        emailInput.value = "suragch11@school.edu.mn";
+        classWrap.classList.remove('hidden');
+      }
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      appState.role = selectedLoginRoleType;
+      if (selectedLoginRoleType === 'student') {
+        appState.selectedStudentClass = document.getElementById('login-student-class').value;
+        appState.selectedClassFilter = appState.selectedStudentClass;
+        appState.editMode = false;
+      } else {
+        appState.editMode = true;
+      }
+      saveState();
+      document.getElementById('login-screen').classList.add('hidden');
+      document.getElementById('app-shell').classList.remove('hidden');
+      renderApp();
+      showToast(appState.role === 'teacher' ? "Тавтай морил, Б.Эрдэнэзаяа багшаа!" : `${appState.selectedStudentClass} ангийн сурагчийн хэсэгт нэвтэрлээ.`);
+    }
+
+    function logout() {
+      document.getElementById('app-shell').classList.add('hidden');
+      document.getElementById('login-screen').classList.remove('hidden');
+    }
+
+    function toggleMobileSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      sidebar.classList.toggle('-translate-x-full');
+      backdrop.classList.toggle('hidden');
+    }
+
+    function toggleEditMode() {
+      if (appState.role !== 'teacher') {
+        showToast("Зөвхөн багшийн эрхээр засварлах боломжтой.", "info");
+        return;
+      }
+      appState.editMode = !appState.editMode;
+      saveState();
+      renderApp();
+      showToast(appState.editMode ? "Засварлах горим идэвхэжлээ." : "Харах горимд шилжлээ.");
+    }
+
+    // ------------------------------------------------------------
+    // 4. NAVIGATION & RENDERING DISPATCHER
+    // ------------------------------------------------------------
+    const tabMeta = {
+      dashboard: { title: "Нүүр хуудас", subtitle: "11-р ангийн Нийгэм судлалын хичээлийн нэгдсэн хянах самбар" },
+      syllabus: { title: "Хичээлийн хөтөлбөр", subtitle: "11-р ангийн Нийгэм судлалын зорилго, агуулга ба ээлжит хичээлийн төлөвлөгөө" },
+      classes: { title: "Хичээл ордог ангиуд", subtitle: "11А, 11Б, 11В, 11Г ангиудын хичээлийн хуваарь, агуулга ба сурагчдын мэдээлэл" },
+      schedule: { title: "7 хоногийн хичээлийн хуваарь", subtitle: "Багш Б.Эрдэнэзаяагийн Даваа–Баасан гарагийн 11-р ангийн Нийгэм судлалын хуваарь" },
+      attendance: { title: "Ирц ба СИСИ QR Бүртгэл", subtitle: "Анги тус бүрийн 20 сурагчийн ирц бүртгэх, QR кодоор ирц авах болон эцэг эхэд мэдэгдэх" },
+      materials: { title: "Сургалтын материал", subtitle: "11-р ангийн Нийгэм судлалын PDF гарын авлага, үзүүлэн материал нэмэх болон татах" },
+      assignments: { title: "Даалгаврын сан (Видео хичээлтэй)", subtitle: "11-р ангийн Нийгэм судлалын ээлжит хичээлүүдээс сэдэвлэсэн видео болон бичгийн даалгаврууд" },
+      quiz: { title: "Сорил ба Флаш карт", subtitle: "11-р ангийн Нийгэм судлалын ойлголтыг бататгах интерактив карт ба түргэн шалгалт" },
+      grades: { title: "Дүн ба Үнэлгээ", subtitle: "Сурагчдын явцын дүн, шалгалтын оноо оруулах болон нийт үнэлгээний тайлан" },
+      chat: { title: "Багшаас асуух / Чаат", subtitle: "Сурагчид болон эцэг эхчүүдээс ирсэн асуултад хариулах шууд харилцааны хэсэг" }
+    };
+
+    function switchTab(tabId) {
+      appState.activeTab = tabId;
+      saveState();
+      const sidebar = document.getElementById('sidebar');
+      if (!sidebar.classList.contains('-translate-x-full') && window.innerWidth < 1024) {
+        toggleMobileSidebar();
+      }
+      renderApp();
+    }
+
+    function renderApp() {
+      const roleBadge = document.getElementById('role-badge');
+      const editToggle = document.getElementById('edit-mode-toggle');
+      const editLabel = document.getElementById('edit-mode-label');
+      const editDot = document.getElementById('edit-mode-dot');
+
+      if (appState.role === 'teacher') {
+        roleBadge.textContent = "Багшийн эрх";
+        roleBadge.className = "inline-block px-2 py-0.5 rounded-full text-[10px] font-semibold bg-sage-100 text-sage-600 mb-0.5";
+        editToggle.classList.remove('hidden');
+        editLabel.textContent = appState.editMode ? "Засварлах горим: Тийм" : "Засварлах горим: Үгүй";
+        editDot.className = appState.editMode ? "w-2.5 h-2.5 rounded-full bg-sage-500" : "w-2.5 h-2.5 rounded-full bg-slate-300";
+      } else {
+        roleBadge.textContent = `Сурагч / Эцэг эх (${appState.selectedStudentClass})`;
+        roleBadge.className = "inline-block px-2 py-0.5 rounded-full text-[10px] font-semibold bg-skySoft-100 text-skySoft-600 mb-0.5";
+        editToggle.classList.add('hidden');
+      }
+
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        const isCurrent = btn.getAttribute('data-tab') === appState.activeTab;
+        if (isCurrent) {
+          btn.className = "nav-item w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-semibold transition-all bg-sage-50 text-sage-600 shadow-2xs";
+        } else {
+          btn.className = "nav-item w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-medium text-slate-600 hover:bg-slate-50 transition-all";
+        }
+      });
+
+      const unansweredCount = appState.messages.filter(m => !m.reply || m.reply.trim() === "").length;
+      const badge = document.getElementById('chat-unread-badge');
+      badge.textContent = unansweredCount;
+      badge.style.display = unansweredCount > 0 ? 'inline-block' : 'none';
+
+      const meta = tabMeta[appState.activeTab] || tabMeta.dashboard;
+      document.getElementById('page-title').textContent = meta.title;
+      document.getElementById('page-subtitle').textContent = meta.subtitle;
+
+      const container = document.getElementById('tab-content');
+      switch (appState.activeTab) {
+        case 'dashboard': container.innerHTML = renderDashboard(); break;
+        case 'syllabus': container.innerHTML = renderSyllabus(); break;
+        case 'classes': container.innerHTML = renderClasses(); break;
+        case 'schedule': container.innerHTML = renderSchedule(); break;
+        case 'attendance': container.innerHTML = renderAttendance(); break;
+        case 'materials': container.innerHTML = renderMaterials(); break;
+        case 'assignments': container.innerHTML = renderAssignments(); break;
+        case 'quiz': container.innerHTML = renderQuiz(); break;
+        case 'grades': container.innerHTML = renderGrades(); break;
+        case 'chat': container.innerHTML = renderChat(); break;
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // ------------------------------------------------------------
+    // VIEW 1: DASHBOARD
+    // ------------------------------------------------------------
+    function renderDashboard() {
+      const classKeys = Object.keys(appState.classes);
+      let totalStudents = 0;
+      let scoreSum = 0;
+
+      classKeys.forEach(k => {
+        const list = appState.classes[k].students;
+        totalStudents += list.length;
+        list.forEach(s => {
+          scoreSum += Math.round(s.progressScore * 0.4 + s.examScore * 0.6);
+        });
+      });
+
+      const avgGrade = Math.round(scoreSum / totalStudents);
+      const canEdit = appState.role === 'teacher';
+
+      return `
+        <div class="space-y-6">
+          <div class="rounded-[24px] bg-gradient-to-r from-sage-500 via-sage-500 to-teal-600 p-6 sm:p-8 text-white shadow-soft relative overflow-hidden">
+            <div class="absolute right-0 top-0 w-64 h-64 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/4 blur-2xl"></div>
+            <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+              <div class="max-w-xl">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-xs font-medium mb-3">
+                  <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                  <span>Нийгмийн ухааны тэнхим</span>
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-bold mb-2">Сайн байна уу, ${appState.teacherInfo.name} багшаа!</h2>
+                <p class="text-sage-50 text-sm leading-relaxed">
+                  Өнөөдөр танд 11А болон 11Г ангиудад Нийгэм судлалын ээлжит хичээлтэй. Нийт ${totalStudents} сурагчийн сургалтын явц, СИСИ QR ирц болон материалууд бэлэн байна.
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-2.5 shrink-0">
+                <button onclick="switchTab('attendance')" class="px-4 py-2.5 rounded-2xl bg-white text-sage-600 font-semibold text-xs shadow-sm hover:bg-sage-50 transition-all flex items-center gap-2">
+                  <i data-lucide="qr-code" class="w-4 h-4"></i>
+                  <span>СИСИ QR Ирц авах</span>
+                </button>
+                <button onclick="switchTab('schedule')" class="px-4 py-2.5 rounded-2xl bg-sage-600/60 border border-white/25 text-white font-semibold text-xs hover:bg-sage-600 transition-all flex items-center gap-2">
+                  <i data-lucide="calendar-days" class="w-4 h-4"></i>
+                  <span>7 хоногийн хуваарь</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-white p-5 rounded-[22px] shadow-card border border-slate-100/80 flex items-center gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-sage-50 text-sage-500 flex items-center justify-center shrink-0">
+                <i data-lucide="users" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <p class="text-xs text-slate-400 font-medium">Нийт сурагчид (4 анги)</p>
+                <p class="text-2xl font-bold text-slate-800 mt-0.5">${totalStudents} <span class="text-xs font-normal text-slate-400">сурагч</span></p>
+              </div>
+            </div>
+
+            <div class="bg-white p-5 rounded-[22px] shadow-card border border-slate-100/80 flex items-center gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-skySoft-50 text-skySoft-500 flex items-center justify-center shrink-0">
+                <i data-lucide="file-text" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <p class="text-xs text-slate-400 font-medium">PDF Гарын авлага</p>
+                <p class="text-2xl font-bold text-slate-800 mt-0.5">${appState.materials.length} <span class="text-xs font-normal text-slate-400">материал</span></p>
+              </div>
+            </div>
+
+            <div class="bg-white p-5 rounded-[22px] shadow-card border border-slate-100/80 flex items-center gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-lavenderSoft-50 text-lavenderSoft-500 flex items-center justify-center shrink-0">
+                <i data-lucide="video" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <p class="text-xs text-slate-400 font-medium">Даалгаврын сан</p>
+                <p class="text-2xl font-bold text-slate-800 mt-0.5">${appState.assignments.length} <span class="text-xs font-normal text-slate-400">даалгавар</span></p>
+              </div>
+            </div>
+
+            <div class="bg-white p-5 rounded-[22px] shadow-card border border-slate-100/80 flex items-center gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-peachSoft-50 text-peachSoft-500 flex items-center justify-center shrink-0">
+                <i data-lucide="award" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <p class="text-xs text-slate-400 font-medium">Дундаж амжилт</p>
+                <p class="text-2xl font-bold text-slate-800 mt-0.5">${avgGrade}% <span class="text-xs font-normal text-sage-500">(B+)</span></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-7 bg-white p-6 rounded-[24px] shadow-card border border-slate-100/80">
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="font-bold text-slate-800 text-base">Хичээл ордог 4 ангийн тойм</h3>
+                <button onclick="switchTab('classes')" class="text-xs font-semibold text-sage-600 hover:underline">Бүгдийг харах →</button>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                ${classKeys.map(k => {
+                  const c = appState.classes[k];
+                  return `
+                    <div onclick="appState.selectedClassFilter='${k}'; switchTab('classes')" class="cursor-pointer p-4 rounded-2xl bg-slate-50/80 hover:bg-sage-50/60 border border-slate-100 transition-all">
+                      <div class="flex items-center justify-between mb-2">
+                        <span class="px-2.5 py-1 rounded-xl bg-white text-sage-600 font-bold text-xs shadow-2xs">${c.name}</span>
+                        <span class="text-xs text-slate-400">${c.students.length} сурагч</span>
+                      </div>
+                      <p class="text-xs font-semibold text-slate-700 line-clamp-1 mb-1">${c.currentTopic}</p>
+                      <p class="text-[11px] text-slate-400 flex items-center gap-1">
+                        <i data-lucide="clock" class="w-3 h-3"></i> ${c.schedule}
+                      </p>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 bg-white p-6 rounded-[24px] shadow-card border border-slate-100/80 space-y-4">
+              <div class="flex items-center justify-between">
+                <h3 class="font-bold text-slate-800 text-base flex items-center gap-2">
+                  <i data-lucide="megaphone" class="w-4 h-4 text-peachSoft-500"></i>
+                  <span>Шуурхай зарлал & Тэмдэглэл</span>
+                </h3>
+              </div>
+
+              <div class="space-y-2.5">
+                ${appState.announcements.map(ann => `
+                  <div class="p-3.5 rounded-2xl bg-peachSoft-50/70 border border-peachSoft-100 text-xs">
+                    <div class="flex items-center justify-between mb-1">
+                      <span class="font-bold text-slate-800">${ann.title}</span>
+                      <span class="px-2 py-0.5 rounded-full bg-white text-peachSoft-500 text-[10px] font-semibold">${ann.target}</span>
+                    </div>
+                    <p class="text-slate-600 leading-relaxed">${ann.body}</p>
+                  </div>
+                `).join('')}
+              </div>
+
+              <div class="pt-2 border-t border-slate-100">
+                <p class="text-[11px] font-semibold text-slate-400 uppercase mb-2">Багшийн хувийн тэмдэглэл</p>
+                <div class="space-y-2 mb-2.5">
+                  ${appState.stickyNotes.map((n, idx) => `
+                    <div class="p-3 rounded-xl border ${n.color} text-xs text-slate-700 flex items-start justify-between gap-2">
+                      <span>${n.text}</span>
+                      ${canEdit ? `<button onclick="deleteStickyNote(${idx})" class="text-slate-400 hover:text-rose-500 shrink-0"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>` : ''}
+                    </div>
+                  `).join('')}
+                </div>
+                ${canEdit ? `
+                  <form onsubmit="addStickyNote(event)" class="flex gap-2">
+                    <input type="text" id="new-sticky-input" placeholder="Шинэ тэмдэглэл бичих..." class="flex-1 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200/80 text-xs focus:outline-none focus:ring-2 focus:ring-sage-400" />
+                    <button type="submit" class="px-3 py-2 rounded-xl bg-sage-500 text-white text-xs font-semibold hover:bg-sage-600">+</button>
+                  </form>
+                ` : ''}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function addStickyNote(e) {
+      e.preventDefault();
+      const inp = document.getElementById('new-sticky-input');
+      if (!inp || !inp.value.trim()) return;
+      const palette = [
+        "bg-amber-50 border-amber-200/80",
+        "bg-skySoft-50 border-skySoft-200/80",
+        "bg-sage-50 border-sage-200/80",
+        "bg-lavenderSoft-50 border-lavenderSoft-200/80"
+      ];
+      appState.stickyNotes.unshift({
+        id: "sn-" + Date.now(),
+        text: inp.value.trim(),
+        color: palette[appState.stickyNotes.length % palette.length]
+      });
+      saveState();
+      renderApp();
+      showToast("Тэмдэглэл хадгалагдлаа.");
+    }
+
+    function deleteStickyNote(idx) {
+      appState.stickyNotes.splice(idx, 1);
+      saveState();
+      renderApp();
+    }
+
+    // ------------------------------------------------------------
+    // VIEW 2: SYLLABUS
+    // ------------------------------------------------------------
+    function renderSyllabus() {
+      const canEdit = appState.role === 'teacher' && appState.editMode;
+      const syl = appState.syllabus;
+
+      return `
+        <div class="space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="bg-white p-6 rounded-[24px] shadow-card border border-slate-100/80">
+              <div class="flex items-center gap-2.5 mb-3">
+                <div class="w-9 h-9 rounded-xl bg-sage-50 text-sage-500 flex items-center justify-center">
+                  <i data-lucide="target" class="w-5 h-5"></i>
+                </div>
+                <h3 class="font-bold text-slate-800 text-base">Хичээлийн зорилго</h3>
+              </div>
+              ${canEdit ? `
+                <textarea onchange="updateSyllabusField('purpose', this.value)" rows="5"
+                  class="w-full p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 text-xs text-slate-700 leading-relaxed focus:outline-none focus:ring-2 focus:ring-sage-400">${syl.purpose}</textarea>
+              ` : `
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${syl.purpose}</p>
+              `}
+            </div>
+
+            <div class="bg-white p-6 rounded-[24px] shadow-card border border-slate-100/80">
+              <div class="flex items-center gap-2.5 mb-3">
+                <div class="w-9 h-9 rounded-xl bg-skySoft-50 text-skySoft-500 flex items-center justify-center">
+                  <i data-lucide="layers" class="w-5 h-5"></i>
+                </div>
+                <h3 class="font-bold text-slate-800 text-base">Агуулгын бүтэц</h3>
+              </div>
+              ${canEdit ? `
+                <textarea onchange="updateSyllabusField('contentOverview', this.value)" rows="5"
+                  class="w-full p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 text-xs text-slate-700 leading-relaxed focus:outline-none focus:ring-2 focus:ring-sage-400">${syl.contentOverview}</textarea>
+              ` : `
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${syl.contentOverview}</p>
+              `}
+            </div>
+          </div>
+
+          <div class="bg-white p-6 rounded-[24px] shadow-card border border-slate-100/80">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+              <div>
+                <h3 class="font-bold text-slate-800 text-base">Ээлжит хичээлийн сэдэвчилсэн төлөвлөгөө (11-р анги)</h3>
+                <p class="text-xs text-slate-500">Бүлэг сэдэв, цаг болон суралцахуйн зорилтууд</p>
+              </div>
+              ${canEdit ? `
+                <button onclick="addSyllabusPlan()" class="px-4 py-2 rounded-2xl bg-sage-500 hover:bg-sage-600 text-white text-xs font-semibold flex items-center gap-1.5 self-start">
+                  <i data-lucide="plus" class="w-4 h-4"></i>
+                  <span>Бүлэг сэдэв нэмэх</span>
+                </button>
+              ` : ''}
+            </div>
+
+            <div class="space-y-3">
+              ${syl.plans.map((p, idx) => `
+                <div class="p-4 rounded-2xl bg-slate-50/80 border border-slate-100">
+                  ${canEdit ? `
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5 items-center">
+                      <input type="text" value="${p.unit}" onchange="updateSyllabusPlan(${idx}, 'unit', this.value)" class="md:col-span-3 px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-sage-600" />
+                      <input type="text" value="${p.topic}" onchange="updateSyllabusPlan(${idx}, 'topic', this.value)" class="md:col-span-4 px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-800" />
+                      <input type="text" value="${p.objective}" onchange="updateSyllabusPlan(${idx}, 'objective', this.value)" class="md:col-span-3 px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs text-slate-600" />
+                      <div class="md:col-span-2 flex items-center gap-1.5">
+                        <input type="text" value="${p.hours}" onchange="updateSyllabusPlan(${idx}, 'hours', this.value)" class="w-full px-2.5 py-2 rounded-xl bg-white border border-slate-200 text-xs text-center font-semibold" />
+                        <button onclick="deleteSyllabusPlan(${idx})" class="p-2 text-rose-400 hover:text-rose-600">
+                          <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                      </div>
+                    </div>
+                  ` : `
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-1">
+                      <span class="text-xs font-semibold text-sage-600">${p.unit}</span>
+                      <span class="px-2.5 py-0.5 rounded-full bg-white text-slate-600 text-[11px] font-semibold border border-slate-200/70 self-start">${p.hours}</span>
+                    </div>
+                    <h4 class="font-bold text-slate-800 text-sm mb-1">${p.topic}</h4>
+                    <p class="text-xs text-slate-500">${p.objective}</p>
+                  `}
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateSyllabusField(field, val) {
+      appState.syllabus[field] = val;
+      saveState();
+      showToast("Хөтөлбөрийн мэдээлэл шинэчлэгдлээ.");
+    }
+
+    function updateSyllabusPlan(idx, field, val) {
+      appState.syllabus.plans[idx][field] = val;
+      saveState();
+      showToast("Сэдэвчилсэн төлөвлөгөө хадгалагдлаа.");
+    }
+
+    function addSyllabusPlan() {
+      appState.syllabus.plans.push({
+        id: Date.now(),
+        unit: "Шинэ бүлэг сэдэв",
+        topic: "Ээлжит хичээлийн сэдэв",
+        hours: "8 цаг",
+        objective: "Суралцахуйн зорилтыг энд бичнэ үү."
+      });
+      saveState();
+      renderApp();
+      showToast("Шинэ бүлэг сэдэв нэмэгдлээ.");
+    }
+
+    function deleteSyllabusPlan(idx) {
+      appState.syllabus.plans.splice(idx, 1);
+      saveState();
+      renderApp();
+      showToast("Бүлэг сэдэв устгагдлаа.", "info");
+    }
+
+    function selectClassFilter(classCode) {
+      appState.selectedClassFilter = classCode;
+      saveState();
+      renderApp();
+    }
+
+    function updateClassInfo(classCode, field, val) {
+      appState.classes[classCode][field] = val;
+      saveState();
+      showToast("Ангийн мэдээлэл шинэчлэгдлээ.");
+    }
+
+    function addStudentToClass(classCode) {
+      const num = appState.classes[classCode].students.length + 1;
+      appState.classes[classCode].students.push({
+        id: `${classCode}-${Date.now()}`,
+        name: `Батболд Энхжин ${num}`,
+        fullName: `Батболд Энхжин ${num}`,
+        parentPhone: `9911-${1000 + num}`,
+        attendance: 'present',
+        checkInMethod: 'Гараар',
+        notified: false,
+        progressScore: 80,
+        examScore: 80
+      });
+      saveState();
+      renderApp();
+      showToast("Шинэ сурагч нэмэгдлээ.");
+    }
+
+    function removeStudentFromClass(classCode, idx) {
+      appState.classes[classCode].students.splice(idx, 1);
+      saveState();
+      renderApp();
+      showToast("Сурагч хасагдлаа.", "info");
+    }
+
+    function pickRandomStudent(classCode) {
+      const list = appState.classes[classCode].students;
+      if (!list || list.length === 0) return;
+      const randomSt = list[Math.floor(Math.random() * list.length)];
+      pickedStudentResult = { classCode, name: randomSt.fullName };
+      renderApp();
+      showToast(`Санамсаргүй сонголтоор: ${randomSt.fullName} сонгогдлоо!`);
+    }
+
+    // ------------------------------------------------------------
+    // VIEW 3: CLASSES
+    // ------------------------------------------------------------
+    function renderClasses() {
+      const classKeys = Object.keys(appState.classes);
+      const selected = appState.classes[appState.selectedClassFilter] || appState.classes["11А"];
+      const canEdit = appState.role === 'teacher' && appState.editMode;
+
+      return `
+        <div class="space-y-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            ${classKeys.map(k => {
+              const cls = appState.classes[k];
+              const isSelected = appState.selectedClassFilter === k;
+              return `
+                <div onclick="selectClassFilter('${k}')" class="cursor-pointer p-5 rounded-[22px] transition-all border ${
+                  isSelected
+                    ? 'bg-sage-500 text-white border-sage-500 shadow-soft'
+                    : 'bg-white text-slate-700 border-slate-100 hover:border-sage-200 shadow-card'
+                }">
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="text-lg font-bold">${cls.name}</span>
+                    <span class="px-2.5 py-1 rounded-full text-xs font-semibold ${isSelected ? 'bg-white/20 text-white' : 'bg-sage-50 text-sage-600'}">
+                      ${cls.students.length} сурагч
+                    </span>
+                  </div>
+                  <p class="text-xs ${isSelected ? 'text-sage-100' : 'text-slate-500'} line-clamp-1">${cls.currentTopic}</p>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <div class="bg-gradient-to-r from-lavenderSoft-50 via-white to-skySoft-50 p-5 rounded-[24px] border border-lavenderSoft-200/70 shadow-card flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5">
+              <div class="w-11 h-11 rounded-2xl bg-lavenderSoft-500 text-white flex items-center justify-center shadow-sm shrink-0">
+                <i data-lucide="dices" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-slate-800 text-sm">Санамсаргүй сурагч сонгогч (${selected.name})</h4>
+                <p class="text-xs text-slate-500">Хичээл дээр асуулт асуух, мэтгэлцээнд оролцуулах сурагчийг шударгаар сонгох</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3 self-start sm:self-auto">
+              ${pickedStudentResult && pickedStudentResult.classCode === appState.selectedClassFilter ? `
+                <div class="px-4 py-2 rounded-2xl bg-white border border-lavenderSoft-200 text-xs font-bold text-lavenderSoft-500 shadow-2xs flex items-center gap-2">
+                  <i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i>
+                  <span>Сонгогдсон: ${pickedStudentResult.name}</span>
+                </div>
+              ` : ''}
+              <button onclick="pickRandomStudent('${appState.selectedClassFilter}')" class="px-4 py-2.5 rounded-2xl bg-lavenderSoft-500 hover:bg-violet-700 text-white text-xs font-semibold shadow-sm transition-all flex items-center gap-2">
+                <i data-lucide="shuffle" class="w-4 h-4"></i>
+                <span>Сурагч сугалах</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-white p-6 rounded-[24px] shadow-card border border-slate-100/80 space-y-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pb-5 border-b border-slate-100">
+              <div>
+                <span class="text-[11px] font-semibold text-slate-400 uppercase">Хичээлийн хуваарь ба Танхим</span>
+                ${canEdit ? `
+                  <input type="text" value="${selected.schedule}" onchange="updateClassInfo('${appState.selectedClassFilter}', 'schedule', this.value)"
+                    class="mt-1 w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700" />
+                ` : `
+                  <p class="text-sm font-bold text-slate-800 mt-1">${selected.schedule} • ${selected.room}</p>
+                `}
+              </div>
+
+              <div>
+                <span class="text-[11px] font-semibold text-slate-400 uppercase">Одоо үзэж буй сэдэв</span>
+                ${canEdit ? `
+                  <input type="text" value="${selected.currentTopic}" onchange="updateClassInfo('${appState.selectedClassFilter}', 'currentTopic', this.value)"
+                    class="mt-1 w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-sage-600" />
+                ` : `
+                  <p class="text-sm font-bold text-sage-600 mt-1">${selected.currentTopic}</p>
+                `}
+              </div>
+
+              <div>
+                <span class="text-[11px] font-semibold text-slate-400 uppercase">Ангийн онцлог</span>
+                ${canEdit ? `
+                  <input type="text" value="${selected.description}" onchange="updateClassInfo('${appState.selectedClassFilter}', 'description', this.value)"
+                    class="mt-1 w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600" />
+                ` : `
+                  <p class="text-xs text-slate-600 mt-1">${selected.description}</p>
+                `}
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-bold text-slate-800 text-sm">${selected.name}-ийн сурагчдын нэрс (${selected.students.length} сурагч)</h3>
+                ${canEdit ? `
+                  <button onclick="addStudentToClass('${appState.selectedClassFilter}')" class="px-3.5 py-1.5 rounded-xl bg-sage-50 text-sage-600 hover:bg-sage-100 text-xs font-semibold flex items-center gap-1">
+                    <i data-lucide="user-plus" class="w-3.5 h-3.5"></i>
+                    <span>Сурагч нэмэх</span>
+                  </button>
+                ` : ''}
+              </div>
+
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="border-b border-slate-100 text-[11px] font-semibold text-slate-400 uppercase">
+                      <th class="py-3 px-3">№</th>
+                      <th class="py-3 px-3">Сурагчийн овог, нэр</th>
+                      <th class="py-3 px-3">Эцэг эхийн утас</th>
+                      <th class="py-3 px-3">Нийт дүн</th>
+                      ${canEdit ? `<th class="py-3 px-3 text-right">Үйлдэл</th>` : ''}
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100 text-xs">
+                    ${selected.students.map((st, idx) => {
+                      const avg = Math.round(st.progressScore * 0.4 + st.examScore * 0.6);
+                      return `
+                        <tr class="hover:bg-slate-50/70">
+                          <td class="py-2.5 px-3 text-slate-400">${idx + 1}</td>
+                          <td class="py-2.5 px-3 font-semibold text-slate-800">${st.fullName}</td>
+                          <td class="py-2.5 px-3 text-slate-600">${st.parentPhone}</td>
+                          <td class="py-2.5 px-3">
+                            <span class="px-2.5 py-0.5 rounded-full bg-sage-50 text-sage-600 font-bold">${avg}%</span>
+                          </td>
+                          ${canEdit ? `
+                            <td class="py-2.5 px-3 text-right">
+                              <button onclick="removeStudentFromClass('${appState.selectedClassFilter}', ${idx})" class="text-rose-400 hover:text-rose-600 p-1">
+                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                              </button>
+                            </td>
+                          ` : ''}
+                        </tr>
+                      `;
+                    }).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ------------------------------------------------------------
+    // VIEW 3.5: WEEKLY SCHEDULE
+    // ------------------------------------------------------------
+    function renderSchedule() {
+      const canEdit = appState.role === 'teacher' && appState.editMode;
+      const days = [
+        { key: 'mon', label: 'Даваа' },
+        { key: 'tue', label: 'Мягмар' },
+        { key: 'wed', label: 'Лхагва' },
+        { key: 'thu', label: 'Пүрэв' },
+        { key: 'fri', label: 'Баасан' }
+      ];
+
+      const badgeStyle = (clsName) => {
+        if (clsName.includes('11А')) return 'bg-sage-100 text-sage-600 border-sage-200';
+        if (clsName.includes('11Б')) return 'bg-skySoft-100 text-skySoft-600 border-skySoft-200';
+        if (clsName.includes('11В')) return 'bg-lavenderSoft-100 text-lavenderSoft-500 border-lavenderSoft-200';
+        if (clsName.includes('11Г')) return 'bg-peachSoft-100 text-peachSoft-500 border-peachSoft-200';
+        return 'bg-slate-100 text-slate-500 border-slate-200';
+      };
+
+      return `
+        <div class="space-y-6">
+          <div class="bg-white p-5 rounded-[24px] shadow-card border border-slate-100/80 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <span class="font-semibold text-slate-600 mr-1">Ангийн өнгөний тэмдэглэгээ:</span>
+              <span class="px-3 py-1 rounded-full bg-sage-100 text-sage-600 font-bold">11А анги</span>
+              <span class="px-3 py-1 rounded-full bg-skySoft-100 text-skySoft-600 font-bold">11Б анги</span>
+              <span class="px-3 py-1 rounded-full bg-lavenderSoft-100 text-lavenderSoft-500 font-bold">11В анги</span>
+              <span class="px-3 py-1 rounded-full bg-peachSoft-100 text-peachSoft-500 font-bold">11Г анги</span>
+              <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-500 font-medium">Бэлтгэл / Зөвлөгөө</span>
+            </div>
+            <p class="text-xs text-slate-400">
+              ${canEdit ? 'Нүд бүр дээр дарж анги, танхим болон сэдвийг шууд засах боломжтой' : 'Багш Б.Эрдэнэзаяагийн 7 хоногийн цагийн хуваарь'}
+            </p>
+          </div>
+
+          <div class="bg-white p-5 sm:p-6 rounded-[24px] shadow-card border border-slate-100/80 overflow-x-auto">
+            <table class="w-full min-w-[820px] text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-100 text-xs font-bold text-slate-600">
+                  <th class="py-3.5 px-3 w-40">Хичээлийн цаг</th>
+                  ${days.map(d => `<th class="py-3.5 px-3">${d.label} гараг</th>`).join('')}
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 text-xs">
+                ${appState.weeklySchedule.map((row, rIdx) => `
+                  <tr class="align-top">
+                    <td class="py-3.5 px-3 font-semibold text-slate-500 bg-slate-50/50 rounded-l-xl">
+                      ${row.period}
+                    </td>
+                    ${days.map(d => {
+                      const cell = row[d.key];
+                      return `
+                        <td class="p-2">
+                          <div class="p-3 rounded-2xl border ${cell.type === 'class' ? 'bg-white border-slate-100 hover:border-sage-200 shadow-2xs' : 'bg-slate-50/70 border-slate-100/80'} transition-all h-full">
+                            ${canEdit ? `
+                              <div class="space-y-1.5">
+                                <div class="flex items-center gap-1.5">
+                                  <select onchange="updateScheduleCell(${rIdx}, '${d.key}', 'class', this.value)" class="px-2 py-1 rounded-lg text-[11px] font-bold border ${badgeStyle(cell.class)} focus:outline-none">
+                                    <option value="11А" ${cell.class === '11А' ? 'selected' : ''}>11А</option>
+                                    <option value="11Б" ${cell.class === '11Б' ? 'selected' : ''}>11Б</option>
+                                    <option value="11В" ${cell.class === '11В' ? 'selected' : ''}>11В</option>
+                                    <option value="11Г" ${cell.class === '11Г' ? 'selected' : ''}>11Г</option>
+                                    <option value="Бэлтгэл" ${cell.class === 'Бэлтгэл' ? 'selected' : ''}>Бэлтгэл</option>
+                                    <option value="Зөвлөгөө" ${cell.class === 'Зөвлөгөө' ? 'selected' : ''}>Зөвлөгөө</option>
+                                    <option value="Чөлөөт" ${cell.class === 'Чөлөөт' ? 'selected' : ''}>Чөлөөт</option>
+                                  </select>
+                                  <input type="text" value="${cell.room}" onchange="updateScheduleCell(${rIdx}, '${d.key}', 'room', this.value)" class="w-20 px-2 py-1 rounded-lg bg-slate-50 border border-slate-200/70 text-[10px] text-slate-500" />
+                                </div>
+                                <input type="text" value="${cell.topic}" onchange="updateScheduleCell(${rIdx}, '${d.key}', 'topic', this.value)" class="w-full px-2 py-1 rounded-lg bg-slate-50/80 border border-slate-200/60 text-[11px] font-medium text-slate-700" />
+                              </div>
+                            ` : `
+                              <div class="flex items-center justify-between gap-1 mb-1.5">
+                                <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-bold border ${badgeStyle(cell.class)}">${cell.class}</span>
+                                <span class="text-[10px] text-slate-400">${cell.room}</span>
+                              </div>
+                              <p class="font-semibold text-slate-700 text-[11px] leading-snug">${cell.topic}</p>
+                            `}
+                          </div>
+                        </td>
+                      `;
+                    }).join('')}
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateScheduleCell(rowIdx, dayKey, field, val) {
+      appState.weeklySchedule[rowIdx][dayKey][field] = val;
+      if (field === 'class') {
+        appState.weeklySchedule[rowIdx][dayKey].type = ['11А', '11Б', '11В', '11Г'].includes(val) ? 'class' : 'prep';
+      }
+      saveState();
+      renderApp();
+      showToast("7 хоногийн хуваарь шинэчлэгдлээ.");
+    }
+
+    // ------------------------------------------------------------
+    // VIEW 4: ATTENDANCE & PARENT NOTIFICATION + SISI QR
+    // ------------------------------------------------------------
+    function renderAttendance() {
+      const classKeys = Object.keys(appState.classes);
+      const selected = appState.classes[appState.selectedClassFilter] || appState.classes["11А"];
+      const canEdit = appState.role === 'teacher';
+
+      const presentCount = selected.students.filter(s => s.attendance === 'present').length;
+      const lateCount = selected.students.filter(s => s.attendance === 'late').length;
+      const absentCount = selected.students.filter(s => s.attendance === 'absent').length;
+
+      return `
+        <div class="space-y-6">
+          <div class="bg-white p-4 rounded-[24px] shadow-card border border-slate-100/80 flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div class="flex flex-wrap gap-2">
+              ${classKeys.map(k => `
+                <button onclick="selectClassFilter('${k}')" class="px-4 py-2 rounded-xl text-xs font-semibold transition-all ${
+                  appState.selectedClassFilter === k
+                    ? 'bg-sage-500 text-white shadow-xs'
+                    : 'bg-slate-50 text-slate-600 hover:bg-sage-50'
+                }">
+                  ${k} анги
+                </button>
+              `).join('')}
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5 text-xs">
+              <span class="px-3 py-1.5 rounded-xl bg-sage-50 text-sage-600 font-semibold">Ирсэн: ${presentCount}</span>
+              <span class="px-3 py-1.5 rounded-xl bg-amber-50 text-amber-700 font-semibold">Хоцорсон: ${lateCount}</span>
+              <span class="px-3 py-1.5 rounded-xl bg-rose-50 text-rose-600 font-semibold">Тасалсан: ${absentCount}</span>
+              <button onclick="openQrModal()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-sage-500 to-teal-600 hover:from-sage-600 hover:to-teal-700 text-white font-semibold shadow-sm flex items-center gap-1.5 transition-all">
+                <i data-lucide="qr-code" class="w-4 h-4"></i>
+                <span>СИСИ QR Ирц авах</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- SISI QR Quick Banner -->
+          <div class="bg-gradient-to-r from-skySoft-50 via-white to-sage-50 p-5 rounded-[24px] border border-skySoft-200/70 shadow-card flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5">
+              <div class="w-11 h-11 rounded-2xl bg-skySoft-500 text-white flex items-center justify-center shadow-sm shrink-0">
+                <i data-lucide="scan-line" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-slate-800 text-sm">СИСИ системийн зарчмаар QR кодоор ирц бүртгэх (${selected.name})</h4>
+                <p class="text-xs text-slate-500">Дэлгэц дээр QR код болон 6 оронтой PIN код үүсгэж, сурагчид утсаараа уншуулан ирцээ шууд баталгаажуулна</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 self-start sm:self-auto shrink-0">
+              ${canEdit ? `
+                <button onclick="resetClassAttendanceForQr('${appState.selectedClassFilter}')" class="px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 text-xs font-semibold">
+                  Бүгдийг хүлээгдэж буй болгох
+                </button>
+              ` : ''}
+              <button onclick="openQrModal()" class="px-4 py-2.5 rounded-xl bg-skySoft-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-xs flex items-center gap-1.5">
+                <i data-lucide="qr-code" class="w-4 h-4"></i>
+                <span>${canEdit ? 'QR код дэлгэцэнд гаргах' : 'QR / PIN кодоор ирц өгөх'}</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-8 bg-white p-6 rounded-[24px] shadow-card border border-slate-100/80">
+              <h3 class="font-bold text-slate-800 text-base mb-1">${selected.name} — Өнөөдрийн ирц бүртгэл</h3>
+              <p class="text-xs text-slate-500 mb-4">Сурагчийг "Тасалсан" гэж тэмдэглэвэл эцэг эх рүү нь шууд мэдэгдэл илгээх товч идэвхжинэ</p>
+
+              <div class="space-y-2.5">
+                ${selected.students.map((st, idx) => `
+                  <div class="p-3.5 rounded-2xl border ${st.attendance === 'absent' ? 'bg-rose-50/40 border-rose-200/80' : 'bg-slate-50/60 border-slate-100'} flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                      <div class="flex items-center gap-2">
+                        <p class="text-xs font-bold text-slate-800">${idx + 1}. ${st.fullName}</p>
+                        ${st.checkInMethod === 'QR' ? `
+                          <span class="px-2 py-0.5 rounded-md bg-skySoft-100 text-skySoft-600 text-[10px] font-bold inline-flex items-center gap-1">
+                            <i data-lucide="qr-code" class="w-2.5 h-2.5"></i> QR уншуулсан
+                          </span>
+                        ` : ''}
+                      </div>
+                      <p class="text-[11px] text-slate-400">Эцэг эхийн утас: ${st.parentPhone}</p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                      ${canEdit ? `
+                        <button onclick="setAttendance('${appState.selectedClassFilter}', ${idx}, 'present')"
+                          class="px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${st.attendance === 'present' ? 'bg-sage-500 text-white' : 'bg-white text-slate-600 border border-slate-200'}">
+                          Ирсэн
+                        </button>
+                        <button onclick="setAttendance('${appState.selectedClassFilter}', ${idx}, 'late')"
+                          class="px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${st.attendance === 'late' ? 'bg-amber-500 text-white' : 'bg-white text-slate-600 border border-slate-200'}">
+                          Хоцорсон
+                        </button>
+                        <button onclick="setAttendance('${appState.selectedClassFilter}', ${idx}, 'absent')"
+                          class="px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${st.attendance === 'absent' ? 'bg-rose-500 text-white' : 'bg-white text-slate-600 border border-slate-200'}">
+                          Тасалсан
+                        </button>
+
+                        ${st.attendance === 'absent' ? `
+                          <button onclick="openParentModal('${appState.selectedClassFilter}', ${idx})"
+                            class="px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 ${st.notified ? 'bg-sage-100 text-sage-600' : 'bg-peachSoft-500 text-white shadow-xs'}">
+                            <i data-lucide="bell-ring" class="w-3.5 h-3.5"></i>
+                            <span>${st.notified ? 'Мэдэгдсэн ✓' : 'Эцэг эхэд мэдэгдэх'}</span>
+                          </button>
+                        ` : ''}
+                      ` : `
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold ${
+                          st.attendance === 'present' ? 'bg-sage-100 text-sage-600' :
+                          st.attendance === 'late' ? 'bg-amber-100 text-amber-700' : 'bg-rose-100 text-rose-600'
+                        }">
+                          ${st.attendance === 'present' ? 'Ирсэн' : st.attendance === 'late' ? 'Хоцорсон' : 'Тасалсан'}
+                        </span>
+                      `}
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="lg:col-span-4 bg-white p-6 rounded-[24px] shadow-card border border-slate-100/80 self-start">
+              <div class="flex items-center gap-2 mb-3">
+                <i data-lucide="history" class="w-4 h-4 text-peachSoft-500"></i>
+                <h3 class="font-bold text-slate-800 text-sm">Эцэг эхэд илгээсэн мэдэгдлийн түүх</h3>
+              </div>
+              <div class="space-y-3">
+                ${appState.parentLogs.map(log => `
+                  <div class="p-3.5 rounded-2xl bg-peachSoft-50/70 border border-peachSoft-100 text-xs">
+                    <div class="flex justify-between font-bold text-slate-800 mb-1">
+                      <span>${log.student}</span>
+                      <span class="text-sage-600">${log.phone}</span>
+                    </div>
+                    <p class="text-slate-600 leading-relaxed mb-1.5">${log.message}</p>
+                    <p class="text-[10px] text-slate-400">${log.time}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function setAttendance(classCode, idx, status) {
+      appState.classes[classCode].students[idx].attendance = status;
+      appState.classes[classCode].students[idx].checkInMethod = 'Гараар';
+      if (status !== 'absent') {
+        appState.classes[classCode].students[idx].notified = false;
+      }
+      saveState();
+      renderApp();
+    }
+
+    function resetClassAttendanceForQr(classCode) {
+      appState.classes[classCode].students.forEach(st => {
+        st.attendance = 'absent';
+        st.checkInMethod = '';
+        st.notified = false;
+      });
+      qrRecentLogs = [];
+      saveState();
+      renderApp();
+      showToast(`${classCode} ангийн ирцийг шинэчлэн QR уншуулахад бэлтгэлээ.`);
+    }
+
+    // ------------------------------------------------------------
+    // SISI QR ATTENDANCE MODAL LOGIC
+    // ------------------------------------------------------------
+    function openQrModal() {
+      const classCode = appState.selectedClassFilter || "11А";
+      const selected = appState.classes[classCode];
+      document.getElementById('qr-modal-class-badge').textContent = selected.name;
+
+      const selector = document.getElementById('qr-student-selector');
+      selector.innerHTML = selected.students.map((st, idx) =>
+        `<option value="${idx}">${idx + 1}. ${st.fullName} ${st.attendance === 'present' ? '(Ирсэн ✓)' : ''}</option>`
+      ).join('');
+
+      refreshQrSession();
+      updateQrLiveFeed();
+
+      const modal = document.getElementById('qr-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeQrModal() {
+      if (qrTimerInterval) clearInterval(qrTimerInterval);
+      const modal = document.getElementById('qr-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      renderApp();
+    }
+
+    function refreshQrSession() {
+      currentQrPin = String(Math.floor(100000 + Math.random() * 900000));
+      const pinEl = document.getElementById('qr-pin-code');
+      const pinInputEl = document.getElementById('qr-student-pin-input');
+      if (pinEl) pinEl.textContent = currentQrPin;
+      if (pinInputEl) pinInputEl.value = currentQrPin;
+
+      const classCode = appState.selectedClassFilter || "11A";
+      const qrBox = document.getElementById('sisi-qrcode-box');
+      if (!qrBox) return;
+      qrBox.innerHTML = "";
+
+      // Use compact ASCII payload to avoid Cyrillic UTF-8 byte overflow in qrcode.min.js
+      const payload = `SISI11|${classCode}|${currentQrPin}|20261210`;
+
+      try {
+        if (typeof QRCode !== 'undefined') {
+          new QRCode(qrBox, {
+            text: payload,
+            width: 168,
+            height: 168,
+            colorDark: "#39725B",
+            colorLight: "#ffffff",
+            correctLevel: QRCode.CorrectLevel.L
+          });
+        } else {
+          qrBox.innerHTML = `<div class="text-xs font-bold text-sage-600 text-center">QR PIN:<br/><span class="text-lg">${currentQrPin}</span></div>`;
+        }
+      } catch (err) {
+        qrBox.innerHTML = `<div class="p-3 rounded-xl bg-sage-50 text-xs font-bold text-sage-600 text-center">PIN CODE<br/><span class="text-xl tracking-widest">${currentQrPin}</span></div>`;
+      }
+
+      qrSecondsLeft = 120;
+      if (qrTimerInterval) clearInterval(qrTimerInterval);
+      updateQrTimerDisplay();
+      qrTimerInterval = setInterval(() => {
+        qrSecondsLeft--;
+        if (qrSecondsLeft <= 0) {
+          refreshQrSession();
+          showToast("QR кодын хугацаа дууссан тул шинэ код үүслээ.", "info");
+        } else {
+          updateQrTimerDisplay();
+        }
+      }, 1000);
+    }
+
+    function updateQrTimerDisplay() {
+      const mins = String(Math.floor(qrSecondsLeft / 60)).padStart(2, '0');
+      const secs = String(qrSecondsLeft % 60).padStart(2, '0');
+      const el = document.getElementById('qr-timer-text');
+      if (el) el.textContent = `${mins}:${secs}`;
+    }
+
+    function simulateStudentQrCheckIn() {
+      const classCode = appState.selectedClassFilter || "11А";
+      const idx = Number(document.getElementById('qr-student-selector').value);
+      const enteredPin = document.getElementById('qr-student-pin-input').value.trim();
+
+      if (enteredPin !== currentQrPin) {
+        showToast("PIN код буруу байна! Дэлгэц дээрх 6 оронтой кодыг оруулна уу.", "info");
+        return;
+      }
+
+      const student = appState.classes[classCode].students[idx];
+      student.attendance = 'present';
+      student.checkInMethod = 'QR';
+      student.notified = false;
+
+      const now = new Date();
+      const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
+      qrRecentLogs.unshift({
+        name: student.fullName,
+        classCode: classCode,
+        time: timeStr
+      });
+
+      saveState();
+      updateQrLiveFeed();
+
+      const selector = document.getElementById('qr-student-selector');
+      selector.innerHTML = appState.classes[classCode].students.map((st, i) =>
+        `<option value="${i}" ${i === Math.min(idx + 1, 19) ? 'selected' : ''}>${i + 1}. ${st.fullName} ${st.attendance === 'present' ? '(Ирсэн ✓)' : ''}</option>`
+      ).join('');
+
+      showToast(`${student.fullName} QR кодоор ирцээ амжилттай бүртгүүллээ!`);
+    }
+
+    function updateQrLiveFeed() {
+      const classCode = appState.selectedClassFilter || "11А";
+      const list = appState.classes[classCode].students;
+      const presentCnt = list.filter(s => s.attendance === 'present').length;
+      const counterEl = document.getElementById('qr-checked-counter');
+      if (counterEl) counterEl.textContent = `${presentCnt} / ${list.length} ирсэн`;
+
+      const feedEl = document.getElementById('qr-live-feed');
+      if (!feedEl) return;
+
+      if (qrRecentLogs.length === 0) {
+        feedEl.innerHTML = `<p class="text-slate-400 italic text-[11px]">Сурагч сонгоод "QR уншуулж ирц бүртгүүлэх" товчийг дарж туршина уу.</p>`;
+        return;
+      }
+
+      feedEl.innerHTML = qrRecentLogs.map(item => `
+        <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-sage-50/80 border border-sage-100 text-[11px]">
+          <span class="font-semibold text-slate-800">${item.name} (${item.classCode})</span>
+          <span class="text-sage-600 font-bold">${item.time} ✓</span>
+        </div>
+      `).join('');
+    }
+
+    function openParentModal(classCode, idx) {
+      const student = appState.classes[classCode].students[idx];
+      currentModalStudent = { classCode, idx, student };
+      document.getElementById('modal-student-name').textContent = student.fullName;
+      document.getElementById('modal-student-class').textContent = appState.classes[classCode].name;
+      document.getElementById('modal-parent-phone').textContent = student.parentPhone;
+      document.getElementById('modal-sms-text').value =
+        `Сайн байна уу. Таны хүүхэд ${student.fullName} (${appState.classes[classCode].name}) өнөөдрийн 11-р ангийн Нийгэм судлалын хичээлд ирээгүй тул мэдэгдэж байна. Хүндэтгэсэн: Багш Б.Эрдэнэзаяа.`;
+
+      const modal = document.getElementById('parent-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeParentModal() {
+      const modal = document.getElementById('parent-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function sendParentNotification() {
+      if (!currentModalStudent) return;
+      const { classCode, idx, student } = currentModalStudent;
+      const msgText = document.getElementById('modal-sms-text').value;
+
+      appState.classes[classCode].students[idx].notified = true;
+      appState.parentLogs.unshift({
+        time: "Дөнгөж сая",
+        student: `${student.name} (${classCode})`,
+        phone: student.parentPhone,
+        message: msgText
+      });
+      saveState();
+      closeParentModal();
+      renderApp();
+      showToast(`${student.fullName}-ийн эцэг эхэд (${student.parentPhone}) мэдэгдэл амжилттай илгээгдлээ!`);
+    }
+
+    // ------------------------------------------------------------
+    // VIEW 5: LEARNING MATERIALS (PDF)
+    // ------------------------------------------------------------
+    function renderMaterials() {
+      const canEdit = appState.role === 'teacher' && appState.editMode;
+
+      return `
+        <div class="space-y-6">
+          ${canEdit ? `
+            <div class="bg-white p-6 rounded-[24px] shadow-card border border-slate-100/80">
+              <div class="flex items-center gap-2.5 mb-1">
+                <div class="w-8 h-8 rounded-xl bg-rose-50 text-rose-500 flex items-center justify-center">
+                  <i data-lucide="file-up" class="w-4 h-4"></i>
+                </div>
+                <h3 class="font-bold text-slate-800 text-base">Шинэ PDF сургалтын материал нэмэх</h3>
+              </div>
+              <p class="text-xs text-slate-500 mb-4">11-р ангийн Нийгэм судлалын гарын авлага, лекц, бодлогын хураамжийг PDF файлаар байршуулах</p>
+
+              <form onsubmit="handleAddMaterial(event)" class="grid grid-cols-1 md:grid-cols-12 gap-3.5">
+                <div class="md:col-span-4">
+                  <label class="block text-xs font-semibold text-slate-600 mb-1">Материалын нэр</label>
+                  <input type="text" id="mat-title" required placeholder="Жишээ: Ардчилал ба хүний эрхийн лекц"
+                    class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 text-xs" />
+                </div>
+
+                <div class="md:col-span-4">
+                  <label class="block text-xs font-semibold text-slate-600 mb-1">Бүлэг сэдэв</label>
+                  <select id="mat-topic" class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 text-xs">
+                    <option value="I бүлэг: Нийгэм ба нийгмийн харилцаа">I бүлэг: Нийгэм ба нийгмийн харилцаа</option>
+                    <option value="II бүлэг: Соёл ба даяаршил">II бүлэг: Соёл ба даяаршил</option>
+                    <option value="III бүлэг: Эдийн засгийн харилцаа">III бүлэг: Эдийн засгийн харилцаа</option>
+                    <option value="IV бүлэг: Улс төр ба эрх зүй">IV бүлэг: Улс төр ба эрх зүй</option>
+                    <option value="V бүлэг: Олон улсын харилцаа">V бүлэг: Олон улсын харилцаа</option>
+                  </select>
+                </div>
+
+                <div class="md:col-span-4">
+                  <label class="block text-xs font-semibold text-slate-600 mb-1">PDF файл сонгох</label>
+                  <input type="file" id="mat-pdf-file" accept=".pdf,application/pdf"
+                    class="w-full text-xs text-slate-500 file:mr-2 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-rose-50 file:text-rose-600 hover:file:bg-rose-100 cursor-pointer" />
+                </div>
+
+                <div class="md:col-span-9">
+                  <input type="text" id="mat-summary" required placeholder="Материалын товч тайлбар болон сурагчдад өгөх зөвлөмж..."
+                    class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 text-xs" />
+                </div>
+
+                <div class="md:col-span-3">
+                  <button type="submit" class="w-full py-2.5 px-4 rounded-2xl bg-sage-500 hover:bg-sage-600 text-white font-semibold text-xs shadow-sm flex items-center justify-center gap-1.5">
+                    <i data-lucide="upload" class="w-4 h-4"></i>
+                    <span>PDF материал оруулах</span>
+                  </button>
+                </div>
+              </form>
+            </div>
+          ` : ''}
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            ${appState.materials.map((m, idx) => `
+              <div class="bg-white p-5 rounded-[24px] shadow-card border border-slate-100/80 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-start justify-between gap-2 mb-3">
+                    <div class="w-11 h-11 rounded-2xl bg-rose-50 text-rose-500 flex items-center justify-center shrink-0 font-bold text-xs">
+                      PDF
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                      <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-500 text-[11px] font-medium">${m.fileSize}</span>
+                      ${canEdit ? `
+                        <button onclick="deleteMaterial(${idx})" class="p-1.5 text-rose-400 hover:text-rose-600">
+                          <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                      ` : ''}
+                    </div>
+                  </div>
+                  <span class="text-[11px] font-semibold text-sage-600">${m.topic}</span>
+                  <h4 class="font-bold text-slate-800 text-sm mt-1 mb-2">${m.title}</h4>
+                  <p class="text-xs text-slate-500 leading-relaxed mb-4">${m.summary}</p>
+                </div>
+
+                <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                  <span class="text-[11px] text-slate-400">${m.date}</span>
+                  <button onclick="openPdfPreview(${idx})" class="px-3.5 py-2 rounded-xl bg-skySoft-50 text-skySoft-600 hover:bg-skySoft-100 text-xs font-semibold flex items-center gap-1.5">
+                    <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+                    <span>PDF унших</span>
+                  </button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function handleAddMaterial(e) {
+      e.preventDefault();
+      const title = document.getElementById('mat-title').value.trim();
+      const topic = document.getElementById('mat-topic').value;
+      const summary = document.getElementById('mat-summary').value.trim();
+      const fileInput = document.getElementById('mat-pdf-file');
+
+      let fileName = title.toLowerCase().replace(/\s+/g, '_') + '.pdf';
+      let fileSize = "1.5 MB";
+      let pdfUrl = null;
+
+      if (fileInput.files && fileInput.files[0]) {
+        const f = fileInput.files[0];
+        fileName = f.name;
+        fileSize = (f.size / (1024 * 1024)).toFixed(2) + " MB";
+        pdfUrl = URL.createObjectURL(f);
+      }
+
+      appState.materials.unshift({
+        id: "mat-" + Date.now(),
+        title,
+        topic,
+        fileName,
+        fileSize,
+        date: "2026-12-10",
+        summary,
+        pdfUrl
+      });
+      saveState();
+      renderApp();
+      showToast("PDF сургалтын материал амжилттай нэмэгдлээ!");
+    }
+
+    function deleteMaterial(idx) {
+      appState.materials.splice(idx, 1);
+      saveState();
+      renderApp();
+      showToast("Материал устгагдлаа.", "info");
+    }
+
+    function openPdfPreview(idx) {
+      const mat = appState.materials[idx];
+      if (!mat) return;
+      document.getElementById('pdf-modal-title').textContent = mat.title;
+      document.getElementById('pdf-modal-meta').textContent = `${mat.fileName} • ${mat.fileSize} • ${mat.topic}`;
+      const body = document.getElementById('pdf-modal-body');
+
+      if (mat.pdfUrl) {
+        body.innerHTML = `<iframe src="${mat.pdfUrl}" class="w-full h-full rounded-xl border-0 bg-white"></iframe>`;
+      } else {
+        body.innerHTML = `
+          <div class="bg-white max-w-xl w-full p-8 rounded-2xl shadow-sm border border-slate-200 space-y-4 text-left">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+              <span class="px-3 py-1 rounded-full bg-sage-50 text-sage-600 text-xs font-bold">${mat.topic}</span>
+              <span class="text-xs text-slate-400">11-р ангийн Нийгэм судлал</span>
+            </div>
+            <h2 class="text-lg font-bold text-slate-800">${mat.title}</h2>
+            <p class="text-xs text-slate-600 leading-relaxed">${mat.summary}</p>
+            <div class="p-4 rounded-xl bg-slate-50 text-xs text-slate-500">
+              Бэлтгэсэн багш: <strong>Б.Эрдэнэзаяа</strong> • Файлын нэр: ${mat.fileName}
+            </div>
+          </div>
+        `;
+      }
+
+      const modal = document.getElementById('pdf-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closePdfModal() {
+      const modal = document.getElementById('pdf-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // ------------------------------------------------------------
+    // VIEW 6: ASSIGNMENTS + VIDEO
+    // ------------------------------------------------------------
+    function getYouTubeEmbedUrl(url) {
+      if (!url) return null;
+      const regExp = /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/;
+      const match = url.match(regExp);
+      return match && match[1] ? `https://www.youtube.com/embed/${match[1]}` : null;
+    }
+
+    function renderAssignments() {
+      const canEdit = appState.role === 'teacher' && appState.editMode;
+      return `
+        <div class="space-y-6">
+          ${canEdit ? `
+            <div class="bg-white p-6 rounded-[24px] shadow-card border border-slate-100/80">
+              <div class="flex items-center gap-2.5 mb-1">
+                <div class="w-8 h-8 rounded-xl bg-lavenderSoft-50 text-lavenderSoft-500 flex items-center justify-center">
+                  <i data-lucide="video" class="w-4 h-4"></i>
+                </div>
+                <h3 class="font-bold text-slate-800 text-base">11-р ангийн Нийгэм судлалын шинэ даалгавар & Видео хичээл үүсгэх</h3>
+              </div>
+              <p class="text-xs text-slate-500 mb-4">Ээлжит хичээлийн сэдэвтэй уялдсан даалгавар дээр YouTube холбоос эсвэл компьютер дээрх видео файлаа хавсаргах боломжтой</p>
+
+              <form onsubmit="handleAddAssignment(event)" class="grid grid-cols-1 md:grid-cols-12 gap-3.5">
+                <div class="md:col-span-4">
+                  <label class="block text-xs font-semibold text-slate-600 mb-1">Ээлжит хичээлийн сэдэв</label>
+                  <select id="asg-lesson" class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 text-xs">
+                    <option value="Ээлжит хичээл: Нийгмийн давхраажилт ба шилжилт">Нийгмийн давхраажилт ба шилжилт</option>
+                    <option value="Ээлжит хичээл: Соёлын даяаршил ба үндэсний дархлаа">Соёлын даяаршил ба үндэсний дархлаа</option>
+                    <option value="Ээлжит хичээл: Макро эдийн засаг ба инфляци">Макро эдийн засаг ба инфляци</option>
+                    <option value="Ээлжит хичээл: Ардчилал ба хүний эрхийн баталгаа">Ардчилал ба хүний эрхийн баталгаа</option>
+                    <option value="Ээлжит хичээл: Монгол Улсын гадаад бодлого">Монгол Улсын гадаад бодлого</option>
+                  </select>
+                </div>
+
+                <div class="md:col-span-5">
+                  <label class="block text-xs font-semibold text-slate-600 mb-1">Даалгаврын нэр</label>
+                  <input type="text" id="asg-title" required placeholder="Жишээ: Хүний эрхийн зөрчлийг шинжлэх видео кейс"
+                    class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 text-xs" />
+                </div>
+
+                <div class="md:col-span-3">
+                  <label class="block text-xs font-semibold text-slate-600 mb-1">Хугацаа & Оноо</label>
+                  <div class="flex gap-2">
+                    <input type="date" id="asg-date" value="2026-12-18" required class="w-full px-2.5 py-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 text-xs" />
+                    <input type="number" id="asg-points" value="20" min="5" max="100" class="w-20 px-2.5 py-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 text-xs text-center font-semibold" />
+                  </div>
+                </div>
+
+                <div class="md:col-span-6">
+                  <label class="block text-xs font-semibold text-slate-600 mb-1">YouTube видео холбоос (Сонголтоор)</label>
+                  <div class="relative">
+                    <i data-lucide="youtube" class="w-4 h-4 text-rose-500 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input type="url" id="asg-video-url" placeholder="https://www.youtube.com/watch?v=..."
+                      class="w-full pl-10 pr-3.5 py-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 text-xs focus:outline-none focus:ring-2 focus:ring-sage-400" />
+                  </div>
+                </div>
+
+                <div class="md:col-span-6">
+                  <label class="block text-xs font-semibold text-slate-600 mb-1">Эсвэл видео файл оруулах (MP4 / WebM)</label>
+                  <input type="file" id="asg-video-file" accept="video/*"
+                    class="w-full text-xs text-slate-500 file:mr-2 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-lavenderSoft-50 file:text-lavenderSoft-500 hover:file:bg-lavenderSoft-100 cursor-pointer" />
+                </div>
+
+                <div class="md:col-span-9">
+                  <input type="text" id="asg-desc" required placeholder="Даалгавар гүйцэтгэх зааварчилгааг дэлгэрэнгүй бичнэ үү..."
+                    class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 text-xs" />
+                </div>
+
+                <div class="md:col-span-3">
+                  <button type="submit" class="w-full py-2.5 px-4 rounded-2xl bg-sage-500 hover:bg-sage-600 text-white font-semibold text-xs shadow-sm flex items-center justify-center gap-1.5">
+                    <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                    <span>Даалгавар нэмэх</span>
+                  </button>
+                </div>
+              </form>
+            </div>
+          ` : ''}
+
+          <div class="space-y-4">
+            ${appState.assignments.map((a, idx) => `
+              <div class="bg-white p-6 rounded-[24px] shadow-card border border-slate-100/80 hover:border-sage-200 transition-all">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2.5">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="px-3 py-1 rounded-full bg-lavenderSoft-50 text-lavenderSoft-500 font-semibold text-xs">${a.lessonTopic}</span>
+                    <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 text-[11px] font-medium">${a.targetClass}</span>
+                    ${a.videoUrl ? `
+                      <span class="px-2.5 py-1 rounded-full bg-rose-50 text-rose-600 text-[11px] font-semibold inline-flex items-center gap-1">
+                        <i data-lucide="play-circle" class="w-3.5 h-3.5"></i> Видео хичээлтэй
+                      </span>
+                    ` : ''}
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="px-3 py-1 rounded-full bg-sage-50 text-sage-600 font-bold text-xs">${a.points} оноо</span>
+                    <span class="text-xs text-slate-400">Дуусах: ${a.dueDate}</span>
+                    ${canEdit ? `
+                      <button onclick="deleteAssignment(${idx})" class="p-1.5 text-rose-400 hover:text-rose-600">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                      </button>
+                    ` : ''}
+                  </div>
+                </div>
+                <h4 class="font-bold text-slate-800 text-base mb-1.5">${a.title}</h4>
+                <p class="text-xs text-slate-600 leading-relaxed mb-3">${a.description}</p>
+
+                ${a.videoUrl ? `
+                  <div class="p-3.5 rounded-2xl bg-slate-50/90 border border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                      <div class="w-9 h-9 rounded-xl bg-rose-100/80 text-rose-600 flex items-center justify-center shrink-0">
+                        <i data-lucide="video" class="w-4 h-4"></i>
+                      </div>
+                      <div class="min-w-0">
+                        <p class="text-xs font-bold text-slate-800 truncate">${a.videoTitle || 'Хавсаргасан видео хичээл'}</p>
+                        <p class="text-[11px] text-slate-400">Даалгавар гүйцэтгэхийн өмнө видео тайлбарыг үзнэ үү</p>
+                      </div>
+                    </div>
+                    <button onclick="openAssignmentVideo(${idx})" class="px-4 py-2 rounded-xl bg-lavenderSoft-500 hover:bg-violet-700 text-white text-xs font-semibold shadow-2xs flex items-center gap-1.5 self-start sm:self-auto shrink-0">
+                      <i data-lucide="play" class="w-3.5 h-3.5"></i>
+                      <span>Видео үзэх</span>
+                    </button>
+                  </div>
+                ` : ''}
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function handleAddAssignment(e) {
+      e.preventDefault();
+      const videoUrlInput = document.getElementById('asg-video-url').value.trim();
+      const videoFileInput = document.getElementById('asg-video-file');
+      let finalVideoUrl = "";
+      let finalVideoTitle = "";
+      let finalVideoType = "";
+
+      if (videoFileInput.files && videoFileInput.files[0]) {
+        const file = videoFileInput.files[0];
+        finalVideoUrl = URL.createObjectURL(file);
+        finalVideoTitle = file.name;
+        finalVideoType = "local";
+      } else if (videoUrlInput) {
+        finalVideoUrl = videoUrlInput;
+        finalVideoTitle = "YouTube видео хичээл";
+        finalVideoType = "youtube";
+      }
+
+      appState.assignments.unshift({
+        id: "asg-" + Date.now(),
+        lessonTopic: document.getElementById('asg-lesson').value,
+        title: document.getElementById('asg-title').value,
+        dueDate: document.getElementById('asg-date').value,
+        points: Number(document.getElementById('asg-points').value),
+        targetClass: "Бүх 11-р анги",
+        videoUrl: finalVideoUrl,
+        videoTitle: finalVideoTitle,
+        videoType: finalVideoType,
+        description: document.getElementById('asg-desc').value
+      });
+      saveState();
+      renderApp();
+      showToast(finalVideoUrl ? "Видео хичээлтэй шинэ даалгавар нэмэгдлээ!" : "11-р ангийн Нийгэм судлалын шинэ даалгавар нэмэгдлээ!");
+    }
+
+    function deleteAssignment(idx) {
+      appState.assignments.splice(idx, 1);
+      saveState();
+      renderApp();
+      showToast("Даалгавар устгагдлаа.", "info");
+    }
+
+    function openAssignmentVideo(idx) {
+      const asg = appState.assignments[idx];
+      if (!asg || !asg.videoUrl) return;
+      document.getElementById('video-modal-title').textContent = asg.title;
+      document.getElementById('video-modal-sub').textContent = asg.lessonTopic;
+      const body = document.getElementById('video-modal-body');
+
+      const ytEmbed = getYouTubeEmbedUrl(asg.videoUrl);
+      if (asg.videoType === 'local') {
+        body.innerHTML = `<video src="${asg.videoUrl}" controls autoplay class="w-full h-full max-h-[70vh]"></video>`;
+      } else if (ytEmbed) {
+        body.innerHTML = `<iframe src="${ytEmbed}?autoplay=1" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+      } else {
+        body.innerHTML = `
+          <div class="p-8 text-center text-white space-y-3">
+            <p class="text-sm">Гадаад видео холбоос:</p>
+            <a href="${asg.videoUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-sage-500 text-white text-xs font-semibold">
+              Шинэ цонхоор видео нээх
+            </a>
+          </div>
+        `;
+      }
+
+      const modal = document.getElementById('video-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeVideoModal() {
+      const modal = document.getElementById('video-modal');
+      document.getElementById('video-modal-body').innerHTML = '';
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // ------------------------------------------------------------
+    // VIEW 6.5: FLASHCARDS & QUIZ
+    // ------------------------------------------------------------
+    function renderQuiz() {
+      const cards = appState.flashcards;
+      if (currentFlashcardIdx >= cards.length) currentFlashcardIdx = 0;
+      const card = cards[currentFlashcardIdx];
+
+      return `
+        <div class="space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-7 bg-white p-6 rounded-[24px] shadow-card border border-slate-100/80 space-y-5">
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-full bg-sage-50 text-sage-600 text-xs font-bold">${card.category}</span>
+                <span class="text-xs font-semibold text-slate-400">Карт ${currentFlashcardIdx + 1} / ${cards.length}</span>
+              </div>
+
+              <div onclick="toggleFlashcardFlip()" class="cursor-pointer min-h-[190px] p-6 rounded-[22px] transition-all flex flex-col justify-between border ${
+                flashcardFlipped
+                  ? 'bg-gradient-to-br from-sage-50 to-teal-50 border-sage-200'
+                  : 'bg-gradient-to-br from-cream via-skySoft-50/50 to-lavenderSoft-50/50 border-slate-200/70 hover:border-sage-300'
+              }">
+                <div class="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider ${flashcardFlipped ? 'text-sage-600' : 'text-slate-400'}">
+                  <span>${flashcardFlipped ? 'Зөв тайлбар / Хариулт' : 'Асуулт (Эргүүлэхийн тулд дарна уу)'}</span>
+                  <i data-lucide="rotate-cw" class="w-4 h-4"></i>
+                </div>
+                <p class="text-base sm:text-lg font-bold text-slate-800 leading-relaxed my-4">
+                  ${flashcardFlipped ? card.answer : card.question}
+                </p>
+                <p class="text-[11px] text-slate-400">11-р ангийн Нийгэм судлалын тулгуур ойлголт</p>
+              </div>
+
+              <div class="space-y-2">
+                <p class="text-xs font-bold text-slate-600">Өөрийгөө сорих сонголт:</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  ${card.options.map((opt, oIdx) => {
+                    let btnStyle = "bg-slate-50 hover:bg-slate-100 border-slate-200/80 text-slate-700";
+                    if (quizSelectedOption !== null) {
+                      if (oIdx === card.correctIndex) {
+                        btnStyle = "bg-sage-500 border-sage-500 text-white font-semibold";
+                      } else if (oIdx === quizSelectedOption) {
+                        btnStyle = "bg-rose-100 border-rose-300 text-rose-700";
+                      }
+                    }
+                    return `
+                      <button onclick="selectQuizOption(${oIdx})" class="p-3 rounded-2xl border text-left text-xs transition-all ${btnStyle}">
+                        <span class="font-bold mr-1.5">${['А', 'Б', 'В', 'Г'][oIdx]}.</span> ${opt}
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between pt-3 border-t border-slate-100">
+                <button onclick="prevFlashcard()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold flex items-center gap-1.5">
+                  <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Өмнөх
+                </button>
+                <button onclick="toggleFlashcardFlip()" class="px-4 py-2 rounded-xl bg-sage-50 text-sage-600 hover:bg-sage-100 text-xs font-semibold">
+                  Карт эргүүлэх
+                </button>
+                <button onclick="nextFlashcard()" class="px-4 py-2 rounded-xl bg-sage-500 hover:bg-sage-600 text-white text-xs font-semibold flex items-center gap-1.5">
+                  Дараах <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 bg-white p-6 rounded-[24px] shadow-card border border-slate-100/80 self-start">
+              <h3 class="font-bold text-slate-800 text-base mb-1">Шинэ асуулт / Флаш карт нэмэх</h3>
+              <p class="text-xs text-slate-500 mb-4">Хичээлийн төгсгөлд сурагчдын ойлголтыг бататгах асуулт нэмэх</p>
+
+              <form onsubmit="handleAddFlashcard(event)" class="space-y-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-600 mb-1">Бүлэг сэдэв</label>
+                  <select id="fc-cat" class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 text-xs">
+                    <option value="Нийгэм ба давхраажилт">Нийгэм ба давхраажилт</option>
+                    <option value="Соёл ба даяаршил">Соёл ба даяаршил</option>
+                    <option value="Эдийн засаг">Эдийн засаг</option>
+                    <option value="Улс төр ба эрх зүй">Улс төр ба эрх зүй</option>
+                    <option value="Олон улсын харилцаа">Олон улсын харилцаа</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-600 mb-1">Асуулт</label>
+                  <input type="text" id="fc-q" required placeholder="Жишээ: Инфляци гэж юу вэ?" class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 text-xs" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-600 mb-1">Зөв хариулт ба тайлбар</label>
+                  <input type="text" id="fc-a" required placeholder="Бараа үйлчилгээний үнийн ерөнхий түвшин өсөх үзэгдэл." class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 text-xs" />
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <input type="text" id="fc-opt1" required placeholder="Буруу хувилбар 1" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200/80 text-xs" />
+                  <input type="text" id="fc-opt2" required placeholder="Буруу хувилбар 2" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200/80 text-xs" />
+                </div>
+                <button type="submit" class="w-full py-2.5 px-4 rounded-2xl bg-sage-500 hover:bg-sage-600 text-white font-semibold text-xs shadow-sm flex items-center justify-center gap-1.5">
+                  <i data-lucide="plus" class="w-4 h-4"></i>
+                  <span>Флаш карт нэмэх</span>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleFlashcardFlip() {
+      flashcardFlipped = !flashcardFlipped;
+      renderApp();
+    }
+
+    function nextFlashcard() {
+      currentFlashcardIdx = (currentFlashcardIdx + 1) % appState.flashcards.length;
+      flashcardFlipped = false;
+      quizSelectedOption = null;
+      renderApp();
+    }
+
+    function prevFlashcard() {
+      currentFlashcardIdx = (currentFlashcardIdx - 1 + appState.flashcards.length) % appState.flashcards.length;
+      flashcardFlipped = false;
+      quizSelectedOption = null;
+      renderApp();
+    }
+
+    function selectQuizOption(oIdx) {
+      quizSelectedOption = oIdx;
+      const card = appState.flashcards[currentFlashcardIdx];
+      if (oIdx === card.correctIndex) {
+        flashcardFlipped = true;
+        showToast("Зөв хариуллаа! Баяр хүргэе.");
+      } else {
+        showToast("Дахин оролдоод үзээрэй.", "info");
+      }
+      renderApp();
+    }
+
+    function handleAddFlashcard(e) {
+      e.preventDefault();
+      const cat = document.getElementById('fc-cat').value;
+      const q = document.getElementById('fc-q').value.trim();
+      const a = document.getElementById('fc-a').value.trim();
+      const opt1 = document.getElementById('fc-opt1').value.trim();
+      const opt2 = document.getElementById('fc-opt2').value.trim();
+
+      appState.flashcards.push({
+        id: "fc-" + Date.now(),
+        category: cat,
+        question: q,
+        answer: a,
+        options: [a, opt1, opt2, "Дээрх бүгд буруу"],
+        correctIndex: 0
+      });
+      currentFlashcardIdx = appState.flashcards.length - 1;
+      flashcardFlipped = false;
+      quizSelectedOption = null;
+      saveState();
+      renderApp();
+      showToast("Шинэ флаш карт амжилттай нэмэгдлээ!");
+    }
+
+    // ------------------------------------------------------------
+    // VIEW 7: GRADES & EVALUATION
+    // ------------------------------------------------------------
+    function getLetterGrade(total) {
+      if (total >= 90) return { letter: 'A', label: 'Онцсайн', color: 'bg-sage-100 text-sage-600' };
+      if (total >= 80) return { letter: 'B', label: 'Сайн', color: 'bg-skySoft-100 text-skySoft-600' };
+      if (total >= 70) return { letter: 'C', label: 'Дунд', color: 'bg-amber-100 text-amber-700' };
+      if (total >= 60) return { letter: 'D', label: 'Хангалттай', color: 'bg-orange-100 text-orange-700' };
+      return { letter: 'F', label: 'Хангалтгүй', color: 'bg-rose-100 text-rose-600' };
+    }
+
+    function renderGrades() {
+      const classKeys = Object.keys(appState.classes);
+      const selected = appState.classes[appState.selectedClassFilter] || appState.classes["11А"];
+      const canEdit = appState.role === 'teacher' && appState.editMode;
+
+      let counts = { A: 0, B: 0, C: 0, D: 0, F: 0 };
+      let classTotalAvg = 0;
+
+      selected.students.forEach(st => {
+        const finalScore = Math.round(st.progressScore * 0.4 + st.examScore * 0.6);
+        classTotalAvg += finalScore;
+        const g = getLetterGrade(finalScore).letter;
+        counts[g]++;
+      });
+      classTotalAvg = Math.round(classTotalAvg / selected.students.length);
+
+      return `
+        <div class="space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-[24px] shadow-card border border-slate-100/80">
+            <div class="flex flex-wrap gap-2">
+              ${classKeys.map(k => `
+                <button onclick="selectClassFilter('${k}')" class="px-4 py-2 rounded-xl text-xs font-semibold transition-all ${
+                  appState.selectedClassFilter === k
+                    ? 'bg-sage-500 text-white shadow-xs'
+                    : 'bg-slate-50 text-slate-600 hover:bg-sage-50'
+                }">
+                  ${k} анги
+                </button>
+              `).join('')}
+            </div>
+            <div class="text-xs text-slate-500">
+              Үнэлгээний жин: <strong class="text-slate-700">Явцын дүн (40%) + Шалгалтын дүн (60%)</strong>
+            </div>
+          </div>
+
+          <div class="bg-white p-6 rounded-[24px] shadow-card border border-slate-100/80">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+              <div>
+                <h3 class="font-bold text-slate-800 text-base">${selected.name} — Үнэлгээ ба Чанарын шинжилгээ</h3>
+                <p class="text-xs text-slate-500">Нийт 20 сурагчийн үсгэн үнэлгээний хуваарилалт болон ангийн дундаж амжилт</p>
+              </div>
+              <div class="px-4 py-2 rounded-2xl bg-sage-50 text-sage-600 font-bold text-sm">
+                Ангийн дундаж: ${classTotalAvg}% (${getLetterGrade(classTotalAvg).letter})
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+              ${['A', 'B', 'C', 'D', 'F'].map(gradeKey => {
+                const info = getLetterGrade(gradeKey === 'A' ? 95 : gradeKey === 'B' ? 85 : gradeKey === 'C' ? 75 : gradeKey === 'D' ? 65 : 50);
+                const pct = Math.round((counts[gradeKey] / selected.students.length) * 100);
+                return `
+                  <div class="p-4 rounded-2xl bg-slate-50/80 border border-slate-100">
+                    <div class="flex items-center justify-between mb-2">
+                      <span class="px-2.5 py-0.5 rounded-lg font-bold text-xs ${info.color}">${gradeKey} (${info.label})</span>
+                      <span class="text-xs font-bold text-slate-700">${counts[gradeKey]} сурагч</span>
+                    </div>
+                    <div class="w-full h-2 bg-slate-200/70 rounded-full overflow-hidden">
+                      <div class="h-full bg-sage-500 rounded-full" style="width: ${pct}%"></div>
+                    </div>
+                    <p class="text-[11px] text-slate-400 mt-1.5 text-right">${pct}%</p>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <div class="bg-white p-6 rounded-[24px] shadow-card border border-slate-100/80">
+            <h3 class="font-bold text-slate-800 text-base mb-4">Явцын болон Шалгалтын дүн оруулах хүснэгт (${selected.name})</h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-slate-100 text-[11px] font-semibold text-slate-400 uppercase">
+                    <th class="py-3 px-3">№</th>
+                    <th class="py-3 px-3">Сурагчийн овог, нэр</th>
+                    <th class="py-3 px-3">Явцын дүн (40%)</th>
+                    <th class="py-3 px-3">Шалгалтын дүн (60%)</th>
+                    <th class="py-3 px-3">Нийт оноо</th>
+                    <th class="py-3 px-3">Үнэлгээ</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 text-xs">
+                  ${selected.students.map((st, idx) => {
+                    const finalScore = Math.round(st.progressScore * 0.4 + st.examScore * 0.6);
+                    const gradeObj = getLetterGrade(finalScore);
+                    return `
+                      <tr class="hover:bg-slate-50/70 transition-colors">
+                        <td class="py-3 px-3 text-slate-400">${idx + 1}</td>
+                        <td class="py-3 px-3 font-semibold text-slate-800">${st.fullName}</td>
+                        <td class="py-3 px-3">
+                          ${canEdit ? `
+                            <input type="number" min="0" max="100" value="${st.progressScore}"
+                              onchange="updateStudentGrade('${appState.selectedClassFilter}', ${idx}, 'progressScore', this.value)"
+                              class="w-20 px-2.5 py-1.5 rounded-xl bg-slate-50 border border-slate-200 font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-sage-400" />
+                          ` : `<span class="font-semibold text-slate-700">${st.progressScore}</span>`}
+                        </td>
+                        <td class="py-3 px-3">
+                          ${canEdit ? `
+                            <input type="number" min="0" max="100" value="${st.examScore}"
+                              onchange="updateStudentGrade('${appState.selectedClassFilter}', ${idx}, 'examScore', this.value)"
+                              class="w-20 px-2.5 py-1.5 rounded-xl bg-slate-50 border border-slate-200 font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-sage-400" />
+                          ` : `<span class="font-semibold text-slate-700">${st.examScore}</span>`}
+                        </td>
+                        <td class="py-3 px-3 font-bold text-slate-800">${finalScore}%</td>
+                        <td class="py-3 px-3">
+                          <span class="px-2.5 py-1 rounded-full font-bold text-[11px] ${gradeObj.color}">
+                            ${gradeObj.letter} • ${gradeObj.label}
+                          </span>
+                        </td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateStudentGrade(classCode, idx, field, val) {
+      const clamped = Math.min(100, Math.max(0, Number(val) || 0));
+      appState.classes[classCode].students[idx][field] = clamped;
+      saveState();
+      renderApp();
+      showToast("Дүн амжилттай хадгалагдлаа.");
+    }
+
+    // ------------------------------------------------------------
+    // VIEW 8: ASK TEACHER / CHAT
+    // ------------------------------------------------------------
+    function renderChat() {
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-4 bg-white p-6 rounded-[24px] shadow-card border border-slate-100/80 self-start">
+            <div class="flex items-center gap-2.5 mb-3">
+              <div class="w-9 h-9 rounded-xl bg-lavenderSoft-50 text-lavenderSoft-500 flex items-center justify-center">
+                <i data-lucide="message-square-plus" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-slate-800 text-base">Багшаас асуух</h3>
+                <p class="text-xs text-slate-500">Хичээл, даалгавартай холбоотой асуулт илгээх</p>
+              </div>
+            </div>
+
+            <form onsubmit="handleNewQuestion(event)" class="space-y-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Таны нэр, анги</label>
+                <input type="text" id="chat-sender" required
+                  value="${appState.role === 'teacher' ? 'Мөнхчулуун Нараа (11А анги)' : `Сурагч (${appState.selectedStudentClass} анги)`}"
+                  class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 text-xs" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Асуух зүйл / Зурвас</label>
+                <textarea id="chat-question" rows="4" required placeholder="Б.Эрдэнэзаяа багшаас асуух асуултаа энд бичнэ үү..."
+                  class="w-full p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 text-xs focus:outline-none focus:ring-2 focus:ring-sage-400"></textarea>
+              </div>
+              <button type="submit" class="w-full py-3 px-4 rounded-2xl bg-sage-500 hover:bg-sage-600 text-white font-semibold text-xs shadow-sm flex items-center justify-center gap-1.5">
+                <i data-lucide="send" class="w-4 h-4"></i>
+                <span>Асуулт илгээх</span>
+              </button>
+            </form>
+          </div>
+
+          <div class="lg:col-span-8 space-y-4">
+            ${appState.messages.map((m, idx) => `
+              <div class="bg-white p-5 rounded-[24px] shadow-card border border-slate-100/80">
+                <div class="flex items-center justify-between mb-2">
+                  <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-full bg-skySoft-100 text-skySoft-600 font-bold text-xs flex items-center justify-center">
+                      ${m.sender.charAt(0)}
+                    </div>
+                    <div>
+                      <p class="text-xs font-bold text-slate-800">${m.sender}</p>
+                      <span class="text-[10px] text-slate-400">${m.role} • ${m.time}</span>
+                    </div>
+                  </div>
+                  ${!m.reply ? `<span class="px-2.5 py-0.5 rounded-full bg-peachSoft-100 text-peachSoft-500 text-[11px] font-semibold">Шинэ асуулт</span>` : ''}
+                </div>
+
+                <div class="p-3.5 rounded-2xl bg-slate-50 text-xs text-slate-700 leading-relaxed mb-3">
+                  ${m.question}
+                </div>
+
+                ${m.reply ? `
+                  <div class="ml-4 sm:ml-8 p-3.5 rounded-2xl bg-sage-50/80 border border-sage-100 text-xs">
+                    <p class="font-bold text-sage-600 mb-1 flex items-center gap-1">
+                      <i data-lucide="corner-down-right" class="w-3.5 h-3.5"></i> Багш Б.Эрдэнэзаяа:
+                    </p>
+                    <p class="text-slate-700 leading-relaxed">${m.reply}</p>
+                  </div>
+                ` : ''}
+
+                ${appState.role === 'teacher' ? `
+                  <div class="mt-3 flex gap-2">
+                    <input type="text" id="reply-input-${idx}" placeholder="${m.reply ? 'Хариултыг шинэчлэх...' : 'Сурагч / эцэг эхэд хариу бичих...'}"
+                      class="flex-1 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200/80 text-xs focus:outline-none focus:ring-2 focus:ring-sage-400" />
+                    <button onclick="submitTeacherReply(${idx})" class="px-4 py-2 rounded-xl bg-sage-500 hover:bg-sage-600 text-white text-xs font-semibold">
+                      Хариулах
+                    </button>
+                  </div>
+                ` : ''}
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function handleNewQuestion(e) {
+      e.preventDefault();
+      const sender = document.getElementById('chat-sender').value;
+      const question = document.getElementById('chat-question').value;
+      appState.messages.unshift({
+        id: "msg-" + Date.now(),
+        sender,
+        role: appState.role === 'teacher' ? "Сурагч" : "Сурагч / Эцэг эх",
+        time: "Дөнгөж сая",
+        question,
+        reply: ""
+      });
+      saveState();
+      renderApp();
+      showToast("Таны асуулт багшид илгээгдлээ!");
+    }
+
+    function submitTeacherReply(idx) {
+      const input = document.getElementById(`reply-input-${idx}`);
+      if (!input || !input.value.trim()) return;
+      appState.messages[idx].reply = input.value.trim();
+      saveState();
+      renderApp();
+      showToast("Хариулт амжилттай илгээгдлээ!");
+    }
+
+    // Initialize Icons on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
